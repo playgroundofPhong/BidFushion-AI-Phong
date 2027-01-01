@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BidFusion AI - Chi tiet goi thau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bf-g: #0066CC;
+  --bf-g2: #E5F1FF;
+  --bf-gd: #0054A6;
+  --bf-ink: #0B0B0B;
+  --bf-ink2: #4A4A4A;
+  --bf-ink3: #676D78;
+  --bf-line: #E4E8EF;
+  --bf-bg: #F3F5F9;
+  --bf-card: #ffffff;
+  --bf-soft: #F5F7FB;
+  --bf-n1: #ECEFF4;
+  --bf-n1t: #434A57;
+  --bf-n2: #CBD1DB;
+  --bf-red: #D13817;
+  --bf-redbg: #FDE6E0;
+  --bf-redt: #9E2A10;
+  --bf-ambg: #FFF0C9;
+  --bf-amt: #754800;
+  --bf-vibg: #E8E5FF;
+  --bf-vit: #3A2CB0;
+  --bf-inv: #1a1a2e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--bf-bg);
+  color: var(--bf-ink);
+  min-height: 100vh;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Sidebar (matches layout.tsx) ── */
+.sidebar {
+  position: fixed;
+  z-index: 30;
+  top: 14px;
+  left: 14px;
+  bottom: 14px;
+  width: 252px;
+  background: var(--bf-card);
+  border-radius: 22px;
+  padding: 16px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px 16px;
+}
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--bf-g);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.logo-text {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.nav-group-title {
+  padding: 14px 12px 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--bf-ink3);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--bf-ink2);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--bf-inv); color: #fff; }
+.nav-item.active { background: var(--bf-g); color: #fff; }
+
+.nav-item .nav-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nav-item .nav-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Main content area (matches layout.tsx) ── */
+.main {
+  margin-left: 280px;
+  max-width: 1500px;
+  padding: 0 14px 60px;
+}
+
+/* ── Top bar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  padding-top: 14px;
+  padding-bottom: 8px;
+  margin-top: -14px;
+  z-index: 20;
+  background: linear-gradient(var(--bf-bg) 82%, transparent);
+}
+.topbar-search {
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bf-card);
+  border-radius: 9999px;
+  height: 44px;
+  padding: 0 16px;
+}
+.topbar-search svg { width: 18px; height: 18px; color: var(--bf-ink3); stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.topbar-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--bf-ink);
+}
+.topbar-spacer { flex: 1; }
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bf-card);
+  border-radius: 9999px;
+  height: 44px;
+  padding: 0 16px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.topbar-user:hover { background: var(--bf-inv); color: #fff; }
+.topbar-user .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bf-inv);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ── Page content ── */
+.page-content {
+  min-height: 70vh;
+  padding-top: 8px;
+}
+
+/* ── Tender detail layout ── */
+.tender-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: calc(100vh - 5rem);
+}
+
+/* ── Header row ── */
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--bf-ink2);
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: var(--bf-card);
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.back-btn:hover { background: var(--bf-inv); color: #fff; }
+.back-btn svg { width: 18px; height: 18px; }
+
+.header-info { flex: 1; min-width: 0; }
+.header-title-row { display: flex; align-items: center; gap: 8px; }
+.header-title-row h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 3px 11px;
+  white-space: nowrap;
+}
+.status-tag.analyzed { background: var(--bf-g2); color: var(--bf-gd); }
+.status-tag.analyzing { background: var(--bf-vibg); color: var(--bf-vit); }
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--bf-ink2);
+  margin-top: 4px;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+.header-meta .mono { font-family: 'Courier New', monospace; }
+.header-meta .bold { font-weight: 700; color: var(--bf-ink); }
+.header-meta .win { font-weight: 700; color: var(--bf-g); }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 13.5px;
+  background: var(--bf-g);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--bf-inv); }
+.btn-primary:active { transform: scale(0.96); }
+.btn-primary svg { width: 18px; height: 18px; }
+
+.btn-red-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 13.5px;
+  background: var(--bf-card);
+  color: var(--bf-redt);
+  border: none;
+  box-shadow: inset 0 0 0 1.3px var(--bf-redt);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-red-outline:hover { background: var(--bf-redt); color: #fff; }
+
+/* ── Split view ── */
+.split-view {
+  display: flex;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Left: PDF */
+.pdf-panel {
+  flex: 1;
+  min-width: 0;
+  background: var(--bf-card);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pdf-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--bf-line);
+}
+.pdf-topbar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pdf-topbar-label svg { width: 18px; height: 18px; color: var(--bf-redt); }
+.pdf-body {
+  flex: 1;
+  background: var(--bf-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--bf-ink3);
+}
+.pdf-body svg { width: 56px; height: 56px; color: var(--bf-n2); }
+.pdf-body .pdf-label { font-size: 15px; font-weight: 700; color: var(--bf-ink2); }
+.pdf-body .pdf-sub { font-size: 12px; }
+
+/* Right: Analysis panel */
+.analysis-panel {
+  width: 480px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+/* ── Tabs ── */
+.tab-bar {
+  display: inline-flex;
+  gap: 3px;
+  background: var(--bf-card);
+  border-radius: 9999px;
+  padding: 4px;
+  margin-bottom: 14px;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bf-ink2);
+  background: transparent;
+}
+.tab-btn:hover { background: var(--bf-inv); color: #fff; }
+.tab-btn.active { background: var(--bf-g); color: #fff; }
+.tab-btn svg { width: 14px; height: 14px; }
+.tab-badge {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 1px 6px;
+  background: var(--bf-soft);
+  color: var(--bf-ink3);
+}
+.tab-btn.active .tab-badge { background: rgba(255,255,255,0.2); color: #fff; }
+
+/* ── Scrollable content ── */
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bf-n2) transparent;
+}
+.scroll-area > .space-y > * + * { margin-top: 14px; }
+
+/* ── Card ── */
+.card { background: var(--bf-card); border-radius: 22px; padding: 20px; }
+.card-sm { background: var(--bf-card); border-radius: 22px; padding: 16px; }
+
+/* ── Summary bar ── */
+.summary-cols {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.summary-col {
+  flex: 1;
+  text-align: center;
+}
+.summary-col .num { font-size: 20px; font-weight: 700; }
+.summary-col .label { font-size: 11px; font-weight: 600; }
+.summary-col.total .num { color: var(--bf-ink); }
+.summary-col.total .label { color: var(--bf-ink3); }
+.summary-col.pass .num { color: var(--bf-gd); }
+.summary-col.pass .label { color: var(--bf-gd); }
+.summary-col.fail .num { color: var(--bf-redt); }
+.summary-col.fail .label { color: var(--bf-redt); }
+.summary-col.insuf .num { color: var(--bf-amt); }
+.summary-col.insuf .label { color: var(--bf-amt); }
+.summary-col.gap .num { color: var(--bf-vit); }
+.summary-col.gap .label { color: var(--bf-vit); }
+
+.reeval-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bf-line);
+}
+.btn-reeval {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--bf-vibg);
+  color: var(--bf-vit);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.btn-reeval:hover { opacity: 0.8; }
+.btn-reeval svg { width: 14px; height: 14px; }
+
+/* ── Re-eval banner ── */
+.reeval-banner {
+  background: var(--bf-g2);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.reeval-banner svg { width: 20px; height: 20px; color: var(--bf-g); flex-shrink: 0; }
+.reeval-banner .reeval-text { flex: 1; min-width: 0; }
+.reeval-banner .reeval-title { font-size: 13px; font-weight: 700; color: var(--bf-gd); }
+.reeval-banner .reeval-sub { font-size: 12.5px; font-weight: 600; color: var(--bf-g); margin-top: 2px; }
+
+/* ── Group card ── */
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.group-header .group-icon { color: var(--bf-g); display: flex; }
+.group-header .group-icon svg { width: 16px; height: 16px; }
+.group-header .group-title { font-size: 13px; font-weight: 700; letter-spacing: 0.03em; flex: 1; }
+.group-header .group-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bf-ink3);
+  background: var(--bf-n1);
+  border-radius: 9999px;
+  padding: 2px 8px;
+}
+
+/* ── Matching item ── */
+.match-items > * + * { margin-top: 8px; }
+.match-item {
+  border-radius: 14px;
+  background: var(--bf-soft);
+  overflow: hidden;
+}
+.match-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  transition: background 0.15s;
+}
+.match-header:hover { background: rgba(255,255,255,0.4); }
+.match-header-content { flex: 1; min-width: 0; }
+.match-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.match-raw { font-size: 12.5px; color: var(--bf-ink2); margin-top: 4px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.match-chevron { flex-shrink: 0; color: var(--bf-ink3); }
+.match-chevron svg { width: 16px; height: 16px; }
+
+/* Badges */
+.badge-id {
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--bf-ink3);
+}
+.conclusion-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 2px 10px;
+}
+.conclusion-tag svg { width: 12px; height: 12px; }
+.conclusion-tag.pass { background: var(--bf-g2); color: var(--bf-gd); }
+.conclusion-tag.fail { background: var(--bf-redbg); color: var(--bf-redt); }
+.conclusion-tag.insuf { background: var(--bf-ambg); color: var(--bf-amt); }
+.conclusion-tag.other { background: var(--bf-n1); color: var(--bf-n1t); }
+
+.reeval-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 2px 6px;
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+.reeval-badge svg { width: 10px; height: 10px; }
+
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 3px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.type-badge.required { background: var(--bf-redbg); color: var(--bf-redt); }
+.type-badge.scored { background: var(--bf-vibg); color: var(--bf-vit); }
+.type-badge.other { background: var(--bf-n1); color: var(--bf-n1t); }
+
+.source-btn {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bf-g);
+  background: var(--bf-n1);
+  border-radius: 7px;
+  padding: 1px 8px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.source-btn:hover { background: var(--bf-inv); color: #fff; }
+
+/* Expanded body */
+.match-body {
+  display: none;
+  padding: 0 12px 12px;
+}
+.match-body > * + * { margin-top: 12px; }
+.match-item.expanded .match-body { display: block; }
+.match-item.expanded .chevron-down { display: none; }
+.match-item.expanded .chevron-up { display: inline; }
+.match-item:not(.expanded) .chevron-up { display: none; }
+
+.detail-box {
+  border-radius: 10px;
+  padding: 12px;
+}
+.detail-box.reasoning { background: rgba(255,255,255,0.6); }
+.detail-box.evidence { background: rgba(255,255,255,0.6); }
+.detail-box.gap-box { background: var(--bf-redbg); }
+
+.detail-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.detail-label.neutral { color: var(--bf-ink3); }
+.detail-label.red { color: var(--bf-redt); }
+
+.detail-text {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.detail-text.neutral { color: var(--bf-ink2); }
+.detail-text.red { color: var(--bf-redt); }
+
+.evidence-list { list-style: none; }
+.evidence-list > li + li { margin-top: 4px; }
+.evidence-list li {
+  font-size: 12px;
+  color: var(--bf-ink2);
+  font-weight: 500;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.evidence-list li .bullet { color: var(--bf-g); margin-top: 2px; flex-shrink: 0; }
+
+/* ── Win probability card ── */
+.win-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.win-header .win-icon { color: var(--bf-g); display: flex; }
+.win-header .win-icon svg { width: 16px; height: 16px; }
+.win-header .win-title { font-size: 13px; font-weight: 700; letter-spacing: 0.03em; }
+
+.win-ring-wrap { display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.win-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.win-ring svg { width: 120px; height: 120px; }
+.win-ring .ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.win-ring .ring-pct {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.win-ring .ring-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--bf-ink3);
+}
+
+.confidence-badge {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.confidence-badge span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 3px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--bf-soft);
+  color: var(--bf-ink2);
+}
+
+.win-reasoning {
+  background: var(--bf-soft);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.win-reasoning p { font-size: 12px; color: var(--bf-ink2); line-height: 1.6; font-weight: 500; }
+
+.sw-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.sw-header svg { width: 14px; height: 14px; }
+.sw-header.strength svg { color: var(--bf-g); }
+.sw-header.strength p { font-size: 12px; font-weight: 700; color: var(--bf-g); }
+.sw-header.weakness svg { color: var(--bf-redt); }
+.sw-header.weakness p { font-size: 12px; font-weight: 700; color: var(--bf-redt); }
+
+.sw-list > * + * { margin-top: 4px; }
+.sw-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.sw-item svg { width: 12px; height: 12px; margin-top: 2px; flex-shrink: 0; }
+.sw-item span { font-size: 12px; font-weight: 500; }
+.sw-item.strength { background: var(--bf-g2); }
+.sw-item.strength svg { color: var(--bf-g); }
+.sw-item.weakness { background: var(--bf-redbg); }
+.sw-item.weakness svg { color: var(--bf-redt); }
+
+.mb-12 { margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ════ Sidebar (matches layout.tsx) ════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <g transform="translate(1 1) scale(.917)" fill="#fff">
+          <path opacity=".62" d="M4.5 3h7.75a5 5 0 010 10H4.5z"/>
+          <path d="M4.5 10.5h9.75a5.25 5.25 0 010 10.5H4.5z"/>
+        </g>
+      </svg>
+    </div>
+    <span class="logo-text">BidFusion</span>
+  </div>
+
+  <nav style="flex:1; display:flex; flex-direction:column; gap:2px;">
+    <div class="nav-group-title">Van hanh</div>
+    <a class="nav-item" href="02-dashboard.html">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      Tong quan
+    </a>
+    <a class="nav-item" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+      Ho so nang luc
+    </a>
+    <a class="nav-item active" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      Tim co hoi
+    </a>
+    <a class="nav-item" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span>
+      Chien luoc de xuat
+    </a>
+    <a class="nav-item" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></span>
+      Quan ly goi thau
+    </a>
+    <a class="nav-item" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+      Ket qua dau thau
+    </a>
+
+    <div class="nav-group-title">Cau hinh</div>
+    <a class="nav-item" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></span>
+      Doanh nghiep
+    </a>
+    <a class="nav-item" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 009 9"/></svg></span>
+      Quy trinh
+    </a>
+    <a class="nav-item" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>
+      Nguon luc
+    </a>
+    <a class="nav-item" href="#">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
+      Quan tri
+    </a>
+  </nav>
+</aside>
+
+<!-- ════ Main ════ -->
+<div class="main">
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input placeholder="Tim goi thau, hop dong, nhan su">
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-user">
+      <div class="avatar">NM</div>
+      <span>Nguyen Minh</span>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <div class="tender-layout">
+
+      <!-- ── Header ── -->
+      <div class="header-row">
+        <a class="back-btn" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Quay lai</span>
+        </a>
+        <div class="header-info">
+          <div class="header-title-row">
+            <h1>Nang cap he thong mang WAN va bao mat cho 28 chi nhanh Ngan hang Phat trien Viet Nam (VDB)</h1>
+            <span class="status-tag analyzed">Da phan tich</span>
+          </div>
+          <div class="header-meta">
+            <span class="mono">IB2400523004</span>
+            <span>&middot;</span>
+            <span>Ngan hang Phat trien Viet Nam</span>
+            <span>&middot;</span>
+            <span class="bold">45.0 ty VND</span>
+            <span>&middot;</span>
+            <span class="win">30% kha nang trung</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            Chay AI phan tich
+          </button>
+          <button class="btn-red-outline">Bo theo doi</button>
+        </div>
+      </div>
+
+      <!-- ── Split view ── -->
+      <div class="split-view">
+
+        <!-- Left: PDF placeholder -->
+        <div class="pdf-panel">
+          <div class="pdf-topbar">
+            <div class="pdf-topbar-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Ho so moi thau (PDF)
+            </div>
+          </div>
+          <div class="pdf-body">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <div class="pdf-label">HSMT PDF Preview</div>
+            <div class="pdf-sub">83 trang</div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis panel -->
+        <div class="analysis-panel">
+
+          <!-- Tabs -->
+          <div class="tab-bar">
+            <button class="tab-btn" onclick="switchTab('tab-extract', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Boc tach AI
+            </button>
+            <button class="tab-btn active" onclick="switchTab('tab-match', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Doi chieu
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-activities', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+              Viec can lam
+              <span class="tab-badge">5</span>
+            </button>
+          </div>
+
+          <!-- Scrollable content -->
+          <div class="scroll-area">
+
+            <!-- ═══ Tab: Doi chieu ═══ -->
+            <div class="space-y" id="tab-match">
+
+              <!-- Summary bar -->
+              <div class="card-sm">
+                <div class="summary-cols">
+                  <div class="summary-col total">
+                    <p class="num">12</p>
+                    <p class="label">Tong</p>
+                  </div>
+                  <div class="summary-col pass">
+                    <p class="num">5</p>
+                    <p class="label">Dat</p>
+                  </div>
+                  <div class="summary-col fail">
+                    <p class="num">2</p>
+                    <p class="label">Khong dat</p>
+                  </div>
+                  <div class="summary-col insuf">
+                    <p class="num">5</p>
+                    <p class="label">Chua du can cu</p>
+                  </div>
+                  <div class="summary-col gap">
+                    <p class="num">7</p>
+                    <p class="label">Co gap</p>
+                  </div>
+                </div>
+                <div class="reeval-row">
+                  <button class="btn-reeval">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                    Danh gia lai voi HSNL hien tai
+                  </button>
+                </div>
+              </div>
+
+              <!-- Re-eval banner -->
+              <div class="reeval-banner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                <div class="reeval-text">
+                  <p class="reeval-title">2 tieu chi duoc danh gia lai sau khi HSNL cap nhat</p>
+                  <p class="reeval-sub">2 tieu chi nang hang thanh "Dat"</p>
+                </div>
+              </div>
+
+              <!-- ── Group: TU CACH HOP LE ── -->
+              <div class="card">
+                <header class="group-header">
+                  <span class="group-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                  </span>
+                  <h2 class="group-title">TU CACH HOP LE</h2>
+                  <span class="group-count">4</span>
+                </header>
+                <div class="match-items">
+
+                  <!-- TC-001 (expanded, re-evaluated) -->
+                  <div class="match-item expanded">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">TC-001</span>
+                          <span class="conclusion-tag pass">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Dat
+                          </span>
+                          <span class="reeval-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                            Chua du can cu&#8594;Dat
+                          </span>
+                          <span class="type-badge required">bat buoc</span>
+                          <button class="source-btn" onclick="event.stopPropagation()">p.5</button>
+                        </div>
+                        <p class="match-raw">Giay chung nhan dang ky kinh doanh hoac Giay chung nhan dang ky doanh nghiep dang con hieu luc, trong do co nganh nghe phu hop voi goi thau.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">HSNL cung cap ban sao cong chung GCNDKDN so 0101234567, cap ngay 15/03/2018. Nganh nghe kinh doanh bao gom "Lap dat he thong dien, he thong cap thoat nuoc va xay dung khac" (ma 4321) phu hop voi pham vi goi thau.</p>
+                      </div>
+                      <div class="detail-box evidence">
+                        <p class="detail-label neutral">BANG CHUNG SU DUNG</p>
+                        <ul class="evidence-list">
+                          <li><span class="bullet">&bull;</span><span>GCNDKDN so 0101234567, cap 15/03/2018</span></li>
+                          <li><span class="bullet">&bull;</span><span>Ma nganh 4321 - Lap dat he thong dien</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TC-002 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">TC-002</span>
+                          <span class="conclusion-tag insuf">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            Chua du can cu
+                          </span>
+                          <span class="type-badge required">bat buoc</span>
+                        </div>
+                        <p class="match-raw">Cam ket khong trong qua trinh giai the, pha san hoac no khong co kha nang chi tra.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">Chua tim thay van ban cam ket hoac xac nhan tuong ung trong HSNL hien tai. Can bo sung ban cam ket co chu ky va dau doanh nghiep.</p>
+                      </div>
+                      <div class="detail-box gap-box">
+                        <p class="detail-label red">THIEU SOT / KHOANG TRONG</p>
+                        <p class="detail-text red">Can bo sung ban cam ket khong trong qua trinh giai the / pha san co chu ky va con dau.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TC-003 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">TC-003</span>
+                          <span class="conclusion-tag insuf">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            Chua du can cu
+                          </span>
+                        </div>
+                        <p class="match-raw">Bao dam canh tranh trong dau thau theo quy dinh tai Dieu 6 Luat Dau thau.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">Khong co thong tin ve co cau co dong trong HSNL. Can bo sung ban ke khai hoac cam ket bao dam canh tranh.</p>
+                      </div>
+                      <div class="detail-box gap-box">
+                        <p class="detail-label red">THIEU SOT / KHOANG TRONG</p>
+                        <p class="detail-text red">Thieu ban ke khai hoac cam ket bao dam canh tranh trong dau thau.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TC-004 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">TC-004</span>
+                          <span class="conclusion-tag pass">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Dat
+                          </span>
+                          <span class="type-badge required">bat buoc</span>
+                          <button class="source-btn" onclick="event.stopPropagation()">p.8</button>
+                        </div>
+                        <p class="match-raw">Thue va nghia vu tai chinh voi Nha nuoc - hoan thanh nghia vu thue nam gan nhat.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">HSNL dinh kem xac nhan hoan thanh nghia vu thue nam 2024 do Chi cuc Thue quan Cau Giay cap ngay 20/01/2025.</p>
+                      </div>
+                      <div class="detail-box evidence">
+                        <p class="detail-label neutral">BANG CHUNG SU DUNG</p>
+                        <ul class="evidence-list">
+                          <li><span class="bullet">&bull;</span><span>Xac nhan hoan thanh nghia vu thue nam 2024, Chi cuc Thue quan Cau Giay, 20/01/2025</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ── Group: NANG LUC TAI CHINH ── -->
+              <div class="card">
+                <header class="group-header">
+                  <span class="group-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                  </span>
+                  <h2 class="group-title">NANG LUC TAI CHINH</h2>
+                  <span class="group-count">3</span>
+                </header>
+                <div class="match-items">
+
+                  <!-- TC-007 (re-evaluated) -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">TC-007</span>
+                          <span class="conclusion-tag pass">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Dat
+                          </span>
+                          <span class="reeval-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                            Khong dat&#8594;Dat
+                          </span>
+                          <span class="type-badge required">bat buoc</span>
+                          <button class="source-btn" onclick="event.stopPropagation()">p.12</button>
+                        </div>
+                        <p class="match-raw">Doanh thu trung binh hang nam trong 3 nam gan nhat (2022-2024) toi thieu 90 ty VND.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">Bao cao tai chinh kiem toan cho thay doanh thu trung binh 3 nam: 112.5 ty VND. Vuot nguong yeu cau 25%.</p>
+                      </div>
+                      <div class="detail-box evidence">
+                        <p class="detail-label neutral">BANG CHUNG SU DUNG</p>
+                        <ul class="evidence-list">
+                          <li><span class="bullet">&bull;</span><span>BCTC kiem toan 2022: doanh thu 98.2 ty VND</span></li>
+                          <li><span class="bullet">&bull;</span><span>BCTC kiem toan 2023: doanh thu 115.8 ty VND</span></li>
+                          <li><span class="bullet">&bull;</span><span>BCTC kiem toan 2024: doanh thu 123.5 ty VND</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TC-008 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">TC-008</span>
+                          <span class="conclusion-tag pass">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Dat
+                          </span>
+                          <span class="type-badge required">bat buoc</span>
+                        </div>
+                        <p class="match-raw">Gia tri tai san rong duong trong nam tai chinh gan nhat; khong co y kien kiem toan ngoai tru trong yeu.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">Tai san rong nam 2024: 68.3 ty VND (duong). Bao cao kiem toan cho y kien chap nhan toan phan.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TC-009 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">TC-009</span>
+                          <span class="conclusion-tag insuf">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            Chua du can cu
+                          </span>
+                          <span class="type-badge required">bat buoc</span>
+                        </div>
+                        <p class="match-raw">Nguon luc tai chinh san co toi thieu 9 ty VND (20% gia tri goi thau) duoi dang tien mat hoac han muc tin dung.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">Chua tim thay thu xac nhan han muc tin dung hoac sao ke tai khoan ngan hang trong HSNL. Can bo sung.</p>
+                      </div>
+                      <div class="detail-box gap-box">
+                        <p class="detail-label red">THIEU SOT / KHOANG TRONG</p>
+                        <p class="detail-text red">Thieu thu xac nhan han muc tin dung hoac sao ke ngan hang chung minh nguon luc tai chinh san co.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ── Group: NANG LUC KINH NGHIEM ── -->
+              <div class="card">
+                <header class="group-header">
+                  <span class="group-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  </span>
+                  <h2 class="group-title">NANG LUC KINH NGHIEM</h2>
+                  <span class="group-count">3</span>
+                </header>
+                <div class="match-items">
+
+                  <!-- NL-001 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">NL-001</span>
+                          <span class="conclusion-tag pass">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Dat
+                          </span>
+                          <span class="type-badge required">bat buoc</span>
+                          <button class="source-btn" onclick="event.stopPropagation()">p.15</button>
+                        </div>
+                        <p class="match-raw">Co it nhat 3 hop dong tuong tu ve tinh chat va quy mo trong 5 nam gan nhat.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">HSNL liet ke 4 hop dong trien khai he thong mang WAN cho cac ngan hang thuong mai, trong do 3 hop dong co gia tri tren 20 ty VND.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- NL-002 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">NL-002</span>
+                          <span class="conclusion-tag fail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            Khong dat
+                          </span>
+                          <span class="type-badge scored">cham diem</span>
+                          <button class="source-btn" onclick="event.stopPropagation()">p.18</button>
+                        </div>
+                        <p class="match-raw">Hop dong tuong tu co gia tri tren 40 ty VND trong linh vuc bao mat mang.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">Cac hop dong tuong tu co gia tri lon nhat la 32 ty VND, chua dat nguong 40 ty VND. Khong co hop dong nao tap trung vao bao mat mang.</p>
+                      </div>
+                      <div class="detail-box gap-box">
+                        <p class="detail-label red">THIEU SOT / KHOANG TRONG</p>
+                        <p class="detail-text red">Chua co hop dong tuong tu voi quy mo tren 40 ty VND trong linh vuc bao mat mang.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- NL-003 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">NL-003</span>
+                          <span class="conclusion-tag fail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            Khong dat
+                          </span>
+                          <span class="type-badge scored">cham diem</span>
+                          <button class="source-btn" onclick="event.stopPropagation()">p.22</button>
+                        </div>
+                        <p class="match-raw">Nhan su chu chot co chung chi Cisco CCNP Security hoac tuong duong.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">Doi ngu nhan su de xuat chi co chung chi CCNA, chua dat cap do CCNP Security theo yeu cau HSMT.</p>
+                      </div>
+                      <div class="detail-box gap-box">
+                        <p class="detail-label red">THIEU SOT / KHOANG TRONG</p>
+                        <p class="detail-text red">Doi ngu chua co chung chi Cisco CCNP Security hoac tuong duong.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ── Group: YEU CAU KY THUAT ── -->
+              <div class="card">
+                <header class="group-header">
+                  <span class="group-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                  </span>
+                  <h2 class="group-title">YEU CAU KY THUAT</h2>
+                  <span class="group-count">2</span>
+                </header>
+                <div class="match-items">
+
+                  <!-- KT-001 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">KT-001</span>
+                          <span class="conclusion-tag insuf">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            Chua du can cu
+                          </span>
+                          <span class="type-badge scored">cham diem</span>
+                          <button class="source-btn" onclick="event.stopPropagation()">p.35</button>
+                        </div>
+                        <p class="match-raw">Giai phap ky thuat phai dam bao tinh san sang (availability) toi thieu 99.9% cho he thong mang WAN.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">HSNL chua trinh bay cu the giai phap dam bao availability 99.9%. Can bo sung phuong an du phong va SLA cam ket.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- KT-002 -->
+                  <div class="match-item">
+                    <div class="match-header" onclick="toggleItem(this)">
+                      <div class="match-header-content">
+                        <div class="match-badges">
+                          <span class="badge-id">KT-002</span>
+                          <span class="conclusion-tag insuf">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            Chua du can cu
+                          </span>
+                          <span class="type-badge scored">cham diem</span>
+                          <button class="source-btn" onclick="event.stopPropagation()">p.40</button>
+                        </div>
+                        <p class="match-raw">Chung chi ISO 27001 hoac tuong duong cho he thong quan ly an toan thong tin.</p>
+                      </div>
+                      <span class="match-chevron">
+                        <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                      </span>
+                    </div>
+                    <div class="match-body">
+                      <div class="detail-box reasoning">
+                        <p class="detail-label neutral">LY DO DANH GIA</p>
+                        <p class="detail-text neutral">HSNL chua dinh kem chung chi ISO 27001. Can bo sung ban sao chung chi con hieu luc.</p>
+                      </div>
+                      <div class="detail-box gap-box">
+                        <p class="detail-label red">THIEU SOT / KHOANG TRONG</p>
+                        <p class="detail-text red">Thieu chung chi ISO 27001 hoac tuong duong.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ── Win Probability ── -->
+              <div class="card">
+                <header class="win-header">
+                  <span class="win-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 001.272 1.272L21 12l-5.813 1.912a2 2 0 00-1.272 1.272L12 21l-1.912-5.813a2 2 0 00-1.272-1.272L3 12l5.813-1.912a2 2 0 001.272-1.272L12 3z"/></svg>
+                  </span>
+                  <h2 class="win-title">KHA NANG TRUNG THAU</h2>
+                </header>
+
+                <!-- Win Ring: viewBox 0 0 100 100, r=42 -->
+                <div class="win-ring-wrap">
+                  <div class="win-ring">
+                    <svg width="120" height="120" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="var(--bf-soft)" stroke-width="8"/>
+                      <circle cx="50" cy="50" r="42" fill="none"
+                        stroke="#ef4444" stroke-width="8" stroke-linecap="round"
+                        stroke-dasharray="263.89"
+                        stroke-dashoffset="184.72"
+                        transform="rotate(-90 50 50)"
+                        style="transition: all 0.7s;"/>
+                    </svg>
+                    <div class="ring-label">
+                      <span class="ring-pct" style="color:#ef4444;">30%</span>
+                      <span class="ring-sub">kha nang</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Confidence -->
+                <div class="confidence-badge">
+                  <span>Do tin cay: medium</span>
+                </div>
+
+                <!-- Reasoning -->
+                <div class="win-reasoning">
+                  <p>Ho so hien tai dap ung duoc phan lon yeu cau ve tu cach hop le va nang luc tai chinh, tuy nhien van con 5 tieu chi chua du can cu va 2 tieu chi khong dat. Kha nang trung co the cai thien dang ke neu bo sung day du ho so theo danh sach viec can lam.</p>
+                </div>
+
+                <!-- Strengths -->
+                <div class="mb-12">
+                  <div class="sw-header strength">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    <p>Diem manh</p>
+                  </div>
+                  <div class="sw-list">
+                    <div class="sw-item strength">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      <span>Doanh thu trung binh vuot nguong yeu cau 25%, the hien nang luc tai chinh vung chac</span>
+                    </div>
+                    <div class="sw-item strength">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      <span>Co kinh nghiem trien khai he thong mang WAN cho 3 ngan hang thuong mai quy mo tuong duong</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Weaknesses -->
+                <div>
+                  <div class="sw-header weakness">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                    <p>Diem yeu / Rui ro</p>
+                  </div>
+                  <div class="sw-list">
+                    <div class="sw-item weakness">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <span>Thieu 5 tai lieu chung minh quan trong (cam ket, han muc tin dung, chung chi ISO)</span>
+                    </div>
+                    <div class="sw-item weakness">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <span>Chua co hop dong tuong tu voi quy mo tren 40 ty VND trong linh vuc bao mat mang</span>
+                    </div>
+                    <div class="sw-item weakness">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <span>Doi ngu nhan su de xuat chua co chung chi Cisco CCNP Security theo yeu cau HSMT</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /tab-match -->
+
+            <!-- ═══ Tab: Boc tach AI ═══ -->
+            <div class="space-y" id="tab-extract" style="display:none;">
+              <div class="card" style="text-align:center; padding:40px;">
+                <p style="font-size:15px; font-weight:600; color:var(--bf-ink2);">Tab Boc tach AI</p>
+                <p style="font-size:13px; margin-top:4px; color:var(--bf-ink3);">Thong tin tong hop tu HSMT se hien thi tai day.</p>
+              </div>
+            </div>
+
+            <!-- ═══ Tab: Viec can lam ═══ -->
+            <div class="space-y" id="tab-activities" style="display:none;">
+              <div class="card" style="text-align:center; padding:40px;">
+                <p style="font-size:15px; font-weight:600; color:var(--bf-ink2);">Viec can lam (5)</p>
+                <p style="font-size:13px; margin-top:4px; color:var(--bf-ink3);">Danh sach hanh dong can thuc hien de tang kha nang trung thau.</p>
+              </div>
+            </div>
+
+          </div><!-- /scroll-area -->
+        </div><!-- /analysis-panel -->
+      </div><!-- /split-view -->
+    </div><!-- /tender-layout -->
+  </div><!-- /page-content -->
+</div><!-- /main -->
+
+<script>
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.scroll-area > .space-y').forEach(function(t) { t.style.display = 'none'; });
+  document.getElementById(tabId).style.display = '';
+}
+
+function toggleItem(header) {
+  var item = header.closest('.match-item');
+  // Close all other items
+  document.querySelectorAll('.match-item.expanded').forEach(function(el) {
+    if (el !== item) el.classList.remove('expanded');
+  });
+  item.classList.toggle('expanded');
+}
+</script>
+</body>
+</html>

@@ -34,13 +34,43 @@ class Settings(BaseSettings):
     VNPT_API_BASE_URL: str = "https://api.vnpt.ai/v1"
     VNPT_API_KEY: str = ""
 
-    API_KEY: str = ""  # Gemini API key
+    API_KEY: str = ""  # Primary Gemini API key
+    API_KEY_BACKUP: str = ""  # Optional single backup Gemini API key
+    GEMINI_API_KEY: str = ""  # Optional alias for API_KEY
+    GEMINI_API_KEYS: str = ""  # Optional comma-separated list of Gemini API keys for auto-rotation
+    GEMINI_EMBED_MODEL: str = "gemini-embedding-001"
+    GEMINI_EMBED_DIM: int = 3072
 
-    # Azure AI
+    # VNPT SmartBot
+    SMARTBOT_ACCESS_TOKEN: str = ""
+    SMARTBOT_BOT_ID: str = ""
+    SMARTBOT_TOKEN_ID: str = ""
+    SMARTBOT_TOKEN_KEY: str = ""
+    SMARTBOT_URL: str = "https://assistant-stream.vnpt.vn/v1/conversation"
+
+    # Azure AI (optional, legacy)
     AZURE_DI_ENDPOINT: str = ""
     AZURE_DI_KEY: str = ""
 
+    # LLM provider: "gemini" or "smartbot"
+    LLM_PROVIDER: str = "gemini"
+
     BACKEND_CORS_ORIGINS: str = "http://localhost:3000"
+
+    @property
+    def gemini_api_keys(self) -> list[str]:
+        keys: list[str] = []
+        pool = [p.strip() for p in (self.GEMINI_API_KEYS or "").split(",") if p.strip()]
+        for raw in [*pool, self.API_KEY, self.GEMINI_API_KEY, self.API_KEY_BACKUP]:
+            k = (raw or "").strip()
+            if k and k not in keys:
+                keys.append(k)
+        return keys
+
+    @property
+    def gemini_api_key(self) -> str:
+        keys = self.gemini_api_keys
+        return keys[0] if keys else ""
 
     @property
     def cors_origins(self) -> list[str]:

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from": "survey_10_ehsmt.json (10 real Vietnamese E-HSMTs, 2x5 types: XL, HH, PTV, TV, HHop)",
+  "tiers": {
+    "core": {
+      "label": "CORE — Cố định / dùng chung mọi gói & mọi lĩnh vực",
+      "criteria": [
+        { "canonical_key": "GPKD_CAP_DN", "survey_pct": 100, "db_table": "companies", "fields": ["tax_code", "established_date", "charter_capital", "industry", "settings.enterprise_size"] },
+        { "canonical_key": "BAO_DAM_CANH_TRANH", "survey_pct": 100, "db_table": "companies", "fields": ["settings.legal_declarations"], "declaration_only": true },
+        { "canonical_key": "KHONG_CAM_THAU", "survey_pct": 100, "db_table": "companies", "fields": ["settings.legal_declarations.not_banned"], "declaration_only": true },
+        { "canonical_key": "KHONG_HINH_SU", "survey_pct": 100, "db_table": "companies", "fields": ["settings.legal_declarations.not_bankrupt", "settings.legal_declarations.no_criminal_record"], "declaration_only": true },
+        { "canonical_key": "THUE_NGHIA_VU", "survey_pct": 100, "db_table": "companies", "fields": ["settings.tax_clearance"] },
+        { "canonical_key": "BCTC_TSR", "survey_pct": 80, "note": "Có ở XL/HH/PTV/HHop; TV=0/2", "db_table": "financials", "fields": ["year", "equity", "total_assets", "audited"] },
+        { "canonical_key": "BCTC_DTBQ", "survey_pct": 80, "note": "Có ở XL/HH/PTV/HHop; TV=0/2", "db_table": "financials", "fields": ["year", "revenue", "audited"] },
+        { "canonical_key": "UY_TIN_THAU", "survey_pct": 80, "note": "Có ở XL/HH/PTV/HHop; TV=0/2", "db_table": "contracts", "fields": ["status", "completion_date", "acceptance_note"] },
+        { "canonical_key": "CHUNG_CHI_ISO", "survey_pct": 30, "note": "ISO 9001/27001 thường dùng chung khi HSMT yêu cầu", "db_table": "certifications", "fields": ["cert_name", "issuer", "expiry_date", "status"] }
+      ]
+    },
+    "domain_core": {
+      "label": "DOMAIN_CORE — Dùng chung trong cùng lĩnh vực (khác nhau giữa XL / HH / PTV / TV / HHop)",
+      "criteria": [
+        { "canonical_key": "HD_TUONG_TU", "survey_pct": 100, "db_table": "contracts", "fields": ["contract_name", "contract_value", "scope", "relevant_keywords.sector", "relevant_keywords.project_grade", "relevant_keywords.structure_type", "relevant_keywords.role"] },
+        { "canonical_key": "NHAN_SU_CHU_CHOT", "survey_pct": 100, "db_table": "personnel", "fields": ["full_name", "position", "qualification", "years_experience", "certifications", "cert_expiry", "projects_participated"] },
+        { "canonical_key": "NGUON_LUC_TC", "survey_pct": 60, "note": "XL:2/2, PTV:2/2, HHop:2/2; HH:0/2, TV:0/2", "db_table": "financials", "fields": ["credit_line", "total_assets"] },
+        { "canonical_key": "THIET_BI", "survey_pct": 60, "note": "XL:2/2, PTV:2/2, HHop:2/2; HH:0/2, TV:0/2", "db_table": "equipment", "fields": ["equipment_name", "quantity", "capacity", "condition", "status_label", "description"] },
+        { "canonical_key": "DOI_TAC_THAU_PHU", "survey_pct": 80, "note": "Danh bạ hãng/đối tác thường xuyên (MAF, CO/CQ, thầu phụ)", "db_table": "partners", "fields": ["partner_name", "partnership_type", "capability", "cooperation_since"] }
+      ]
+    },
+    "variable": {
+      "label": "VARIABLE — Biến thiên theo từng E-HSMT cụ thể (KHÔNG lưu cố định trong HSNL gốc)",
+      "items": [
+        "Ngưỡng định lượng riêng của gói (BĐDT, hiệu lực bảo lãnh, DTBQ min, NLTC min, giá trị HĐTT V)",
+        "Hồ sơ biểu mẫu lập theo gói (Đơn dự thầu, Bảng giá, Tiến độ, Thư bảo lãnh ngân hàng)",
+        "Giải pháp kỹ thuật / Thuyết minh biện pháp tổ chức thi công",
+        "Thỏa thuận liên danh (Mẫu 03) & phân chia phạm vi thầu phụ riêng từng gói",
+        "Cam kết độc lập cạnh tranh đối với đúng Chủ đầu tư / Tư vấn cụ thể của gói",
+        "Yêu cầu bảo hành & phạt chậm tiến độ cụ thể của hợp đồng"
+      ]
+    }
+  }
+}

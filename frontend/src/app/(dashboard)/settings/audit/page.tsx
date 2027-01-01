@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Search, History } from "lucide-react";
+import { Paginated } from "@/components/paginated";
 
 const logs = [
   { id: "LOG01", time: "29/12/2026 14:32", user: "Nguyễn Văn A", action: "Cập nhật", target: "Bộ lọc cơ hội", detail: "Thêm lĩnh vực 'An toàn thông tin'", ip: "192.168.1.45" },
@@ -65,44 +66,48 @@ export default function AuditPage() {
           </div>
         </header>
 
-        <div className="overflow-x-auto -mx-2">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Thời gian</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Người dùng</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Thao tác</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Đối tượng</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Chi tiết</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">IP</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((l) => (
-                <tr key={l.id} className="group">
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] whitespace-nowrap rounded-l-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {l.time}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-bold text-[13px] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {l.user}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {actionTag(l.action)}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {l.target}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] max-w-[320px] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {l.detail}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-mono text-[12px] font-medium text-[var(--bf-ink3)] rounded-r-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {l.ip}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Paginated items={filtered} resetKey={search}>
+          {(rows) => (
+            <div className="overflow-x-auto -mx-2">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Thời gian</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Người dùng</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Thao tác</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Đối tượng</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Chi tiết</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">IP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((l) => (
+                    <tr key={l.id} className="group">
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] whitespace-nowrap rounded-l-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {l.time}
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-bold text-[13px] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {l.user}
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {actionTag(l.action)}
+                      </td>
+                      <td className="cell-text px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {l.target}
+                      </td>
+                      <td className="cell-text px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {l.detail}
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-mono text-[12px] font-medium text-[var(--bf-ink3)] rounded-r-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {l.ip}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Paginated>
       </div>
     </div>
   );

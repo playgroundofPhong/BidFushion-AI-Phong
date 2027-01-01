@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BidFusion -- Viec can lam</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bf-g: #0066CC;
+  --bf-g2: #E5F1FF;
+  --bf-gd: #0054A6;
+  --bf-ink: #0B0B0B;
+  --bf-ink2: #4A4A4A;
+  --bf-ink3: #676D78;
+  --bf-line: #E4E8EF;
+  --bf-bg: #F3F5F9;
+  --bf-card: #ffffff;
+  --bf-soft: #F5F7FB;
+  --bf-n1: #ECEFF4;
+  --bf-n1t: #434A57;
+  --bf-n2: #CBD1DB;
+  --bf-red: #D13817;
+  --bf-redbg: #FDE6E0;
+  --bf-redt: #9E2A10;
+  --bf-ambg: #FFF0C9;
+  --bf-amt: #754800;
+  --bf-vibg: #E8E5FF;
+  --bf-vit: #3A2CB0;
+  --bf-inv: #1a1a2e;
+  --bf-greenbg: #D4EDDA;
+  --bf-greent: #155724;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Manrope', -apple-system, sans-serif;
+  background: var(--bf-bg);
+  color: var(--bf-ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---- Sidebar (matches layout.tsx) ---- */
+.sidebar {
+  position: fixed;
+  z-index: 30;
+  top: 14px; left: 14px; bottom: 14px;
+  width: 252px;
+  background: var(--bf-card);
+  border-radius: 22px;
+  padding: 16px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px 16px;
+}
+.sidebar-logo-icon {
+  width: 34px; height: 34px;
+  border-radius: 11px;
+  background: var(--bf-g);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.sidebar-logo-text {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.nav-group-title {
+  padding: 14px 12px 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--bf-ink3);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--bf-ink2);
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+  text-decoration: none;
+  border: none;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+}
+.nav-item:hover {
+  background: var(--bf-inv);
+  color: #fff;
+}
+.nav-item.active {
+  background: var(--bf-g);
+  color: #fff;
+}
+.nav-item svg {
+  width: 18px; height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.nav-item .nav-label { flex: 1; }
+
+/* ---- Main ---- */
+.main {
+  margin-left: 280px;
+  max-width: 1500px;
+  padding: 0 14px 60px;
+}
+
+/* ---- Top bar ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  padding: 14px 0 8px;
+  z-index: 20;
+  background: linear-gradient(var(--bf-bg) 82%, transparent);
+}
+.search-box {
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bf-card);
+  border-radius: 9999px;
+  height: 44px;
+  padding: 0 16px;
+}
+.search-box svg {
+  width: 18px; height: 18px;
+  stroke: var(--bf-ink3);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.search-box input {
+  background: transparent;
+  outline: none;
+  border: none;
+  width: 100%;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--bf-ink);
+}
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bf-card);
+  border-radius: 9999px;
+  height: 44px;
+  padding: 0 16px;
+  font-weight: 600;
+  font-size: 13.5px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--bf-ink);
+  transition: all 0.15s;
+}
+.user-btn:hover {
+  background: var(--bf-inv);
+  color: #fff;
+}
+.user-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--bf-inv);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---- Split layout (matches tender detail) ---- */
+.split {
+  display: flex;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.split-left {
+  width: 50%;
+  border-right: 1px solid var(--bf-line);
+  background: #E8EAEE;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--bf-ink3);
+  position: relative;
+}
+.pdf-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.pdf-placeholder svg {
+  width: 56px; height: 56px;
+  stroke: var(--bf-n2);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pdf-label { font-size: 15px; font-weight: 700; color: var(--bf-ink2); }
+.pdf-pages { font-size: 12px; color: var(--bf-ink3); }
+
+.split-right {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bf-card);
+  overflow: hidden;
+}
+
+/* ---- Tender header in split ---- */
+.tender-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--bf-line);
+  flex-shrink: 0;
+}
+.tender-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bf-ink);
+  line-height: 1.4;
+}
+.tender-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+/* ---- Tabs bar ---- */
+.tabs-bar {
+  display: flex;
+  border-bottom: 2px solid var(--bf-line);
+  padding: 0 20px;
+  background: var(--bf-soft);
+  flex-shrink: 0;
+}
+.tab-btn {
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bf-ink3);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.15s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--bf-ink); }
+.tab-btn.active {
+  color: var(--bf-g);
+  border-bottom-color: var(--bf-g);
+  font-weight: 700;
+}
+.tab-count {
+  background: var(--bf-redbg);
+  color: var(--bf-redt);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 8px;
+  margin-left: 4px;
+}
+
+/* ---- Activities content ---- */
+.activities-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+.activities-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---- Badges ---- */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 3px 11px;
+  white-space: nowrap;
+}
+.badge-n1 { background: var(--bf-n1); color: var(--bf-n1t); }
+.badge-g2 { background: var(--bf-g2); color: var(--bf-gd); }
+.badge-vibg { background: var(--bf-vibg); color: var(--bf-vit); }
+
+/* Priority badges (matches priorityBadge function) */
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.priority-critical { background: #fecaca; color: #b91c1c; }
+.priority-high { background: #fed7aa; color: #c2410c; }
+.priority-medium { background: #fef08a; color: #a16207; }
+.priority-low { background: var(--bf-n1); color: var(--bf-n1t); }
+
+/* ---- Progress bar card ---- */
+.progress-card {
+  background: var(--bf-card);
+  border-radius: 22px;
+  padding: 16px;
+}
+.progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.progress-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.progress-pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bf-g);
+}
+.progress-bar {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--bf-soft);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--bf-g);
+  transition: width 0.5s;
+}
+.progress-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bf-ink3);
+}
+
+/* ---- Group card ---- */
+.group-card {
+  background: var(--bf-card);
+  border-radius: 22px;
+  padding: 20px;
+}
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.group-header svg {
+  width: 16px; height: 16px;
+  stroke: var(--bf-g);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.group-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex: 1;
+}
+.group-counter {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bf-ink3);
+  background: var(--bf-soft);
+  border-radius: 9999px;
+  padding: 2px 8px;
+}
+
+/* ---- Activity items ---- */
+.act-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.act-item {
+  border-radius: 14px;
+  background: var(--bf-soft);
+  overflow: hidden;
+}
+.act-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+}
+.act-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.act-icon svg {
+  width: 18px; height: 18px;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.act-icon-done svg { stroke: var(--bf-g); }
+.act-icon-todo svg { stroke: var(--bf-ink3); }
+
+.act-body { flex: 1; min-width: 0; }
+.act-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+.req-id {
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bf-ink3);
+}
+.ai-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bf-vit);
+  background: var(--bf-vibg);
+  border-radius: 9999px;
+  padding: 1px 6px;
+}
+.act-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--bf-ink);
+}
+.act-title-done {
+  text-decoration: line-through;
+  color: var(--bf-ink3);
+}
+
+.act-expand {
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.act-expand svg {
+  width: 16px; height: 16px;
+  stroke: var(--bf-ink3);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Done completion section ---- */
+.done-section {
+  background: var(--bf-g2);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 0 12px 12px 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.done-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.done-header svg {
+  width: 16px; height: 16px;
+  stroke: var(--bf-g);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.done-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bf-gd);
+}
+.done-type {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bf-g);
+  background: rgba(255,255,255,0.5);
+  border-radius: 9999px;
+  padding: 1px 8px;
+}
+.done-note {
+  font-size: 12px;
+  color: var(--bf-ink2);
+  font-weight: 500;
+  line-height: 1.6;
+}
+.done-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.done-file svg {
+  width: 14px; height: 14px;
+  stroke: var(--bf-g);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.done-file a {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bf-g);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.btn-undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.6);
+  color: var(--bf-ink2);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  width: fit-content;
+}
+.btn-undo:hover {
+  background: var(--bf-inv);
+  color: #fff;
+}
+.btn-undo svg {
+  width: 12px; height: 12px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Todo mode selector buttons ---- */
+.mode-selector {
+  margin: 0 12px 12px 42px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mode-selector-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bf-ink3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bf-soft);
+  color: var(--bf-ink);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  text-align: left;
+}
+.mode-btn:hover {
+  background: var(--bf-g2);
+  color: var(--bf-gd);
+}
+.mode-btn svg {
+  width: 16px; height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ---- Source button ---- */
+.source-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bf-g);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+.source-btn:hover { text-decoration: underline; }
+.source-btn svg {
+  width: 12px; height: 12px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1024px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 0 22px 60px; }
+  .split { flex-direction: column; height: auto; }
+  .split-left { width: 100%; height: 200px; }
+  .split-right { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar (matches layout.tsx) -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <g transform="translate(1 1) scale(.917)" fill="#fff">
+          <path opacity=".62" d="M4.5 3h7.75a5 5 0 010 10H4.5z"/>
+          <path d="M4.5 10.5h9.75a5.25 5.25 0 010 10.5H4.5z"/>
+        </g>
+      </svg>
+    </div>
+    <span class="sidebar-logo-text">BidFusion</span>
+  </div>
+
+  <nav style="display:flex;flex-direction:column;gap:2px;flex:1;">
+    <div class="nav-group-title">Van hanh</div>
+    <a class="nav-item" href="./02-dashboard.html">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span class="nav-label">Tong quan</span>
+    </a>
+    <a class="nav-item" href="./04-company.html">
+      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span class="nav-label">Ho so nang luc</span>
+    </a>
+    <a class="nav-item active" href="./02-tenders.html">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="nav-label">Tim co hoi</span>
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="nav-label">Chien luoc de xuat</span>
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+      <span class="nav-label">Quan ly goi thau</span>
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+      <span class="nav-label">Ket qua dau thau</span>
+    </a>
+
+    <div class="nav-group-title">Cau hinh</div>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 012-2h8a2 2 0 012 2v18"/><path d="M6 12H4a2 2 0 00-2 2v6a2 2 0 002 2h2"/><path d="M18 9h2a2 2 0 012 2v9a2 2 0 01-2 2h-2"/></svg>
+      <span class="nav-label">Doanh nghiep</span>
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      <span class="nav-label">Cai dat</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- Main content -->
+<div class="main">
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Tim goi thau, hop dong, nhan su">
+    </div>
+    <div style="flex:1;"></div>
+    <button class="user-btn">
+      <div class="user-avatar">NM</div>
+      <span>Nguyen Minh</span>
+    </button>
+  </div>
+
+  <!-- Split layout -->
+  <div class="split">
+
+    <!-- Left: PDF placeholder -->
+    <div class="split-left">
+      <div class="pdf-placeholder">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <div class="pdf-label">HSMT PDF Preview</div>
+        <div class="pdf-pages">83 trang</div>
+      </div>
+    </div>
+
+    <!-- Right: Activities -->
+    <div class="split-right">
+
+      <!-- Tender header -->
+      <div class="tender-header">
+        <div class="tender-title">Nang cap he thong mang WAN va bao mat cho 28 chi nhanh Ngan hang Phat trien Viet Nam (VDB)</div>
+        <div class="tender-meta">
+          <span class="badge-pill badge-n1">IB2400523004</span>
+          <span class="badge-pill badge-g2">Da phan tich</span>
+        </div>
+      </div>
+
+      <!-- Tabs bar -->
+      <div class="tabs-bar">
+        <button class="tab-btn">Tong quan</button>
+        <button class="tab-btn">Tieu chi</button>
+        <button class="tab-btn">Danh gia</button>
+        <button class="tab-btn active">Viec can lam <span class="tab-count">7</span></button>
+      </div>
+
+      <!-- Activities content (scrollable) -->
+      <div class="activities-content">
+        <div class="activities-inner">
+
+          <!-- Progress bar -->
+          <div class="progress-card">
+            <div class="progress-top">
+              <span class="progress-label">Tien do</span>
+              <span class="progress-pct">43%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width:43%;"></div>
+            </div>
+            <div class="progress-stats">
+              <span>3/7 hoan thanh</span>
+              <span>4 con lai</span>
+            </div>
+          </div>
+
+          <!-- Group 1: TU CACH HOP LE (matches getGroupConfig "Tu cach") -->
+          <div class="group-card">
+            <header class="group-header">
+              <!-- BookOpen icon -->
+              <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+              <h2 class="group-title">TU CACH HOP LE</h2>
+              <span class="group-counter">2/3</span>
+            </header>
+            <div class="act-items">
+
+              <!-- TC-007: DONE -->
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-done">
+                    <!-- CheckSquare icon -->
+                    <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                  </div>
+                  <div class="act-body">
+                    <div class="act-badges">
+                      <span class="req-id">TC-007</span>
+                      <span class="priority-badge priority-critical">critical</span>
+                      <button class="source-btn">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Tr.42
+                      </button>
+                      <span class="ai-badge">AI</span>
+                    </div>
+                    <p class="act-title act-title-done">Bo sung tai lieu thue GTGT</p>
+                  </div>
+                  <button class="act-expand">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+                <!-- Done section -->
+                <div class="done-section">
+                  <div class="done-header">
+                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="done-label">Da hoan thanh</span>
+                    <span class="done-type">Dinh kem tai lieu</span>
+                  </div>
+                  <p class="done-note">VNPT-IT da nop day du to khai thue GTGT nam 2023-2025 co xac nhan cua Chi cuc thue Quan Cau Giay.</p>
+                  <div class="done-file">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <a href="#">ToKhaiThueGTGT_2023-2025.pdf</a>
+                  </div>
+                  <button class="btn-undo">
+                    <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>
+                    Hoan tac
+                  </button>
+                </div>
+              </div>
+
+              <!-- TC-001: DONE -->
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-done">
+                    <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                  </div>
+                  <div class="act-body">
+                    <div class="act-badges">
+                      <span class="req-id">TC-001</span>
+                      <span class="priority-badge priority-critical">critical</span>
+                      <button class="source-btn">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Tr.15
+                      </button>
+                      <span class="ai-badge">AI</span>
+                    </div>
+                    <p class="act-title act-title-done">Bo sung bao lanh du thau</p>
+                  </div>
+                  <button class="act-expand">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+                <div class="done-section">
+                  <div class="done-header">
+                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="done-label">Da hoan thanh</span>
+                    <span class="done-type">Hoan thanh don gian</span>
+                  </div>
+                  <button class="btn-undo">
+                    <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>
+                    Hoan tac
+                  </button>
+                </div>
+              </div>
+
+              <!-- TC-011: TODO -->
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-todo">
+                    <!-- Square icon -->
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                  </div>
+                  <div class="act-body">
+                    <div class="act-badges">
+                      <span class="req-id">TC-011</span>
+                      <span class="priority-badge priority-high">high</span>
+                      <button class="source-btn">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Tr.58
+                      </button>
+                      <span class="ai-badge">AI</span>
+                    </div>
+                    <p class="act-title">Bo sung tai lieu bao hanh</p>
+                  </div>
+                  <button class="act-expand">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+                <!-- Mode selector -->
+                <div class="mode-selector">
+                  <p class="mode-selector-label">Chon cach hoan thanh</p>
+                  <div class="mode-buttons">
+                    <button class="mode-btn">
+                      <!-- Upload icon -->
+                      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Dinh kem tai lieu
+                    </button>
+                    <button class="mode-btn">
+                      <!-- PenLine icon -->
+                      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      Ghi nhan ket qua
+                    </button>
+                    <button class="mode-btn">
+                      <!-- Check icon -->
+                      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                      Hoan thanh don gian
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Group 2: NANG LUC KINH NGHIEM (matches getGroupConfig "Nang luc") -->
+          <div class="group-card">
+            <header class="group-header">
+              <!-- Target icon -->
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <h2 class="group-title">NANG LUC KINH NGHIEM</h2>
+              <span class="group-counter">1/2</span>
+            </header>
+            <div class="act-items">
+
+              <!-- TC-003: DONE -->
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-done">
+                    <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                  </div>
+                  <div class="act-body">
+                    <div class="act-badges">
+                      <span class="req-id">TC-003</span>
+                      <span class="priority-badge priority-medium">medium</span>
+                      <button class="source-btn">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Tr.28
+                      </button>
+                      <span class="ai-badge">AI</span>
+                    </div>
+                    <p class="act-title act-title-done">Xac minh tu cach hop le</p>
+                  </div>
+                  <button class="act-expand">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+                <div class="done-section">
+                  <div class="done-header">
+                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="done-label">Da hoan thanh</span>
+                    <span class="done-type">Ghi nhan ket qua</span>
+                  </div>
+                  <button class="btn-undo">
+                    <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>
+                    Hoan tac
+                  </button>
+                </div>
+              </div>
+
+              <!-- TC-012: TODO -->
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-todo">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                  </div>
+                  <div class="act-body">
+                    <div class="act-badges">
+                      <span class="req-id">TC-012</span>
+                      <span class="priority-badge priority-high">high</span>
+                      <button class="source-btn">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Tr.62
+                      </button>
+                      <span class="ai-badge">AI</span>
+                    </div>
+                    <p class="act-title">Chung minh nang luc san xuat</p>
+                  </div>
+                  <button class="act-expand">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+                <div class="mode-selector">
+                  <p class="mode-selector-label">Chon cach hoan thanh</p>
+                  <div class="mode-buttons">
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Dinh kem tai lieu
+                    </button>
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      Ghi nhan ket qua
+                    </button>
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                      Hoan thanh don gian
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Group 3: NANG LUC TAI CHINH (matches getGroupConfig "Tai chinh") -->
+          <div class="group-card">
+            <header class="group-header">
+              <!-- DollarSign icon -->
+              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+              <h2 class="group-title">NANG LUC TAI CHINH</h2>
+              <span class="group-counter">0/2</span>
+            </header>
+            <div class="act-items">
+
+              <!-- TC-002: TODO -->
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-todo">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                  </div>
+                  <div class="act-body">
+                    <div class="act-badges">
+                      <span class="req-id">TC-002</span>
+                      <span class="priority-badge priority-medium">medium</span>
+                      <button class="source-btn">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Tr.23
+                      </button>
+                      <span class="ai-badge">AI</span>
+                    </div>
+                    <p class="act-title">Bo sung thoa thuan lien danh</p>
+                  </div>
+                  <button class="act-expand">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+                <div class="mode-selector">
+                  <p class="mode-selector-label">Chon cach hoan thanh</p>
+                  <div class="mode-buttons">
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Dinh kem tai lieu
+                    </button>
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      Ghi nhan ket qua
+                    </button>
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                      Hoan thanh don gian
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TC-009: TODO -->
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-todo">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                  </div>
+                  <div class="act-body">
+                    <div class="act-badges">
+                      <span class="req-id">TC-009</span>
+                      <span class="priority-badge priority-medium">medium</span>
+                      <button class="source-btn">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Tr.35
+                      </button>
+                      <span class="ai-badge">AI</span>
+                    </div>
+                    <p class="act-title">Bo sung BCTC kiem toan</p>
+                  </div>
+                  <button class="act-expand">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+                <div class="mode-selector">
+                  <p class="mode-selector-label">Chon cach hoan thanh</p>
+                  <div class="mode-buttons">
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Dinh kem tai lieu
+                    </button>
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      Ghi nhan ket qua
+                    </button>
+                    <button class="mode-btn">
+                      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                      Hoan thanh don gian
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

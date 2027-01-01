@@ -1,0 +1,601 @@
+{
+  "total_files": 10,
+  "summary": [
+    {
+      "criterion": "bao_dam_canh_tranh",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "bao_hanh",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "hop_dong_tuong_tu",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "khong_cam_thau",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "khong_pha_san_hinh_su",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "lien_danh",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "nghia_vu_thue",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "nha_thau_phu",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "nhan_su_chu_chot",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "phuong_phap_cham_kt",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "tien_do_thuc_hien",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "tu_cach_hop_le",
+      "count": 10,
+      "total": 10,
+      "pct": 100,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "bao_dam_du_thau",
+      "count": 8,
+      "total": 10,
+      "pct": 80,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 0,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "cap_doanh_nghiep",
+      "count": 8,
+      "total": 10,
+      "pct": 80,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 0,
+        "PTV": 2,
+        "TV": 2,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "doanh_thu_binh_quan",
+      "count": 8,
+      "total": 10,
+      "pct": 80,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 0,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "tai_san_rong",
+      "count": 8,
+      "total": 10,
+      "pct": 80,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 0,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "uy_quyen_hang_maf_cocq",
+      "count": 8,
+      "total": 10,
+      "pct": 80,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 0,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "uy_tin_khong_hoan_thanh_hd",
+      "count": 8,
+      "total": 10,
+      "pct": 80,
+      "suggested_tier": "CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 2,
+        "PTV": 2,
+        "TV": 0,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "nguon_luc_tai_chinh",
+      "count": 6,
+      "total": 10,
+      "pct": 60,
+      "suggested_tier": "DOMAIN_CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 0,
+        "PTV": 2,
+        "TV": 0,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "thiet_bi_chu_yeu",
+      "count": 6,
+      "total": 10,
+      "pct": 60,
+      "suggested_tier": "DOMAIN_CORE",
+      "by_type": {
+        "XL": 2,
+        "HH": 0,
+        "PTV": 2,
+        "TV": 0,
+        "HHop": 2
+      }
+    },
+    {
+      "criterion": "chung_chi_iso_giay_phep",
+      "count": 3,
+      "total": 10,
+      "pct": 30,
+      "suggested_tier": "DOMAIN_CORE",
+      "by_type": {
+        "XL": 0,
+        "HH": 1,
+        "PTV": 0,
+        "TV": 2,
+        "HHop": 0
+      }
+    }
+  ],
+  "files": [
+    {
+      "type": "XL",
+      "file": "HSMT_IB2600473228-00.pdf",
+      "pages": 163,
+      "chars": 270408,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": true,
+        "bao_dam_du_thau": true,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": true,
+        "doanh_thu_binh_quan": true,
+        "nguon_luc_tai_chinh": true,
+        "uy_tin_khong_hoan_thanh_hd": true,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": true,
+        "chung_chi_iso_giay_phep": false,
+        "uy_quyen_hang_maf_cocq": true,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "XL",
+      "file": "HSMT_IB2600644938-00_XL_NamLy.pdf",
+      "pages": 167,
+      "chars": 273940,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": true,
+        "bao_dam_du_thau": true,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": true,
+        "doanh_thu_binh_quan": true,
+        "nguon_luc_tai_chinh": true,
+        "uy_tin_khong_hoan_thanh_hd": true,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": true,
+        "chung_chi_iso_giay_phep": false,
+        "uy_quyen_hang_maf_cocq": true,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "HH",
+      "file": "HSMT_IB2600632897-01_GiaLai_ThietBiMang_CNTT.pdf",
+      "pages": 165,
+      "chars": 264773,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": false,
+        "bao_dam_du_thau": true,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": true,
+        "doanh_thu_binh_quan": true,
+        "nguon_luc_tai_chinh": false,
+        "uy_tin_khong_hoan_thanh_hd": true,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": false,
+        "chung_chi_iso_giay_phep": false,
+        "uy_quyen_hang_maf_cocq": true,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "HH",
+      "file": "HSMT_IB2600646540-00_HH_TBYT_BVLaoCai.pdf",
+      "pages": 330,
+      "chars": 347056,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": false,
+        "bao_dam_du_thau": true,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": true,
+        "doanh_thu_binh_quan": true,
+        "nguon_luc_tai_chinh": false,
+        "uy_tin_khong_hoan_thanh_hd": true,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": false,
+        "chung_chi_iso_giay_phep": true,
+        "uy_quyen_hang_maf_cocq": true,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "PTV",
+      "file": "HSMT_IB2600628635-00_PTV_Cloud_VietinBank.pdf",
+      "pages": 115,
+      "chars": 191568,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": true,
+        "bao_dam_du_thau": true,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": true,
+        "doanh_thu_binh_quan": true,
+        "nguon_luc_tai_chinh": true,
+        "uy_tin_khong_hoan_thanh_hd": true,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": true,
+        "chung_chi_iso_giay_phep": false,
+        "uy_quyen_hang_maf_cocq": true,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "PTV",
+      "file": "HSMT_IB2600648606-00_PTV_VeSinh_TTHNQG.pdf",
+      "pages": 125,
+      "chars": 206135,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": true,
+        "bao_dam_du_thau": true,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": true,
+        "doanh_thu_binh_quan": true,
+        "nguon_luc_tai_chinh": true,
+        "uy_tin_khong_hoan_thanh_hd": true,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": true,
+        "chung_chi_iso_giay_phep": false,
+        "uy_quyen_hang_maf_cocq": true,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "TV",
+      "file": "HSMT_IB2600645438-00_TV_ThamTra_PTC2.pdf",
+      "pages": 93,
+      "chars": 137105,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": true,
+        "bao_dam_du_thau": false,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": false,
+        "doanh_thu_binh_quan": false,
+        "nguon_luc_tai_chinh": false,
+        "uy_tin_khong_hoan_thanh_hd": false,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": false,
+        "chung_chi_iso_giay_phep": true,
+        "uy_quyen_hang_maf_cocq": false,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "TV",
+      "file": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+      "pages": 94,
+      "chars": 131821,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": true,
+        "bao_dam_du_thau": false,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": false,
+        "doanh_thu_binh_quan": false,
+        "nguon_luc_tai_chinh": false,
+        "uy_tin_khong_hoan_thanh_hd": false,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": false,
+        "chung_chi_iso_giay_phep": true,
+        "uy_quyen_hang_maf_cocq": false,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "HHop",
+      "file": "HSMT_IB2600645146-00_HHop_18PC_SocSon.pdf",
+      "pages": 232,
+      "chars": 301105,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": true,
+        "bao_dam_du_thau": true,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": true,
+        "doanh_thu_binh_quan": true,
+        "nguon_luc_tai_chinh": true,
+        "uy_tin_khong_hoan_thanh_hd": true,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": true,
+        "chung_chi_iso_giay_phep": false,
+        "uy_quyen_hang_maf_cocq": true,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    },
+    {
+      "type": "HHop",
+      "file": "HSMT_IB2600649130-00_HHop_DHNongLam.pdf",
+      "pages": 137,
+      "chars": 217028,
+      "has_chapter_3": true,
+      "present": {
+        "tu_cach_hop_le": true,
+        "bao_dam_canh_tranh": true,
+        "khong_cam_thau": true,
+        "khong_pha_san_hinh_su": true,
+        "cap_doanh_nghiep": true,
+        "bao_dam_du_thau": true,
+        "lien_danh": true,
+        "nha_thau_phu": true,
+        "nghia_vu_thue": true,
+        "tai_san_rong": true,
+        "doanh_thu_binh_quan": true,
+        "nguon_luc_tai_chinh": true,
+        "uy_tin_khong_hoan_thanh_hd": true,
+        "hop_dong_tuong_tu": true,
+        "nhan_su_chu_chot": true,
+        "thiet_bi_chu_yeu": true,
+        "chung_chi_iso_giay_phep": false,
+        "uy_quyen_hang_maf_cocq": true,
+        "bao_hanh": true,
+        "tien_do_thuc_hien": true,
+        "phuong_phap_cham_kt": true
+      }
+    }
+  ]
+}

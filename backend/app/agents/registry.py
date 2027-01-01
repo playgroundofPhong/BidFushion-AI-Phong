@@ -1,4 +1,5 @@
-from typing import Any, Callable
+"""Agent registry — maps names to graph factories."""
+from typing import Callable
 
 from langgraph.graph import StateGraph
 
@@ -23,15 +24,13 @@ def list_agents() -> list[str]:
 
 
 def _register_all() -> None:
-    from app.agents.understanding.graph import create_understanding_graph
-    from app.agents.evidence_matching.graph import create_evidence_matching_graph
-    from app.agents.portfolio.graph import create_portfolio_graph
-    from app.agents.document.graph import create_document_graph
+    from app.agents.understanding.graph import build_understand_graph
+    from app.agents.evidence_matching.graph import build_verify_graph
+    from app.agents.pipeline.graph import build_pipeline_graph
 
-    register_agent("understanding", create_understanding_graph)
-    register_agent("evidence_matching", create_evidence_matching_graph)
-    register_agent("portfolio", create_portfolio_graph)
-    register_agent("document", create_document_graph)
+    register_agent("understand", build_understand_graph)
+    register_agent("verify", build_verify_graph)
+    register_agent("pipeline", build_pipeline_graph)
 
 
 _register_all()

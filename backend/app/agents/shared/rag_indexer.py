@@ -6,7 +6,7 @@ Flow:
 2. Within each page, use sliding window embedding similarity to find semantic breakpoints
 3. Where similarity between consecutive segments DROPS sharply → split chunk
 4. Each chunk stores: text, page_index, section (from TOC), bbox range
-5. Embed with Azure text-embedding-3-large → store in Qdrant
+5. Embed with Gemini gemini-embedding-001 → store in Qdrant
 
 Query:
 - Input: requirement text → embed → search top-K similar chunks
@@ -20,7 +20,8 @@ import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import httpx
+from google import genai
+from google.genai import types
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct, Filter, FieldCondition, MatchValue
 
@@ -29,52 +30,92 @@ from app.agents.shared.cost_tracker import get_tracker
 
 logger = logging.getLogger(__name__)
 
-EMBED_MODEL = "text-embedding-3-large"
-EMBED_DIM = 3072
+EMBED_MODEL = settings.GEMINI_EMBED_MODEL
+EMBED_DIM = settings.GEMINI_EMBED_DIM
 COLLECTION_PREFIX = "tender_"
 
 
 # ============================================================
-# Azure Embedding Client
+# Gemini Embedding Client
 # ============================================================
 
 def _embed_texts(texts: list[str], node: str = "") -> list[list[float]]:
-    """Call Azure text-embedding-3-large. Returns list of vectors."""
+    """Call Gemini embedding API (gemini-embedding-001) using the shared multi-key rotator."""
     if not texts:
         return []
 
-    endpoint = settings.AZURE_DI_ENDPOINT
-    api_key = settings.AZURE_DI_KEY
-    url = f"{endpoint}/openai/deployments/{EMBED_MODEL}/embeddings?api-version=2024-02-01"
+    from app.agents.shared.llm_client import (
+        BACKOFF_BASE_S,
+        DEFAULT_COOLDOWN_S,
+        MAX_MODEL_TRANSIENT_RETRIES,
+        is_key_error,
+        is_transient_model_error,
+        iter_gemini_keys,
+        mark_gemini_key_cooldown,
+        mark_gemini_key_success,
+    )
+
+    candidates = iter_gemini_keys()
+    if not candidates:
+        raise RuntimeError("Gemini API key not found. Set GEMINI_API_KEYS or API_KEY in .env")
+
+    model_name = settings.GEMINI_EMBED_MODEL or EMBED_MODEL
+    dim = settings.GEMINI_EMBED_DIM or EMBED_DIM
 
     tracker = get_tracker()
     t0 = time.time()
 
-    # Batch max 2048 texts per call (Azure limit), practical limit ~128 for latency
-    all_vectors = []
-    total_tokens = 0
-    BATCH = min(128, len(texts))
-    for i in range(0, len(texts), BATCH):
-        batch = texts[i:i + BATCH]
-        resp = httpx.post(
-            url,
-            headers={"api-key": api_key, "Content-Type": "application/json"},
-            json={"input": batch, "model": EMBED_MODEL},
-            timeout=30,
-        )
-        data = resp.json()
-        if "data" not in data:
-            raise RuntimeError(f"Azure embedding failed: {data}")
+    last_err: Exception | None = None
+    key_idx_ptr = 0
+    transient_retries = 0
+    while key_idx_ptr < len(candidates):
+        idx, total, api_key = candidates[key_idx_ptr]
+        try:
+            client = genai.Client(api_key=api_key)
+            all_vectors: list[list[float]] = []
+            # Gemini batch embed_content: keep batch <= 100 for reliability and latency
+            BATCH = min(100, len(texts))
+            for i in range(0, len(texts), BATCH):
+                batch = texts[i:i + BATCH]
+                resp = client.models.embed_content(
+                    model=model_name,
+                    contents=batch,
+                    config=types.EmbedContentConfig(output_dimensionality=dim),
+                )
+                embeddings = getattr(resp, "embeddings", None) or []
+                if len(embeddings) != len(batch):
+                    raise RuntimeError(
+                        f"Gemini embedding mismatch: expected {len(batch)} vectors, got {len(embeddings)}"
+                    )
+                for item in embeddings:
+                    all_vectors.append(list(item.values))
 
-        for item in data["data"]:
-            all_vectors.append(item["embedding"])
+            mark_gemini_key_success(idx, api_key)
+            est_tokens = max(1, sum(len(t) for t in texts) // 4)
+            duration = time.time() - t0
+            tracker.log_embedding(model_name, est_tokens, dim, len(texts), duration, node)
+            return all_vectors
+        except Exception as err:
+            last_err = err
+            if is_key_error(err):
+                mark_gemini_key_cooldown(api_key)
+                key_idx_ptr += 1
+                if key_idx_ptr < len(candidates):
+                    next_idx = candidates[key_idx_ptr][0]
+                    logger.warning(f"[embed] key#{idx}/{total} key-error ({str(err)[:100]}) — cooldown {int(DEFAULT_COOLDOWN_S)}s, switching to key#{next_idx}/{total}")
+                    continue
+                raise
+            if is_transient_model_error(err) and transient_retries < MAX_MODEL_TRANSIENT_RETRIES:
+                delay = BACKOFF_BASE_S * (2 ** transient_retries)
+                transient_retries += 1
+                logger.warning(f"[embed] key#{idx}/{total} transient/503 ({str(err)[:100]}) — NO key cooldown, retrying in {delay:.1f}s (retry {transient_retries}/{MAX_MODEL_TRANSIENT_RETRIES})")
+                time.sleep(delay)
+                key_idx_ptr = (key_idx_ptr + 1) % len(candidates)
+                continue
+            raise
 
-        total_tokens += data.get("usage", {}).get("total_tokens", 0)
-
-    duration = time.time() - t0
-    tracker.log_embedding(EMBED_MODEL, total_tokens, EMBED_DIM, len(texts), duration, node)
-
-    return all_vectors
+    assert last_err is not None
+    raise last_err
 
 
 # ============================================================

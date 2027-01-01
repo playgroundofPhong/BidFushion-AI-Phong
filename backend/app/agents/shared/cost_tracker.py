@@ -15,10 +15,17 @@ logger = logging.getLogger(__name__)
 
 # Pricing (USD per 1M tokens) — approximate
 PRICING = {
+    "gemini-3.1-flash-lite": {"input": 0.015, "output": 0.06},
     "gemini-3.5-flash-lite": {"input": 0.015, "output": 0.06},
+    "gemini-2.5-flash-lite": {"input": 0.015, "output": 0.06},
+    "gemini-2.5-flash": {"input": 0.05, "output": 0.2},
     "gemini-3.5-flash": {"input": 0.05, "output": 0.2},
+    "gemini-3.6-flash": {"input": 0.05, "output": 0.2},
+    "gemini-3.7-flash": {"input": 0.08, "output": 0.3},
     "gemini-3.8-flash": {"input": 0.1, "output": 0.4},
+    "gemini-2.5-pro": {"input": 0.3, "output": 1.2},
     "text-embedding-3-large": {"input": 0.13, "output": 0},
+    "gemini-embedding-001": {"input": 0.15, "output": 0},  # Paid tier approx; free tier = $0
 }
 
 

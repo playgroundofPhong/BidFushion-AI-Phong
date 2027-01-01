@@ -34,11 +34,14 @@ class TenderResponse(BaseModel):
     tender_code: str | None
     estimated_value: int | None
     procuring_entity: str | None
+    procuring_entity_address: str | None = None
     procurement_method: str | None
+    selection_procedure: str | None = None
     evaluation_method: str | None
     funding_source: str | None
     publish_date: datetime | None
     submission_deadline: datetime | None
+    validity_period_days: int | None = None
     contract_duration_days: int | None
     bid_security_amount: int | None
     technical_weight: int | None
@@ -48,6 +51,8 @@ class TenderResponse(BaseModel):
     status: str
     win_probability: float | None
     win_probability_basis: str | None
+    decision: str | None
+    decision_reason: str | None
     company_id: uuid.UUID
     created_by: uuid.UUID
     created_at: datetime
@@ -68,5 +73,23 @@ class TenderListResponse(BaseModel):
     created_at: datetime
 
 
+class TenderUpdate(BaseModel):
+    title: str | None = None
+    tender_code: str | None = None
+    estimated_value: int | None = None
+    procuring_entity: str | None = None
+    submission_deadline: datetime | None = None
+    procurement_method: str | None = None
+    funding_source: str | None = None
+    bid_security_amount: int | None = None
+    contract_duration_days: int | None = None
+    technical_weight: int | None = None
+    price_weight: int | None = None
+
+
 class TenderStatusUpdate(BaseModel):
     status: str
+
+
+class TenderDeactivate(BaseModel):
+    reason: str

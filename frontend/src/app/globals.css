@@ -223,3 +223,18 @@
     box-shadow: 0 0 0 9px rgba(0, 117, 255, 0.2);
   }
 }
+
+/* Bảng: ô ngắn nằm trên một dòng; cột chữ dài (.cell-text) được xuống dòng nhưng không bị bóp hẹp.
+   Bảng rộng hơn khung thì cuộn ngang. */
+@layer components {
+  table th,
+  table td {
+    white-space: nowrap;
+  }
+
+  table td.cell-text {
+    white-space: normal;
+    min-width: 220px;
+    line-height: 1.45;
+  }
+}

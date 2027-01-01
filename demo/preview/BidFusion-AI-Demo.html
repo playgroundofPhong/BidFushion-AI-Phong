@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BidFusion AI — Demo Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================
+   SHARED RESET & VARIABLES
+   ============================ */
+:root {
+  --bf-g: #0066CC;
+  --bf-g2: #E5F1FF;
+  --bf-gd: #0054A6;
+  --bf-ink: #0B0B0B;
+  --bf-inv: #1a1a2e;
+  --bf-ink2: #4A4A4A;
+  --bf-ink3: #676D78;
+  --bf-line: #E4E8EF;
+  --bf-bg: #F3F5F9;
+  --bf-card: #ffffff;
+  --bf-soft: #F5F7FB;
+  --bf-n1: #ECEFF4;
+  --bf-n1t: #434A57;
+  --bf-n2: #CBD1DB;
+  --bf-red: #D13817;
+  --bf-redbg: #FDE6E0;
+  --bf-redt: #9E2A10;
+  --bf-ambg: #FFF0C9;
+  --bf-amt: #754800;
+  --bf-vibg: #E8E5FF;
+  --bf-vit: #3A2CB0;
+  --bf-greenbg: #D4EDDA;
+  --bf-greent: #155724;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Manrope', -apple-system, system-ui, sans-serif;
+  background: var(--bf-bg);
+  color: var(--bf-ink);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ============================
+   DEMO NAV BAR (FIXED TOP)
+   ============================ */
+#demo-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 48px;
+  background: #0B0B0B;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 4px;
+}
+#demo-nav .demo-brand {
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  margin-right: 20px;
+  white-space: nowrap;
+}
+.demo-tab {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  border: none;
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  background: transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.demo-tab:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+.demo-tab.active {
+  color: #fff;
+  background: var(--bf-g);
+}
+
+/* Page containers */
+.demo-page { display: none; }
+.demo-page.active { display: block; }
+
+/* ============================
+   PAGE 1: LOGIN
+   ============================ */
+/* Login keyframes */
+@keyframes login-spin-cw{to{transform:rotate(360deg)}}
+@keyframes login-spin-ccw{to{transform:rotate(-360deg)}}
+@keyframes login-dash{to{stroke-dashoffset:-120}}
+@keyframes login-breathe{0%,100%{transform:scale(1);box-shadow:0 0 50px rgba(0,102,204,.5),0 0 100px rgba(0,102,204,.2)}50%{transform:scale(1.14);box-shadow:0 0 70px rgba(0,102,204,.65),0 0 140px rgba(0,102,204,.3)}}
+@keyframes login-bob1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes login-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes login-scan{0%{top:-2px;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:calc(100% + 2px);opacity:0}}
+@keyframes login-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes login-card-in{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes login-ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes login-glow{0%,100%{opacity:.5}50%{opacity:1}}
+
+#page-login {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9998;
+}
+#page-login .login-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  background: linear-gradient(135deg, #0A1628 0%, #060C1A 40%, #081020 100%);
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: #fff;
+}
+#page-login .grid-bg {
+  position: absolute; inset: 0; opacity: .03;
+  background-image: linear-gradient(rgba(92,173,255,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(92,173,255,.8) 1px,transparent 1px);
+  background-size: 65px 65px;
+}
+#page-login .blob { position: absolute; border-radius: 50%; }
+#page-login .blob-1 { width:600px;height:600px;top:-10%;right:10%;background:radial-gradient(circle,rgba(0,102,204,.15) 0%,transparent 55%); }
+#page-login .blob-2 { width:500px;height:500px;bottom:-5%;left:30%;background:radial-gradient(circle,rgba(92,173,255,.08) 0%,transparent 55%); }
+
+#page-login .login-side {
+  position: relative; z-index: 30; width: 46%;
+  display: flex; align-items: center; justify-content: center;
+}
+#page-login .login-wrap {
+  width: 100%; max-width: 410px; padding: 0 24px;
+  animation: login-card-in .6s cubic-bezier(.3,.9,.3,1) forwards;
+  position: relative;
+}
+#page-login .login-glow {
+  position: absolute; inset: -32px; border-radius: 40px; z-index: -1;
+  background: radial-gradient(ellipse,rgba(0,102,204,.08) 0%,transparent 65%);
+}
+#page-login .login-card {
+  background: #fff; border-radius: 22px; padding: 32px 36px;
+  position: relative; color: #1a1a2e;
+  box-shadow: 0 30px 80px rgba(0,0,0,.4),0 0 40px rgba(0,102,204,.06);
+}
+#page-login .logo-row { display:flex;align-items:center;gap:12px;margin-bottom:28px; }
+#page-login .logo-icon {
+  width:40px;height:40px;background:#0066CC;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:20px;color:#fff;
+}
+#page-login .logo-text { font-size:18px;font-weight:800;color:#0066CC; }
+#page-login .login-card h1 { font-size:24px;font-weight:800;margin-bottom:6px;color:#0f172a; }
+#page-login .login-card .subtitle { font-size:13px;color:#64748b;margin-bottom:24px;font-weight:500; }
+#page-login .field { margin-bottom:14px; }
+#page-login .field label { display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:5px; }
+#page-login .field input {
+  width:100%;height:44px;background:#f1f5f9;border:1.5px solid transparent;
+  border-radius:10px;padding:0 14px;font-family:inherit;font-size:13.5px;color:#1e293b;
+  outline:none;transition:border .2s,box-shadow .2s;
+}
+#page-login .field input:focus { border-color:#0066CC;box-shadow:0 0 0 3px rgba(0,102,204,.12); }
+#page-login .btn-login {
+  width:100%;height:46px;margin-top:6px;border:none;border-radius:999px;
+  background:#0066CC;color:#fff;font-family:inherit;font-size:14.5px;font-weight:700;
+  cursor:pointer;transition:transform .15s,box-shadow .15s;
+  box-shadow:0 6px 20px rgba(0,102,204,.35);
+}
+#page-login .btn-login:hover { transform:translateY(-1px);box-shadow:0 8px 26px rgba(0,102,204,.45); }
+#page-login .signup-link { text-align:center;margin-top:16px;font-size:13px;color:#64748b; }
+#page-login .signup-link a { color:#0066CC;text-decoration:none;font-weight:600; }
+#page-login .trust-bar {
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin-top:20px;font-size:10px;font-weight:500;color:rgba(255,255,255,.2);
+}
+#page-login .trust-bar .sep { width:1px;height:8px;background:rgba(255,255,255,.1); }
+#page-login .trust-bar .shield-item { display:flex;align-items:center;gap:4px; }
+
+#page-login .visual-side {
+  position:relative;flex:1;display:flex;align-items:center;justify-content:center;
+}
+#page-login .center-glow {
+  position:absolute;width:650px;height:650px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,102,204,.14) 0%,transparent 55%);
+}
+#page-login .fc {
+  background:rgba(255,255,255,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+#page-login .ticker-wrap {
+  position:absolute;bottom:0;left:0;right:0;height:28px;overflow:hidden;z-index:20;
+  background:linear-gradient(to top,rgba(0,0,0,.3),transparent);
+}
+#page-login .ticker-track {
+  display:flex;align-items:center;height:100%;white-space:nowrap;
+  animation:login-ticker 36s linear infinite;
+}
+#page-login .ticker-group { display:flex;align-items:center;gap:32px;margin-right:32px; }
+#page-login .ticker-item {
+  font-size:10px;font-weight:500;color:rgba(255,255,255,.15);
+  display:flex;align-items:center;gap:8px;
+}
+#page-login .ticker-dot { width:4px;height:4px;border-radius:50%;background:rgba(92,173,255,.4); }
+
+/* ============================
+   SHARED: SIDEBAR STYLES (pages 2-5)
+   ============================ */
+.app-sidebar {
+  position: fixed; z-index: 30;
+  top: 62px; left: 14px; bottom: 14px;
+  width: 252px;
+  background: var(--bf-card);
+  border-radius: 22px;
+  padding: 16px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+}
+.app-sidebar::-webkit-scrollbar { display: none; }
+
+.app-sidebar .sidebar-logo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 2px 8px 16px;
+}
+.app-sidebar .sidebar-logo-icon {
+  width: 34px; height: 34px; border-radius: 11px;
+  background: var(--bf-g); display: grid; place-items: center; flex-shrink: 0;
+}
+.app-sidebar .sidebar-logo-text {
+  font-weight: 700; font-size: 17px; letter-spacing: -0.02em;
+}
+
+.app-sidebar .nav-group-title {
+  padding: 14px 12px 6px;
+  font-size: 12.5px; font-weight: 600; color: var(--bf-ink3);
+}
+
+.app-sidebar .nav-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 9px 12px;
+  border-radius: 9999px; font-weight: 600; font-size: 13.5px;
+  color: var(--bf-ink2); cursor: pointer; transition: all 0.15s;
+  margin-bottom: 2px; text-decoration: none;
+  border: none; background: none; font-family: inherit; text-align: left;
+}
+.app-sidebar .nav-item:hover { background: var(--bf-inv); color: #fff; }
+.app-sidebar .nav-item.active { background: var(--bf-g); color: #fff; }
+.app-sidebar .nav-item svg {
+  width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8;
+  fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+}
+.app-sidebar .nav-item .nav-label { flex: 1; }
+
+/* Expandable nav */
+.app-sidebar .nav-expand-btn {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 9px 12px;
+  border-radius: 9999px; font-weight: 600; font-size: 13.5px;
+  color: var(--bf-ink2); cursor: pointer; transition: all 0.15s;
+  margin-bottom: 2px; border: none; background: none;
+  font-family: inherit; text-align: left;
+}
+.app-sidebar .nav-expand-btn:hover { background: var(--bf-inv); color: #fff; }
+.app-sidebar .nav-expand-btn.expanded { color: var(--bf-ink); }
+.app-sidebar .nav-expand-btn .nav-label { flex: 1; }
+.app-sidebar .nav-expand-btn svg {
+  width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8;
+  fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+}
+.app-sidebar .nav-chevron {
+  width: 14px; height: 14px; color: var(--bf-n2);
+  transition: transform 0.2s; flex-shrink: 0;
+}
+.app-sidebar .nav-expand-btn.expanded .nav-chevron { transform: rotate(90deg); }
+
+.app-sidebar .nav-subs {
+  margin-left: 20px; padding-left: 10px;
+  border-left: 1.5px solid var(--bf-line);
+  margin-bottom: 6px; display: flex; flex-direction: column; gap: 2px;
+}
+.app-sidebar .nav-sub-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 9999px;
+  font-weight: 500; font-size: 13px; color: var(--bf-ink2);
+  text-decoration: none; transition: all 0.15s; cursor: pointer;
+}
+.app-sidebar .nav-sub-item:hover { background: var(--bf-inv); color: #fff; }
+.app-sidebar .nav-sub-item svg {
+  width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8;
+  fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+}
+
+.app-sidebar .icon-18 { width: 18px; height: 18px; flex-shrink: 0; }
+.app-sidebar .icon-16 { width: 16px; height: 16px; flex-shrink: 0; }
+.app-sidebar .si { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ============================
+   SHARED: TOPBAR & MAIN WRAP (pages 2-5)
+   ============================ */
+.app-main {
+  margin-left: 280px;
+  max-width: 1500px;
+  padding: 0 14px 60px;
+  margin-top: 48px;
+}
+.app-topbar {
+  display: flex; align-items: center; gap: 10px;
+  position: sticky; top: 48px;
+  padding-top: 14px; padding-bottom: 8px;
+  z-index: 20;
+  background: linear-gradient(var(--bf-bg) 82%, transparent);
+}
+.app-search-box {
+  flex: 1; max-width: 420px;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bf-card); border-radius: 9999px;
+  height: 44px; padding: 0 16px;
+}
+.app-search-box svg {
+  width: 18px; height: 18px; color: var(--bf-ink3);
+  stroke: currentColor; fill: none; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+}
+.app-search-box input {
+  background: transparent; border: none; outline: none;
+  width: 100%; font-family: inherit; font-weight: 500;
+  font-size: 13.5px; color: var(--bf-ink);
+}
+.app-search-box input::placeholder { color: var(--bf-ink3); }
+.app-topbar-spacer { flex: 1; }
+.app-user-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bf-card); border-radius: 9999px;
+  height: 44px; padding: 0 16px;
+  font-weight: 600; font-size: 13.5px; cursor: pointer;
+  transition: all 0.15s; border: none; font-family: inherit; color: var(--bf-ink);
+}
+.app-user-pill:hover { background: var(--bf-inv); color: #fff; }
+.app-user-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--bf-inv); color: #fff;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 700;
+}
+
+/* ============================
+   PAGE 2: DASHBOARD
+   ============================ */
+.dash-page { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+.dash-page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.dash-page-header h1 {
+  font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25;
+}
+.dash-page-header p {
+  color: var(--bf-ink2); font-weight: 500; font-size: 13px; margin-top: 9px; max-width: 86ch;
+}
+.dash-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 42px; padding: 0 18px;
+  border-radius: 9999px; font-weight: 700; font-size: 13.5px;
+  background: var(--bf-card); color: var(--bf-ink);
+  box-shadow: inset 0 0 0 1.3px var(--bf-n2);
+  text-decoration: none; transition: all 0.2s;
+  border: none; cursor: pointer; font-family: inherit;
+}
+.dash-cta-btn:hover { background: var(--bf-inv); color: #fff; box-shadow: none; }
+.dash-cta-btn svg { width: 16px; height: 16px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.kpi-card { background: var(--bf-card); border-radius: 22px; padding: 18px; }
+.kpi-label { font-weight: 600; font-size: 13px; color: var(--bf-ink2); }
+.kpi-value { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.04em; margin-top: 4px; line-height: 1; }
+.kpi-unit { font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.kpi-sub { font-size: 12.5px; color: var(--bf-ink3); font-weight: 500; margin-top: 8px; }
+.bf-ticks { position: relative; height: 6px; border-radius: 3px; background: var(--bf-line); overflow: hidden; margin-top: 8px; }
+.bf-ticks i { display: block; height: 100%; border-radius: 3px; background: var(--bf-g); }
+
+.tasks-card { background: var(--bf-card); border-radius: 22px; padding: 20px; }
+.section-title { font-size: 17px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 14px; }
+
+.task-list { display: flex; flex-direction: column; gap: 2px; }
+.task-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 12px; border-radius: 16px;
+  text-decoration: none; color: inherit; transition: background 0.15s, color 0.15s; cursor: pointer;
+}
+.task-item:hover { background: var(--bf-inv); color: #fff; }
+.task-item:hover .task-sub { color: rgba(255,255,255,0.6); }
+.task-item:hover .task-chevron { color: rgba(255,255,255,0.4); }
+.task-icon {
+  width: 38px; height: 38px; border-radius: 9999px;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.task-icon.green { background: var(--bf-g2); color: var(--bf-gd); }
+.task-icon.amber { background: var(--bf-ambg); color: var(--bf-amt); }
+.task-icon.violet { background: var(--bf-vibg); color: var(--bf-vit); }
+.task-icon svg { width: 18px; height: 18px; }
+.task-body { flex: 1; min-width: 0; }
+.task-text { font-weight: 700; font-size: 13.5px; display: block; }
+.task-sub { font-size: 12.5px; font-weight: 500; color: var(--bf-ink3); display: block; }
+.task-chevron { width: 18px; height: 18px; color: var(--bf-n2); flex-shrink: 0; }
+
+.table-card { background: var(--bf-card); border-radius: 22px; padding: 20px; }
+.table-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.table-header h2 { flex: 1; }
+.view-all-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 34px; padding: 0 13px;
+  border-radius: 9999px; font-weight: 700; font-size: 12.5px;
+  background: var(--bf-card); color: var(--bf-ink);
+  box-shadow: inset 0 0 0 1.3px var(--bf-n2);
+  text-decoration: none; border: none; cursor: pointer; transition: all 0.2s;
+  font-family: inherit;
+}
+.view-all-btn:hover { background: var(--bf-inv); color: #fff; box-shadow: none; }
+
+.table-scroll { overflow-x: auto; margin: 0 -8px; }
+#page-dashboard table { width: 100%; border-collapse: collapse; }
+#page-dashboard thead th {
+  text-align: left; font-size: 12.5px; font-weight: 600;
+  color: var(--bf-ink3); padding: 0 12px 10px; white-space: nowrap;
+}
+#page-dashboard thead th.text-right { text-align: right; }
+#page-dashboard tbody td {
+  padding: 13px 12px; border-top: 1px solid var(--bf-line);
+  font-size: 13px; vertical-align: middle; transition: background 0.15s;
+}
+#page-dashboard tbody tr { cursor: pointer; }
+#page-dashboard tbody tr:hover td { background: var(--bf-soft); }
+#page-dashboard tbody tr:hover td:first-child { border-radius: 12px 0 0 12px; }
+#page-dashboard tbody tr:hover td:last-child { border-radius: 0 12px 12px 0; }
+.td-name { font-weight: 700; font-size: 13px; }
+.td-investor { font-weight: 500; color: var(--bf-ink2); }
+.td-value { font-weight: 600; white-space: nowrap; text-align: right; }
+.td-deadline { font-weight: 500; white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; border-radius: 9999px; padding: 3px 11px; white-space: nowrap; }
+.badge.open { background: var(--bf-g2); color: var(--bf-gd); }
+.badge.analyzed { background: var(--bf-vibg); color: var(--bf-vit); }
+.win-cell { display: flex; align-items: center; gap: 8px; min-width: 100px; }
+.win-track { flex: 1; height: 6px; border-radius: 9999px; background: var(--bf-line); overflow: hidden; }
+.win-fill { height: 100%; border-radius: 9999px; transition: all 0.3s; }
+.win-pct { font-size: 12px; font-weight: 700; white-space: nowrap; }
+.win-green { color: var(--bf-gd); }
+.win-green .win-fill { background: var(--bf-g); }
+.win-amber { color: var(--bf-amt); }
+.win-amber .win-fill { background: var(--bf-amt); }
+.win-red { color: var(--bf-redt); }
+.win-red .win-fill { background: var(--bf-redt); }
+.win-none { color: var(--bf-ink3); font-size: 12.5px; font-weight: 500; }
+
+/* ============================
+   PAGE 3: TENDER DETAIL
+   ============================ */
+.tender-layout { display: flex; flex-direction: column; gap: 14px; height: calc(100vh - 5rem - 48px); padding-top: 8px; }
+.header-row { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 600; font-size: 13px; color: var(--bf-ink2);
+  padding: 5px 12px; border-radius: 9999px; background: var(--bf-card);
+  cursor: pointer; border: none; font-family: inherit; transition: all 0.15s; text-decoration: none;
+}
+.back-btn:hover { background: var(--bf-inv); color: #fff; }
+.back-btn svg { width: 18px; height: 18px; }
+.header-info { flex: 1; min-width: 0; }
+.header-title-row { display: flex; align-items: center; gap: 8px; }
+.header-title-row h1 {
+  font-size: 17px; font-weight: 700; letter-spacing: -0.015em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.status-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; font-weight: 700; border-radius: 9999px;
+  padding: 3px 11px; white-space: nowrap;
+}
+.status-tag.analyzed { background: var(--bf-g2); color: var(--bf-gd); }
+.header-meta {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--bf-ink2); margin-top: 4px; font-weight: 500; flex-wrap: wrap;
+}
+.header-meta .mono { font-family: 'Courier New', monospace; }
+.header-meta .bold { font-weight: 700; color: var(--bf-ink); }
+.header-meta .win { font-weight: 700; color: var(--bf-g); }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 42px; padding: 0 18px;
+  border-radius: 9999px; font-weight: 700; font-size: 13.5px;
+  background: var(--bf-g); color: #fff; border: none; cursor: pointer;
+  font-family: inherit; transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--bf-inv); }
+.btn-primary svg { width: 18px; height: 18px; }
+.btn-red-outline {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 42px; padding: 0 18px;
+  border-radius: 9999px; font-weight: 700; font-size: 13.5px;
+  background: var(--bf-card); color: var(--bf-redt); border: none;
+  box-shadow: inset 0 0 0 1.3px var(--bf-redt); cursor: pointer;
+  font-family: inherit; transition: all 0.2s;
+}
+.btn-red-outline:hover { background: var(--bf-redt); color: #fff; }
+
+.split-view { display: flex; gap: 14px; flex: 1; min-height: 0; }
+.pdf-panel {
+  flex: 1; min-width: 0; background: var(--bf-card); border-radius: 22px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.pdf-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; border-bottom: 1px solid var(--bf-line);
+}
+.pdf-topbar-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.pdf-topbar-label svg { width: 18px; height: 18px; color: var(--bf-redt); }
+.pdf-body {
+  flex: 1; background: var(--bf-soft);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px; color: var(--bf-ink3);
+}
+.pdf-body svg { width: 56px; height: 56px; color: var(--bf-n2); }
+.pdf-body .pdf-label { font-size: 15px; font-weight: 700; color: var(--bf-ink2); }
+.pdf-body .pdf-sub { font-size: 12px; }
+
+.analysis-panel {
+  width: 480px; flex-shrink: 0; display: flex; flex-direction: column; gap: 0; position: relative;
+}
+.tender-tab-bar {
+  display: inline-flex; gap: 3px; background: var(--bf-card);
+  border-radius: 9999px; padding: 4px; margin-bottom: 14px; align-self: flex-start; flex-shrink: 0;
+}
+.tender-tab-btn {
+  padding: 8px 16px; border-radius: 9999px; font-weight: 600; font-size: 13px;
+  border: none; cursor: pointer; font-family: inherit; transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px; color: var(--bf-ink2); background: transparent;
+}
+.tender-tab-btn:hover { background: var(--bf-inv); color: #fff; }
+.tender-tab-btn.active { background: var(--bf-g); color: #fff; }
+.tender-tab-btn svg { width: 14px; height: 14px; }
+.tender-tab-badge {
+  font-size: 11px; font-weight: 700; border-radius: 9999px; padding: 1px 6px;
+  background: var(--bf-soft); color: var(--bf-ink3);
+}
+.tender-tab-btn.active .tender-tab-badge { background: rgba(255,255,255,0.2); color: #fff; }
+
+.scroll-area { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--bf-n2) transparent; }
+.scroll-area > .space-y > * + * { margin-top: 14px; }
+
+.td-card { background: var(--bf-card); border-radius: 22px; padding: 20px; }
+.td-card-sm { background: var(--bf-card); border-radius: 22px; padding: 16px; }
+
+.summary-cols { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.summary-col { flex: 1; text-align: center; }
+.summary-col .num { font-size: 20px; font-weight: 700; }
+.summary-col .label { font-size: 11px; font-weight: 600; }
+.summary-col.total .num { color: var(--bf-ink); }
+.summary-col.total .label { color: var(--bf-ink3); }
+.summary-col.pass .num { color: var(--bf-gd); }
+.summary-col.pass .label { color: var(--bf-gd); }
+.summary-col.fail .num { color: var(--bf-redt); }
+.summary-col.fail .label { color: var(--bf-redt); }
+.summary-col.insuf .num { color: var(--bf-amt); }
+.summary-col.insuf .label { color: var(--bf-amt); }
+.summary-col.gap .num { color: var(--bf-vit); }
+.summary-col.gap .label { color: var(--bf-vit); }
+
+.reeval-row { display: flex; justify-content: flex-end; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bf-line); }
+.btn-reeval {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 9999px; font-size: 12.5px; font-weight: 700;
+  background: var(--bf-vibg); color: var(--bf-vit); border: none; cursor: pointer;
+  font-family: inherit; transition: all 0.15s;
+}
+.btn-reeval:hover { opacity: 0.8; }
+.btn-reeval svg { width: 14px; height: 14px; }
+
+.reeval-banner {
+  background: var(--bf-g2); border-radius: 18px; padding: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.reeval-banner svg { width: 20px; height: 20px; color: var(--bf-g); flex-shrink: 0; }
+.reeval-banner .reeval-text { flex: 1; min-width: 0; }
+.reeval-banner .reeval-title { font-size: 13px; font-weight: 700; color: var(--bf-gd); }
+.reeval-banner .reeval-sub { font-size: 12.5px; font-weight: 600; color: var(--bf-g); margin-top: 2px; }
+
+.group-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.group-header .group-icon { color: var(--bf-g); display: flex; }
+.group-header .group-icon svg { width: 16px; height: 16px; }
+.group-header .group-title { font-size: 13px; font-weight: 700; letter-spacing: 0.03em; flex: 1; }
+.group-header .group-count {
+  font-size: 12px; font-weight: 700; color: var(--bf-ink3);
+  background: var(--bf-n1); border-radius: 9999px; padding: 2px 8px;
+}
+
+.match-items > * + * { margin-top: 8px; }
+.match-item { border-radius: 14px; background: var(--bf-soft); overflow: hidden; }
+.match-header {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px;
+  cursor: pointer; border: none; background: transparent;
+  font-family: inherit; text-align: left; transition: background 0.15s;
+}
+.match-header:hover { background: rgba(255,255,255,0.4); }
+.match-header-content { flex: 1; min-width: 0; }
+.match-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.match-raw {
+  font-size: 12.5px; color: var(--bf-ink2); margin-top: 4px; font-weight: 500;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.match-chevron { flex-shrink: 0; color: var(--bf-ink3); }
+.match-chevron svg { width: 16px; height: 16px; }
+
+.badge-id { font-size: 11px; font-family: 'Courier New', monospace; font-weight: 700; color: var(--bf-ink3); }
+.conclusion-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 700; border-radius: 9999px; padding: 2px 10px;
+}
+.conclusion-tag svg { width: 12px; height: 12px; }
+.conclusion-tag.pass { background: var(--bf-g2); color: var(--bf-gd); }
+.conclusion-tag.fail { background: var(--bf-redbg); color: var(--bf-redt); }
+.conclusion-tag.insuf { background: var(--bf-ambg); color: var(--bf-amt); }
+
+.reeval-badge {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-size: 10px; font-weight: 700; border-radius: 9999px; padding: 2px 6px;
+  background: #DBEAFE; color: #1D4ED8;
+}
+.reeval-badge svg { width: 10px; height: 10px; }
+
+.type-badge {
+  display: inline-flex; align-items: center; border-radius: 9999px;
+  padding: 3px 11px; font-size: 12.5px; font-weight: 700;
+}
+.type-badge.required { background: var(--bf-redbg); color: var(--bf-redt); }
+.type-badge.scored { background: var(--bf-vibg); color: var(--bf-vit); }
+
+.source-btn {
+  font-size: 12px; font-weight: 700; color: var(--bf-g);
+  background: var(--bf-n1); border-radius: 7px; padding: 1px 8px;
+  border: none; cursor: pointer; font-family: inherit; flex-shrink: 0; transition: all 0.15s;
+}
+.source-btn:hover { background: var(--bf-inv); color: #fff; }
+
+.match-body { display: none; padding: 0 12px 12px; }
+.match-body > * + * { margin-top: 12px; }
+.match-item.expanded .match-body { display: block; }
+.match-item.expanded .chevron-down { display: none; }
+.match-item.expanded .chevron-up { display: inline; }
+.match-item:not(.expanded) .chevron-up { display: none; }
+
+.detail-box { border-radius: 10px; padding: 12px; }
+.detail-box.reasoning { background: rgba(255,255,255,0.6); }
+.detail-box.evidence { background: rgba(255,255,255,0.6); }
+.detail-box.gap-box { background: var(--bf-redbg); }
+.detail-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+.detail-label.neutral { color: var(--bf-ink3); }
+.detail-label.red { color: var(--bf-redt); }
+.detail-text { font-size: 12px; font-weight: 500; line-height: 1.6; }
+.detail-text.neutral { color: var(--bf-ink2); }
+.detail-text.red { color: var(--bf-redt); }
+.evidence-list { list-style: none; }
+.evidence-list > li + li { margin-top: 4px; }
+.evidence-list li {
+  font-size: 12px; color: var(--bf-ink2); font-weight: 500;
+  display: flex; align-items: flex-start; gap: 6px;
+}
+.evidence-list li .bullet { color: var(--bf-g); margin-top: 2px; flex-shrink: 0; }
+
+/* Win probability */
+.win-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.win-header .win-icon { color: var(--bf-g); display: flex; }
+.win-header .win-icon svg { width: 16px; height: 16px; }
+.win-header .win-title { font-size: 13px; font-weight: 700; letter-spacing: 0.03em; }
+.win-ring-wrap { display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.win-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.win-ring svg { width: 120px; height: 120px; }
+.win-ring .ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.win-ring .ring-pct { font-size: 28px; font-weight: 600; letter-spacing: -0.04em; }
+.win-ring .ring-sub { font-size: 10px; font-weight: 500; color: var(--bf-ink3); }
+.confidence-badge { display: flex; justify-content: center; margin-bottom: 12px; }
+.confidence-badge span {
+  display: inline-flex; align-items: center; border-radius: 9999px;
+  padding: 3px 11px; font-size: 12.5px; font-weight: 700;
+  background: var(--bf-soft); color: var(--bf-ink2);
+}
+.win-reasoning { background: var(--bf-soft); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+.win-reasoning p { font-size: 12px; color: var(--bf-ink2); line-height: 1.6; font-weight: 500; }
+.sw-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.sw-header svg { width: 14px; height: 14px; }
+.sw-header.strength svg { color: var(--bf-g); }
+.sw-header.strength p { font-size: 12px; font-weight: 700; color: var(--bf-g); }
+.sw-header.weakness svg { color: var(--bf-redt); }
+.sw-header.weakness p { font-size: 12px; font-weight: 700; color: var(--bf-redt); }
+.sw-list > * + * { margin-top: 4px; }
+.sw-item { display: flex; align-items: flex-start; gap: 8px; border-radius: 10px; padding: 8px 12px; }
+.sw-item svg { width: 12px; height: 12px; margin-top: 2px; flex-shrink: 0; }
+.sw-item span { font-size: 12px; font-weight: 500; }
+.sw-item.strength { background: var(--bf-g2); }
+.sw-item.strength svg { color: var(--bf-g); }
+.sw-item.weakness { background: var(--bf-redbg); }
+.sw-item.weakness svg { color: var(--bf-redt); }
+.mb-12 { margin-bottom: 12px; }
+
+/* ============================
+   PAGE 4: COMPANY
+   ============================ */
+.company-card { background: var(--bf-card); border-radius: 22px; padding: 20px; }
+.company-top { display: flex; align-items: flex-start; gap: 16px; }
+.company-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: var(--bf-g2); display: grid; place-items: center; flex-shrink: 0;
+}
+.company-icon svg { width: 28px; height: 28px; stroke: var(--bf-g); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.company-info { flex: 1; min-width: 0; }
+.company-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.company-badges { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.badge-pill { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; border-radius: 9999px; padding: 3px 11px; white-space: nowrap; }
+.badge-n1 { background: var(--bf-n1); color: var(--bf-n1t); }
+.badge-g2 { background: var(--bf-g2); color: var(--bf-gd); }
+.badge-vibg { background: var(--bf-vibg); color: var(--bf-vit); }
+.tax-code { font-size: 12.5px; font-weight: 500; color: var(--bf-ink3); }
+
+.info-grid {
+  display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr);
+  margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--bf-line);
+}
+.info-label { font-size: 12.5px; font-weight: 600; color: var(--bf-ink3); }
+.info-value { font-weight: 600; margin-top: 4px; }
+.info-sub { font-size: 12.5px; color: var(--bf-ink3); font-weight: 500; }
+.domain-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+.pill-tabs {
+  display: inline-flex; gap: 3px; background: var(--bf-card);
+  border-radius: 9999px; padding: 4px; max-width: 100%;
+  overflow-x: auto; scrollbar-width: none;
+}
+.pill-tabs::-webkit-scrollbar { display: none; }
+.pill-tab {
+  flex-shrink: 0; white-space: nowrap; padding: 8px 16px;
+  border-radius: 9999px; font-weight: 600; font-size: 13px;
+  transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+  cursor: pointer; border: none; font-family: inherit;
+  color: var(--bf-ink2); background: transparent;
+}
+.pill-tab:hover { background: var(--bf-inv); color: #fff; }
+.pill-tab.active { background: var(--bf-g); color: #fff; }
+.pill-tab svg {
+  width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.tab-content-card { background: var(--bf-card); border-radius: 22px; padding: 20px; }
+.changelog-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.changelog-count { font-size: 13px; font-weight: 600; color: var(--bf-ink3); }
+.btn-reevaluate {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 9999px; font-size: 12.5px; font-weight: 700;
+  background: var(--bf-vibg); color: var(--bf-vit); border: none; cursor: pointer;
+  font-family: inherit; transition: all 0.15s;
+}
+.btn-reevaluate:hover { opacity: 0.8; }
+.btn-reevaluate svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.timeline { position: relative; }
+.timeline-line { position: absolute; left: 19px; top: 24px; bottom: 24px; width: 1px; background: var(--bf-line); }
+.tl-events { display: flex; flex-direction: column; gap: 4px; }
+.tl-event { position: relative; padding-left: 48px; padding-top: 12px; padding-bottom: 12px; }
+.tl-dot { position: absolute; left: 10px; top: 16px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.tl-dot svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tl-dot-default { background: var(--bf-soft); color: var(--bf-ink3); }
+.tl-dot-upgrade { background: var(--bf-g2); color: var(--bf-g); }
+.tl-event-card { background: var(--bf-soft); border-radius: 16px; padding: 16px; }
+.tl-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tl-card-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tl-desc { font-size: 14px; font-weight: 600; margin-top: 8px; }
+.tl-evidence { font-size: 12.5px; color: var(--bf-ink3); margin-top: 4px; font-weight: 500; }
+.tl-evidence-text { font-size: 12.5px; color: var(--bf-ink2); margin-top: 4px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tl-time { font-size: 12px; color: var(--bf-ink3); font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+
+.reeval-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bf-line); }
+.reeval-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.reeval-header svg { width: 14px; height: 14px; stroke: var(--bf-ink3); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.reeval-label { font-size: 12.5px; font-weight: 600; color: var(--bf-ink2); }
+.reeval-upgrade-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; font-weight: 700; border-radius: 9999px; padding: 3px 11px;
+  background: var(--bf-g2); color: var(--bf-gd);
+}
+.reeval-upgrade-badge svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.reeval-details { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.reeval-detail-card { background: var(--bf-card); border-radius: 12px; padding: 12px; }
+.reeval-detail-title { font-size: 13px; font-weight: 700; }
+.change-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.old-conclusion { font-size: 12px; font-weight: 700; border-radius: 9999px; padding: 2px 8px; background: #fee2e2; color: #b91c1c; text-decoration: line-through; }
+.arrow-sep { color: var(--bf-ink3); }
+.new-conclusion { font-size: 12px; font-weight: 700; border-radius: 9999px; padding: 2px 8px; background: var(--bf-g2); color: var(--bf-gd); }
+.change-text { font-size: 12.5px; color: var(--bf-ink2); font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ============================
+   PAGE 5: ACTIVITIES
+   ============================ */
+.act-split { display: flex; height: calc(100vh - 70px - 48px); overflow: hidden; margin-top: 8px; }
+.act-split-left {
+  width: 50%; border-right: 1px solid var(--bf-line); background: #E8EAEE;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--bf-ink3); position: relative;
+}
+.act-pdf-placeholder { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.act-pdf-placeholder svg { width: 56px; height: 56px; stroke: var(--bf-n2); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.act-pdf-label { font-size: 15px; font-weight: 700; color: var(--bf-ink2); }
+.act-pdf-pages { font-size: 12px; color: var(--bf-ink3); }
+
+.act-split-right { width: 50%; display: flex; flex-direction: column; background: var(--bf-card); overflow: hidden; }
+.act-tender-header { padding: 16px 20px; border-bottom: 1px solid var(--bf-line); flex-shrink: 0; }
+.act-tender-title { font-size: 16px; font-weight: 700; color: var(--bf-ink); line-height: 1.4; }
+.act-tender-meta { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+
+.act-tabs-bar { display: flex; border-bottom: 2px solid var(--bf-line); padding: 0 20px; background: var(--bf-soft); flex-shrink: 0; }
+.act-tab-btn {
+  padding: 12px 16px; font-size: 13px; font-weight: 600; color: var(--bf-ink3);
+  cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all 0.15s; font-family: inherit; white-space: nowrap;
+}
+.act-tab-btn:hover { color: var(--bf-ink); }
+.act-tab-btn.active { color: var(--bf-g); border-bottom-color: var(--bf-g); font-weight: 700; }
+.act-tab-count { background: var(--bf-redbg); color: var(--bf-redt); font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
+
+.activities-content { flex: 1; overflow-y: auto; padding: 20px; }
+.activities-inner { display: flex; flex-direction: column; gap: 14px; }
+
+.priority-badge { display: inline-flex; align-items: center; border-radius: 9999px; padding: 2px 9px; font-size: 11px; font-weight: 700; }
+.priority-critical { background: #fecaca; color: #b91c1c; }
+.priority-high { background: #fed7aa; color: #c2410c; }
+.priority-medium { background: #fef08a; color: #a16207; }
+
+.progress-card { background: var(--bf-card); border-radius: 22px; padding: 16px; }
+.progress-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.progress-label { font-size: 13px; font-weight: 700; }
+.progress-pct { font-size: 13px; font-weight: 700; color: var(--bf-g); }
+.progress-bar { height: 8px; border-radius: 9999px; background: var(--bf-soft); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 9999px; background: var(--bf-g); transition: width 0.5s; }
+.progress-stats { display: flex; align-items: center; gap: 16px; margin-top: 8px; font-size: 11px; font-weight: 600; color: var(--bf-ink3); }
+
+.act-group-card { background: var(--bf-card); border-radius: 22px; padding: 20px; }
+.act-group-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.act-group-header svg { width: 16px; height: 16px; stroke: var(--bf-g); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.act-group-title { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; flex: 1; }
+.act-group-counter { font-size: 11px; font-weight: 700; color: var(--bf-ink3); background: var(--bf-soft); border-radius: 9999px; padding: 2px 8px; }
+
+.act-items { display: flex; flex-direction: column; gap: 8px; }
+.act-item { border-radius: 14px; background: var(--bf-soft); overflow: hidden; }
+.act-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px; }
+.act-icon { margin-top: 2px; flex-shrink: 0; }
+.act-icon svg { width: 18px; height: 18px; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.act-icon-done svg { stroke: var(--bf-g); }
+.act-icon-todo svg { stroke: var(--bf-ink3); }
+.act-body { flex: 1; min-width: 0; }
+.act-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+.req-id { font-family: 'SF Mono','Fira Code','Courier New',monospace; font-size: 11px; font-weight: 700; color: var(--bf-ink3); }
+.ai-badge { font-size: 10px; font-weight: 700; color: var(--bf-vit); background: var(--bf-vibg); border-radius: 9999px; padding: 1px 6px; }
+.act-title { font-size: 12.5px; font-weight: 500; line-height: 1.6; color: var(--bf-ink); }
+.act-title-done { text-decoration: line-through; color: var(--bf-ink3); }
+.act-expand { flex-shrink: 0; margin-top: 2px; background: none; border: none; cursor: pointer; padding: 0; }
+.act-expand svg { width: 16px; height: 16px; stroke: var(--bf-ink3); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.done-section {
+  background: var(--bf-g2); border-radius: 16px; padding: 12px;
+  margin: 0 12px 12px 42px; display: flex; flex-direction: column; gap: 8px;
+}
+.done-header { display: flex; align-items: center; gap: 8px; }
+.done-header svg { width: 16px; height: 16px; stroke: var(--bf-g); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.done-label { font-size: 12.5px; font-weight: 700; color: var(--bf-gd); }
+.done-type { font-size: 11px; font-weight: 600; color: var(--bf-g); background: rgba(255,255,255,0.5); border-radius: 9999px; padding: 1px 8px; }
+.done-note { font-size: 12px; color: var(--bf-ink2); font-weight: 500; line-height: 1.6; }
+.done-file { display: flex; align-items: center; gap: 8px; }
+.done-file svg { width: 14px; height: 14px; stroke: var(--bf-g); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.done-file a { font-size: 12px; font-weight: 600; color: var(--bf-g); text-decoration: underline; text-underline-offset: 2px; }
+.btn-undo {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+  background: rgba(255,255,255,0.6); color: var(--bf-ink2);
+  border: none; cursor: pointer; font-family: inherit; transition: all 0.15s; width: fit-content;
+}
+.btn-undo:hover { background: var(--bf-inv); color: #fff; }
+.btn-undo svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.mode-selector {
+  margin: 0 12px 12px 42px; background: rgba(255,255,255,0.6);
+  border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.mode-selector-label { font-size: 11px; font-weight: 700; color: var(--bf-ink3); text-transform: uppercase; letter-spacing: 0.05em; }
+.mode-buttons { display: flex; flex-direction: column; gap: 8px; }
+.mode-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+  background: var(--bf-soft); color: var(--bf-ink);
+  border: none; cursor: pointer; font-family: inherit; transition: all 0.15s; text-align: left;
+}
+.mode-btn:hover { background: var(--bf-g2); color: var(--bf-gd); }
+.mode-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+.act-source-btn {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 600; color: var(--bf-g);
+  background: none; border: none; cursor: pointer; font-family: inherit; padding: 0;
+}
+.act-source-btn:hover { text-decoration: underline; }
+.act-source-btn svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     DEMO NAVIGATION BAR
+     ================================================================ -->
+<nav id="demo-nav">
+  <span class="demo-brand">BidFusion AI Demo</span>
+  <button onclick="showPage('login')" class="demo-tab active">Đăng nhập</button>
+  <button onclick="showPage('dashboard')" class="demo-tab">Tổng quan</button>
+  <button onclick="showPage('tender')" class="demo-tab">Chi tiết gói thầu</button>
+  <button onclick="showPage('company')" class="demo-tab">Hồ sơ năng lực</button>
+  <button onclick="showPage('activities')" class="demo-tab">Việc cần làm</button>
+</nav>
+
+<!-- ================================================================
+     PAGE 1: LOGIN
+     ================================================================ -->
+<div id="page-login" class="demo-page active">
+<div class="login-root">
+  <div class="grid-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="login-side">
+    <div class="login-wrap">
+      <div class="login-glow"></div>
+      <div class="login-card">
+        <div class="logo-row">
+          <div class="logo-icon">B</div>
+          <span class="logo-text">BidFusion AI</span>
+        </div>
+        <h1>Đăng nhập</h1>
+        <p class="subtitle">Đăng nhập để quản lý gói thầu</p>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" value="demo@vnpt-it.vn" readonly>
+        </div>
+        <div class="field">
+          <label>Mật khẩu</label>
+          <input type="password" value="••••••••••" readonly>
+        </div>
+        <button class="btn-login">Đăng nhập</button>
+        <p class="signup-link">Chưa có tài khoản? <a href="#">Đăng ký ngay</a></p>
+      </div>
+      <div class="trust-bar">
+        <span class="shield-item">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+          Mã hóa đầu cuối
+        </span>
+        <span class="sep"></span>
+        <span>ISO 27001</span>
+        <span class="sep"></span>
+        <span>VNPT Cloud</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="visual-side">
+    <div class="center-glow"></div>
+    <svg style="position:absolute;width:540px;height:540px;left:calc(50% - 270px);top:calc(50% - 270px);animation:login-spin-cw 30s linear infinite">
+      <circle cx="270" cy="270" r="260" fill="none" stroke="rgba(0,102,204,.1)" stroke-width="1"/>
+      <circle cx="270" cy="270" r="260" fill="none" stroke="rgba(92,173,255,.2)" stroke-width="1.5" stroke-dasharray="8 13" style="animation:login-dash 10s linear infinite"/>
+      <circle cx="530" cy="270" r="4" fill="#5CADFF"><animate attributeName="r" values="3;5.5;3" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="270" cy="10" r="3.5" fill="#0066CC"><animate attributeName="r" values="2.5;4.5;2.5" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="10" cy="270" r="3.5" fill="#8CC8FF"><animate attributeName="r" values="2.5;5;2.5" dur="2.1s" repeatCount="indefinite"/></circle>
+      <circle cx="470" cy="70" r="3" fill="#5CADFF"><animate attributeName="r" values="2;4;2" dur="1.8s" repeatCount="indefinite"/></circle>
+    </svg>
+    <svg style="position:absolute;width:360px;height:360px;left:calc(50% - 180px);top:calc(50% - 180px);animation:login-spin-ccw 20s linear infinite">
+      <circle cx="180" cy="180" r="170" fill="none" stroke="rgba(0,102,204,.08)" stroke-width="1"/>
+      <circle cx="180" cy="180" r="170" fill="none" stroke="rgba(92,173,255,.16)" stroke-width="1.5" stroke-dasharray="6 10" style="animation:login-dash 7s linear infinite"/>
+      <circle cx="350" cy="180" r="3.5" fill="#5CADFF"><animate attributeName="r" values="2.5;4.5;2.5" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="50" cy="310" r="3" fill="#0066CC"><animate attributeName="r" values="2;4;2" dur="1.7s" repeatCount="indefinite"/></circle>
+    </svg>
+    <svg style="position:absolute;width:180px;height:180px;left:calc(50% - 90px);top:calc(50% - 90px);animation:login-spin-cw 14s linear infinite">
+      <circle cx="90" cy="90" r="80" fill="none" stroke="rgba(92,173,255,.1)" stroke-width="1" stroke-dasharray="4 8" style="animation:login-dash 5s linear infinite"/>
+      <circle cx="170" cy="90" r="2.5" fill="#8CC8FF"><animate attributeName="r" values="1.5;3.5;1.5" dur="1.5s" repeatCount="indefinite"/></circle>
+    </svg>
+    <div style="position:absolute;left:calc(50% - 38px);top:calc(50% - 38px);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#EAF4FF 0%,#8CC8FF 24%,#5CADFF 46%,#0066CC 100%);animation:login-breathe 3s ease-in-out infinite">
+      <div style="position:absolute;width:20px;height:12px;border-radius:50%;top:15px;left:20px;background:radial-gradient(ellipse,rgba(255,255,255,.75),transparent)"></div>
+    </div>
+
+    <div class="fc" style="position:absolute;top:calc(50% - 290px);left:calc(50% + 120px);width:175px;animation:login-bob1 5.5s ease-in-out infinite">
+      <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Đang phân tích</div>
+      <div style="position:relative;border-radius:8px;overflow:hidden;height:55px;margin-bottom:8px;background:rgba(255,255,255,.04)">
+        <div style="padding:8px;display:flex;flex-direction:column;gap:5px">
+          <div style="height:3px;border-radius:9999px;width:92%;background:rgba(255,255,255,.1)"></div>
+          <div style="height:3px;border-radius:9999px;width:70%;background:rgba(92,173,255,.3)"></div>
+          <div style="height:3px;border-radius:9999px;width:55%;background:rgba(255,255,255,.1)"></div>
+          <div style="height:3px;border-radius:9999px;width:82%;background:rgba(92,173,255,.3)"></div>
+          <div style="height:3px;border-radius:9999px;width:48%;background:rgba(255,255,255,.1)"></div>
+        </div>
+        <div style="position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#5CADFF,transparent);animation:login-scan 2.4s ease-in-out infinite"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:5px;height:5px;border-radius:50%;background:#5CADFF;animation:login-glow 1.5s ease-in-out infinite"></div>
+        <span style="font-size:10px;font-weight:600;color:rgba(255,255,255,.5)">18 yêu cầu tìm thấy</span>
+      </div>
+    </div>
+
+    <div class="fc" style="position:absolute;top:calc(50% - 260px);left:calc(50% - 300px);width:160px;animation:login-bob2 5s ease-in-out .4s infinite">
+      <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Chiến lược</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div style="width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(0,102,204,.25)"><span style="font-size:8px;font-weight:700;color:#5CADFF">1</span></div><span style="font-size:10px;font-weight:600;color:rgba(255,255,255,.6)">GT-001 Mạng LAN</span></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div style="width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(0,102,204,.25)"><span style="font-size:8px;font-weight:700;color:#5CADFF">2</span></div><span style="font-size:10px;font-weight:600;color:rgba(255,255,255,.6)">GT-005 Wi-Fi ĐH</span></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div style="width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.05)"><span style="font-size:8px;font-weight:700;color:rgba(255,255,255,.25)">3</span></div><span style="font-size:10px;font-weight:600;color:rgba(255,255,255,.25)">GT-003 Camera</span></div>
+    </div>
+
+    <div class="fc" style="position:absolute;top:calc(50% + 140px);left:calc(50% - 290px);width:175px;animation:login-bob1 6s ease-in-out .8s infinite">
+      <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Đối chiếu năng lực</div>
+      <div style="display:flex;align-items:flex-end;gap:4px;height:46px;margin-bottom:8px">
+        <div style="flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;height:60%;background:rgba(92,173,255,.28);animation:login-grow .5s ease-out 0s both"></div>
+        <div style="flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;height:88%;background:linear-gradient(to top,#0066CC,#5CADFF);animation:login-grow .5s ease-out .07s both"></div>
+        <div style="flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;height:40%;background:rgba(255,255,255,.07);animation:login-grow .5s ease-out .14s both"></div>
+        <div style="flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;height:78%;background:linear-gradient(to top,#0066CC,#5CADFF);animation:login-grow .5s ease-out .21s both"></div>
+        <div style="flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;height:100%;background:linear-gradient(to top,#0066CC,#5CADFF);animation:login-grow .5s ease-out .28s both"></div>
+        <div style="flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;height:65%;background:rgba(92,173,255,.28);animation:login-grow .5s ease-out .35s both"></div>
+        <div style="flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;height:52%;background:rgba(92,173,255,.28);animation:login-grow .5s ease-out .42s both"></div>
+        <div style="flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;height:82%;background:linear-gradient(to top,#0066CC,#5CADFF);animation:login-grow .5s ease-out .49s both"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:18px;font-weight:800;color:#5CADFF;letter-spacing:-.025em">78%</span>
+        <span style="font-size:9px;font-weight:600;color:rgba(255,255,255,.3)">khả năng trúng</span>
+      </div>
+    </div>
+
+    <div class="fc" style="position:absolute;top:calc(50% - 10px);left:calc(50% + 200px);width:165px;animation:login-bob2 4.8s ease-in-out 1.6s infinite">
+      <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Yêu cầu bắt buộc</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div style="width:13px;height:13px;border-radius:3px;display:grid;place-items:center;flex-shrink:0;background:#0066CC"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12.5l5 5L20 7"/></svg></div><span style="font-size:10px;font-weight:500;color:rgba(255,255,255,.6)">HĐ tương tự ≥ 10 tỷ</span></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div style="width:13px;height:13px;border-radius:3px;display:grid;place-items:center;flex-shrink:0;background:#0066CC"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12.5l5 5L20 7"/></svg></div><span style="font-size:10px;font-weight:500;color:rgba(255,255,255,.6)">CCNP ≥ 3 người</span></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div style="width:13px;height:13px;border-radius:3px;display:grid;place-items:center;flex-shrink:0;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05)"></div><span style="font-size:10px;font-weight:500;color:rgba(255,255,255,.25)">ISO 27001</span></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div style="width:13px;height:13px;border-radius:3px;display:grid;place-items:center;flex-shrink:0;background:#0066CC"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12.5l5 5L20 7"/></svg></div><span style="font-size:10px;font-weight:500;color:rgba(255,255,255,.6)">Vốn CSH ≥ 5 tỷ</span></div>
+    </div>
+
+    <div class="fc" style="position:absolute;top:calc(50% + 200px);left:calc(50% + 100px);width:155px;animation:login-bob1 6.5s ease-in-out 2s infinite">
+      <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Chi phí dự thầu</div>
+      <div style="font-size:20px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:-.025em;line-height:1">17.5 <span style="font-size:10px;font-weight:600;color:rgba(255,255,255,.35)">tỷ</span></div>
+      <div style="margin-top:6px;height:5px;border-radius:9999px;overflow:hidden;background:rgba(255,255,255,.06)"><div style="height:100%;border-radius:9999px;width:72%;background:linear-gradient(90deg,#0066CC,#5CADFF)"></div></div>
+      <div style="font-size:8px;color:rgba(255,255,255,.25);margin-top:3px;font-weight:500">72% ngân sách ước tính</div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-001 Mạng LAN — 18.5 tỷ — Phân tích</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-002 Data Center — 32 tỷ — Đối chiếu</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-003 Camera AI — 8.5 tỷ — Mở thầu</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-004 WAN — 45 tỷ — Đánh giá</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-005 Wi-Fi ĐH — 12.8 tỷ — Phù hợp cao</span>
+      </div>
+      <div class="ticker-group">
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-001 Mạng LAN — 18.5 tỷ — Phân tích</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-002 Data Center — 32 tỷ — Đối chiếu</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-003 Camera AI — 8.5 tỷ — Mở thầu</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-004 WAN — 45 tỷ — Đánh giá</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>GT-005 Wi-Fi ĐH — 12.8 tỷ — Phù hợp cao</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================
+     PAGE 2: DASHBOARD
+     ================================================================ -->
+<div id="page-dashboard" class="demo-page">
+
+<!-- Sidebar -->
+<aside class="app-sidebar" id="sidebar-dashboard">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><g transform="translate(1 1) scale(.917)" fill="#fff"><path opacity=".62" d="M4.5 3h7.75a5 5 0 010 10H4.5z"/><path d="M4.5 10.5h9.75a5.25 5.25 0 010 10.5H4.5z"/></g></svg>
+    </div>
+    <span class="sidebar-logo-text">BidFusion</span>
+  </div>
+  <nav style="flex:1;display:flex;flex-direction:column;gap:2px;">
+    <p class="nav-group-title">VẬN HÀNH</p>
+    <a class="nav-item active" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Tổng quan</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="nav-label">Hồ sơ năng lực</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Tìm cơ hội</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Chiến lược đề xuất</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span class="nav-label">Quản lý gói thầu</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 9 7 12 7s5-3 7.5-3a2.5 2.5 0 0 1 0 5H18"/><path d="M18 9v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9"/></svg><span class="nav-label">Kết quả đấu thầu</span></a>
+
+    <p class="nav-group-title">CẤU HÌNH</p>
+    <div>
+      <button class="nav-expand-btn expanded" onclick="this.classList.toggle('expanded');this.nextElementSibling.style.display=this.classList.contains('expanded')?'flex':'none'">
+        <svg class="icon-18 si" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+        <span class="nav-label">Doanh nghiệp</span>
+        <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="nav-subs" style="display:flex;">
+        <a class="nav-sub-item" href="#"><svg class="icon-16 si" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>Thông tin công ty</a>
+        <a class="nav-sub-item" href="#"><svg class="icon-16 si" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Lĩnh vực</a>
+        <a class="nav-sub-item" href="#"><svg class="icon-16 si" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Bộ lọc</a>
+        <a class="nav-sub-item" href="#"><svg class="icon-16 si" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Nguồn dữ liệu</a>
+        <a class="nav-sub-item" href="#"><svg class="icon-16 si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Lịch trình</a>
+      </div>
+    </div>
+    <div>
+      <button class="nav-expand-btn" onclick="this.classList.toggle('expanded');this.nextElementSibling.style.display=this.classList.contains('expanded')?'flex':'none'">
+        <svg class="icon-18 si" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+        <span class="nav-label">Quy trình</span>
+        <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="nav-subs" style="display:none;">
+        <a class="nav-sub-item" href="#">Quy trình duyệt</a>
+        <a class="nav-sub-item" href="#">Tiêu chí đánh giá</a>
+        <a class="nav-sub-item" href="#">Hồ sơ yêu cầu</a>
+        <a class="nav-sub-item" href="#">Thông báo</a>
+      </div>
+    </div>
+    <div>
+      <button class="nav-expand-btn" onclick="this.classList.toggle('expanded');this.nextElementSibling.style.display=this.classList.contains('expanded')?'flex':'none'">
+        <svg class="icon-18 si" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="nav-label">Nguồn lực</span>
+        <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="nav-subs" style="display:none;">
+        <a class="nav-sub-item" href="#">Nhân sự</a>
+        <a class="nav-sub-item" href="#">Đơn giá</a>
+      </div>
+    </div>
+    <div>
+      <button class="nav-expand-btn" onclick="this.classList.toggle('expanded');this.nextElementSibling.style.display=this.classList.contains('expanded')?'flex':'none'">
+        <svg class="icon-18 si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-label">Quản trị</span>
+        <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="nav-subs" style="display:none;">
+        <a class="nav-sub-item" href="#">Cấu hình AI</a>
+        <a class="nav-sub-item" href="#">Người dùng</a>
+        <a class="nav-sub-item" href="#">Vai trò</a>
+        <a class="nav-sub-item" href="#">Nhật ký</a>
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<div class="app-main">
+  <header class="app-topbar">
+    <div class="app-search-box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Tìm gói thầu, hợp đồng, nhân sự">
+    </div>
+    <div class="app-topbar-spacer"></div>
+    <div class="app-user-pill"><div class="app-user-avatar">DU</div><span>Demo User</span></div>
+  </header>
+  <main class="dash-page">
+    <div class="dash-page-header">
+      <div style="flex:1;min-width:300px;">
+        <h1>Chào Demo, hôm nay<br/>bạn có <strong>8 việc</strong> cần xử lý</h1>
+        <p>Trang này tổng hợp việc cần làm và tình hình các gói thầu.</p>
+      </div>
+      <button class="dash-cta-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z"/></svg>
+        Chạy thử luồng đầy
+      </button>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <span class="kpi-label">Gói thầu đang theo dõi</span>
+        <strong class="kpi-value">5 <small class="kpi-unit">gói</small></strong>
+        <p class="kpi-sub">Trong đó có 3 gói đang chuẩn bị hồ sơ</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Tổng giá trị theo dõi</span>
+        <strong class="kpi-value">118.3 <small class="kpi-unit">tỷ đồng</small></strong>
+        <p class="kpi-sub">Trong đó có 76.3 tỷ đồng đang chuẩn bị hồ sơ</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Giờ công đang làm hồ sơ thầu</span>
+        <strong class="kpi-value">320 <small class="kpi-unit">giờ</small></strong>
+        <div class="bf-ticks" style="margin-top:8px;"><i style="width:40%"></i></div>
+        <p class="kpi-sub" style="margin-top:4px;">Còn 480 giờ trong quỹ 800 giờ của quý</p>
+      </div>
+    </div>
+    <div class="tasks-card">
+      <h2 class="section-title">Việc cần bạn xử lý</h2>
+      <div class="task-list">
+        <a class="task-item" href="#">
+          <div class="task-icon green"><svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+          <div class="task-body"><span class="task-text">Hồ sơ gói GT-001 đã được duyệt, bạn cần nộp và ghi nhận</span><span class="task-sub">Còn 2 ngày</span></div>
+          <svg class="task-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="task-item" href="#">
+          <div class="task-icon amber"><svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div class="task-body"><span class="task-text">Chứng chỉ ISO 27001 sắp hết hạn, cần gia hạn</span><span class="task-sub">Còn 30 ngày</span></div>
+          <svg class="task-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a class="task-item" href="#">
+          <div class="task-icon violet"><svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z"/></svg></div>
+          <div class="task-body"><span class="task-text">AI phát hiện 2 gói thầu mới phù hợp năng lực doanh nghiệp</span><span class="task-sub">Hôm nay</span></div>
+          <svg class="task-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="table-card">
+      <header class="table-header">
+        <h2 class="section-title" style="margin-bottom:0;">Gói thầu đang theo dõi</h2>
+        <button class="view-all-btn">Xem tất cả</button>
+      </header>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Tên gói thầu</th><th>Chủ đầu tư</th><th class="text-right">Giá trị</th><th>Hạn nộp</th><th>Trạng thái</th><th>Win %</th></tr></thead>
+          <tbody>
+            <tr><td class="td-name">Cung cấp hệ thống ERP cho VNPT-IT</td><td class="td-investor">Công ty VNPT-IT</td><td class="td-value">45.2 tỷ</td><td class="td-deadline">15 ngày</td><td><span class="badge open">Đang mở</span></td><td><div class="win-cell win-green"><div class="win-track"><div class="win-fill" style="width:72%"></div></div><span class="win-pct">72%</span></div></td></tr>
+            <tr><td class="td-name">Nâng cấp hạ tầng mạng VNPT Hà Nội</td><td class="td-investor">VNPT Hà Nội</td><td class="td-value">28.6 tỷ</td><td class="td-deadline">20 ngày</td><td><span class="badge analyzed">Đã phân tích</span></td><td><div class="win-cell win-amber"><div class="win-track"><div class="win-fill" style="width:45%"></div></div><span class="win-pct">45%</span></div></td></tr>
+            <tr><td class="td-name">Triển khai hệ thống giám sát an ninh mạng</td><td class="td-investor">Trung tâm CNTT - Bộ Công An</td><td class="td-value">12.8 tỷ</td><td class="td-deadline">8 ngày</td><td><span class="badge open">Đang mở</span></td><td><span class="win-none">Chưa phân tích</span></td></tr>
+            <tr><td class="td-name">Xây dựng phần mềm quản lý nhân sự VNPT</td><td class="td-investor">Tập đoàn VNPT</td><td class="td-value">18.5 tỷ</td><td class="td-deadline">25 ngày</td><td><span class="badge analyzed">Đã phân tích</span></td><td><div class="win-cell win-red"><div class="win-track"><div class="win-fill" style="width:18%"></div></div><span class="win-pct">18%</span></div></td></tr>
+            <tr><td class="td-name">Cung cấp giải pháp Cloud cho VNPT-Media</td><td class="td-investor">VNPT-Media</td><td class="td-value">13.2 tỷ</td><td class="td-deadline">30 ngày</td><td><span class="badge analyzed">Đã phân tích</span></td><td><div class="win-cell win-amber"><div class="win-track"><div class="win-fill" style="width:38%"></div></div><span class="win-pct">38%</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ================================================================
+     PAGE 3: TENDER DETAIL
+     ================================================================ -->
+<div id="page-tender" class="demo-page">
+
+<aside class="app-sidebar" id="sidebar-tender">
+  <div class="sidebar-logo"><div class="sidebar-logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><g transform="translate(1 1) scale(.917)" fill="#fff"><path opacity=".62" d="M4.5 3h7.75a5 5 0 010 10H4.5z"/><path d="M4.5 10.5h9.75a5.25 5.25 0 010 10.5H4.5z"/></g></svg></div><span class="sidebar-logo-text">BidFusion</span></div>
+  <nav style="flex:1;display:flex;flex-direction:column;gap:2px;">
+    <div class="nav-group-title">VẬN HÀNH</div>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nav-label">Tổng quan</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="nav-label">Hồ sơ năng lực</span></a>
+    <a class="nav-item active" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Tìm cơ hội</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg><span class="nav-label">Chiến lược đề xuất</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg><span class="nav-label">Quản lý gói thầu</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span class="nav-label">Kết quả đấu thầu</span></a>
+    <div class="nav-group-title">CẤU HÌNH</div>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><span class="nav-label">Doanh nghiệp</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 009 9"/></svg><span class="nav-label">Quy trình</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-label">Nguồn lực</span></a>
+    <a class="nav-item" href="#"><svg class="icon-18 si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span class="nav-label">Quản trị</span></a>
+  </nav>
+</aside>
+
+<div class="app-main">
+  <header class="app-topbar">
+    <div class="app-search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Tìm gói thầu, hợp đồng, nhân sự"></div>
+    <div class="app-topbar-spacer"></div>
+    <div class="app-user-pill"><div class="app-user-avatar">NM</div><span>Nguyễn Minh</span></div>
+  </header>
+
+  <div class="tender-layout">
+    <div class="header-row">
+      <a class="back-btn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Quay lại</span></a>
+      <div class="header-info">
+        <div class="header-title-row">
+          <h1>Nâng cấp hệ thống mạng WAN và bảo mật cho 28 chi nhánh Ngân hàng Phát triển Việt Nam (VDB)</h1>
+          <span class="status-tag analyzed">Đã phân tích</span>
+        </div>
+        <div class="header-meta">
+          <span class="mono">IB2400523004</span><span>&middot;</span>
+          <span>Ngân hàng Phát triển Việt Nam</span><span>&middot;</span>
+          <span class="bold">45.0 tỷ VND</span><span>&middot;</span>
+          <span class="win">30% khả năng trúng</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>Chạy AI phân tích</button>
+        <button class="btn-red-outline">Bỏ theo dõi</button>
+      </div>
+    </div>
+    <div class="split-view">
+      <div class="pdf-panel">
+        <div class="pdf-topbar"><div class="pdf-topbar-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Hồ sơ mời thầu (PDF)</div></div>
+        <div class="pdf-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><div class="pdf-label">HSMT PDF Preview</div><div class="pdf-sub">83 trang</div></div>
+      </div>
+      <div class="analysis-panel">
+        <div class="tender-tab-bar">
+          <button class="tender-tab-btn" onclick="switchTenderTab('tab-extract',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Bóc tách AI</button>
+          <button class="tender-tab-btn active" onclick="switchTenderTab('tab-match',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Đối chiếu</button>
+          <button class="tender-tab-btn" onclick="switchTenderTab('tab-activities',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Việc cần làm<span class="tender-tab-badge">5</span></button>
+        </div>
+        <div class="scroll-area">
+          <div class="space-y" id="tab-match">
+            <div class="td-card-sm">
+              <div class="summary-cols">
+                <div class="summary-col total"><p class="num">12</p><p class="label">Tổng</p></div>
+                <div class="summary-col pass"><p class="num">5</p><p class="label">Đạt</p></div>
+                <div class="summary-col fail"><p class="num">2</p><p class="label">Không đạt</p></div>
+                <div class="summary-col insuf"><p class="num">5</p><p class="label">Chưa đủ căn cứ</p></div>
+                <div class="summary-col gap"><p class="num">7</p><p class="label">Có gap</p></div>
+              </div>
+              <div class="reeval-row"><button class="btn-reeval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>Đánh giá lại với HSNL hiện tại</button></div>
+            </div>
+            <div class="reeval-banner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              <div class="reeval-text"><p class="reeval-title">2 tiêu chí được đánh giá lại sau khi HSNL cập nhật</p><p class="reeval-sub">2 tiêu chí nâng hạng thành "Đạt"</p></div>
+            </div>
+            <div class="td-card">
+              <header class="group-header"><span class="group-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></span><h2 class="group-title">TƯ CÁCH HỢP LỆ</h2><span class="group-count">4</span></header>
+              <div class="match-items">
+                <div class="match-item expanded"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">TC-001</span><span class="conclusion-tag pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Đạt</span><span class="reeval-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>Chưa đủ căn cứ&#8594;Đạt</span><span class="type-badge required">bắt buộc</span><button class="source-btn" onclick="event.stopPropagation()">p.5</button></div><p class="match-raw">Giấy chứng nhận đăng ký kinh doanh hoặc Giấy chứng nhận đăng ký doanh nghiệp đang còn hiệu lực, trong đó có ngành nghề phù hợp với gói thầu.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">HSNL cung cấp bản sao công chứng GCNĐKDN số 0101234567, cấp ngày 15/03/2018. Ngành nghề kinh doanh bao gồm "Lắp đặt hệ thống điện, hệ thống cấp thoát nước và xây dựng khác" (mã 4321) phù hợp với phạm vi gói thầu.</p></div><div class="detail-box evidence"><p class="detail-label neutral">BẰNG CHỨNG SỬ DỤNG</p><ul class="evidence-list"><li><span class="bullet">&bull;</span><span>GCNĐKDN số 0101234567, cấp 15/03/2018</span></li><li><span class="bullet">&bull;</span><span>Mã ngành 4321 - Lắp đặt hệ thống điện</span></li></ul></div></div></div>
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">TC-002</span><span class="conclusion-tag insuf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Chưa đủ căn cứ</span><span class="type-badge required">bắt buộc</span></div><p class="match-raw">Cam kết không trong quá trình giải thể, phá sản hoặc nợ không có khả năng chi trả.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">Chưa tìm thấy văn bản cam kết hoặc xác nhận tương ứng trong HSNL hiện tại. Cần bổ sung bản cam kết có chữ ký và dấu doanh nghiệp.</p></div><div class="detail-box gap-box"><p class="detail-label red">THIẾU SÓT</p><p class="detail-text red">Cần bổ sung bản cam kết không trong quá trình giải thể / phá sản có chữ ký và con dấu.</p></div></div></div>
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">TC-003</span><span class="conclusion-tag insuf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Chưa đủ căn cứ</span></div><p class="match-raw">Bảo đảm cạnh tranh trong đấu thầu theo quy định tại Điều 6 Luật Đấu thầu.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">Không có thông tin về cơ cấu cổ đông trong HSNL. Cần bổ sung bản kê khai hoặc cam kết bảo đảm cạnh tranh.</p></div><div class="detail-box gap-box"><p class="detail-label red">THIẾU SÓT</p><p class="detail-text red">Thiếu bản kê khai hoặc cam kết bảo đảm cạnh tranh trong đấu thầu.</p></div></div></div>
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">TC-004</span><span class="conclusion-tag pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Đạt</span><span class="type-badge required">bắt buộc</span><button class="source-btn" onclick="event.stopPropagation()">p.8</button></div><p class="match-raw">Thuế và nghĩa vụ tài chính với Nhà nước - hoàn thành nghĩa vụ thuế năm gần nhất.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">HSNL đính kèm xác nhận hoàn thành nghĩa vụ thuế năm 2024 do Chi cục Thuế quận Cầu Giấy cấp ngày 20/01/2025.</p></div><div class="detail-box evidence"><p class="detail-label neutral">BẰNG CHỨNG SỬ DỤNG</p><ul class="evidence-list"><li><span class="bullet">&bull;</span><span>Xác nhận hoàn thành nghĩa vụ thuế năm 2024, Chi cục Thuế quận Cầu Giấy, 20/01/2025</span></li></ul></div></div></div>
+              </div>
+            </div>
+            <div class="td-card">
+              <header class="group-header"><span class="group-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span><h2 class="group-title">NĂNG LỰC TÀI CHÍNH</h2><span class="group-count">3</span></header>
+              <div class="match-items">
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">TC-007</span><span class="conclusion-tag pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Đạt</span><span class="reeval-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>Không đạt&#8594;Đạt</span><span class="type-badge required">bắt buộc</span><button class="source-btn" onclick="event.stopPropagation()">p.12</button></div><p class="match-raw">Doanh thu trung bình hàng năm trong 3 năm gần nhất (2022-2024) tối thiểu 90 tỷ VND.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">Báo cáo tài chính kiểm toán cho thấy doanh thu trung bình 3 năm: 112.5 tỷ VND. Vượt ngưỡng yêu cầu 25%.</p></div></div></div>
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">TC-008</span><span class="conclusion-tag pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Đạt</span><span class="type-badge required">bắt buộc</span></div><p class="match-raw">Giá trị tài sản ròng dương trong năm tài chính gần nhất; không có ý kiến kiểm toán ngoại trừ trọng yếu.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">Tài sản ròng năm 2024: 68.3 tỷ VND (dương). Báo cáo kiểm toán cho ý kiến chấp nhận toàn phần.</p></div></div></div>
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">TC-009</span><span class="conclusion-tag insuf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Chưa đủ căn cứ</span><span class="type-badge required">bắt buộc</span></div><p class="match-raw">Nguồn lực tài chính sẵn có tối thiểu 9 tỷ VND (20% giá trị gói thầu) dưới dạng tiền mặt hoặc hạn mức tín dụng.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">Chưa tìm thấy thư xác nhận hạn mức tín dụng hoặc sao kê tài khoản ngân hàng trong HSNL. Cần bổ sung.</p></div><div class="detail-box gap-box"><p class="detail-label red">THIẾU SÓT</p><p class="detail-text red">Thiếu thư xác nhận hạn mức tín dụng hoặc sao kê ngân hàng chứng minh nguồn lực tài chính sẵn có.</p></div></div></div>
+              </div>
+            </div>
+            <div class="td-card">
+              <header class="group-header"><span class="group-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h2 class="group-title">NĂNG LỰC KINH NGHIỆM</h2><span class="group-count">3</span></header>
+              <div class="match-items">
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">NL-001</span><span class="conclusion-tag pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Đạt</span><span class="type-badge required">bắt buộc</span><button class="source-btn" onclick="event.stopPropagation()">p.15</button></div><p class="match-raw">Có ít nhất 3 hợp đồng tương tự về tính chất và quy mô trong 5 năm gần nhất.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">HSNL liệt kê 4 hợp đồng triển khai hệ thống mạng WAN cho các ngân hàng thương mại, trong đó 3 hợp đồng có giá trị trên 20 tỷ VND.</p></div></div></div>
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">NL-002</span><span class="conclusion-tag fail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Không đạt</span><span class="type-badge scored">chấm điểm</span><button class="source-btn" onclick="event.stopPropagation()">p.18</button></div><p class="match-raw">Hợp đồng tương tự có giá trị trên 40 tỷ VND trong lĩnh vực bảo mật mạng.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">Các hợp đồng tương tự có giá trị lớn nhất là 32 tỷ VND, chưa đạt ngưỡng 40 tỷ VND. Không có hợp đồng nào tập trung vào bảo mật mạng.</p></div><div class="detail-box gap-box"><p class="detail-label red">THIẾU SÓT</p><p class="detail-text red">Chưa có hợp đồng tương tự với quy mô trên 40 tỷ VND trong lĩnh vực bảo mật mạng.</p></div></div></div>
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">NL-003</span><span class="conclusion-tag fail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Không đạt</span><span class="type-badge scored">chấm điểm</span><button class="source-btn" onclick="event.stopPropagation()">p.22</button></div><p class="match-raw">Nhân sự chủ chốt có chứng chỉ Cisco CCNP Security hoặc tương đương.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">Đội ngũ nhân sự đề xuất chỉ có chứng chỉ CCNA, chưa đạt cấp độ CCNP Security theo yêu cầu HSMT.</p></div><div class="detail-box gap-box"><p class="detail-label red">THIẾU SÓT</p><p class="detail-text red">Đội ngũ chưa có chứng chỉ Cisco CCNP Security hoặc tương đương.</p></div></div></div>
+              </div>
+            </div>
+            <div class="td-card">
+              <header class="group-header"><span class="group-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></span><h2 class="group-title">YÊU CẦU KỸ THUẬT</h2><span class="group-count">2</span></header>
+              <div class="match-items">
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">KT-001</span><span class="conclusion-tag insuf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Chưa đủ căn cứ</span><span class="type-badge scored">chấm điểm</span><button class="source-btn" onclick="event.stopPropagation()">p.35</button></div><p class="match-raw">Giải pháp kỹ thuật phải đảm bảo tính sẵn sàng (availability) tối thiểu 99.9% cho hệ thống mạng WAN.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">HSNL chưa trình bày cụ thể giải pháp đảm bảo availability 99.9%. Cần bổ sung phương án dự phòng và SLA cam kết.</p></div></div></div>
+                <div class="match-item"><div class="match-header" onclick="toggleMatchItem(this)"><div class="match-header-content"><div class="match-badges"><span class="badge-id">KT-002</span><span class="conclusion-tag insuf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Chưa đủ căn cứ</span><span class="type-badge scored">chấm điểm</span><button class="source-btn" onclick="event.stopPropagation()">p.40</button></div><p class="match-raw">Chứng chỉ ISO 27001 hoặc tương đương cho hệ thống quản lý an toàn thông tin.</p></div><span class="match-chevron"><svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><svg class="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div><div class="match-body"><div class="detail-box reasoning"><p class="detail-label neutral">LÝ DO ĐÁNH GIÁ</p><p class="detail-text neutral">HSNL chưa đính kèm chứng chỉ ISO 27001. Cần bổ sung bản sao chứng chỉ còn hiệu lực.</p></div><div class="detail-box gap-box"><p class="detail-label red">THIẾU SÓT</p><p class="detail-text red">Thiếu chứng chỉ ISO 27001 hoặc tương đương.</p></div></div></div>
+              </div>
+            </div>
+            <div class="td-card">
+              <header class="win-header"><span class="win-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 001.272 1.272L21 12l-5.813 1.912a2 2 0 00-1.272 1.272L12 21l-1.912-5.813a2 2 0 00-1.272-1.272L3 12l5.813-1.912a2 2 0 001.272-1.272L12 3z"/></svg></span><h2 class="win-title">KHẢ NĂNG TRÚNG THẦU</h2></header>
+              <div class="win-ring-wrap"><div class="win-ring"><svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--bf-soft)" stroke-width="8"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="184.72" transform="rotate(-90 50 50)" style="transition:all .7s;"/></svg><div class="ring-label"><span class="ring-pct" style="color:#ef4444;">30%</span><span class="ring-sub">khả năng</span></div></div></div>
+              <div class="confidence-badge"><span>Độ tin cậy: medium</span></div>
+              <div class="win-reasoning"><p>Hồ sơ hiện tại đáp ứng được phần lớn yêu cầu về tư cách hợp lệ và năng lực tài chính, tuy nhiên vẫn còn 5 tiêu chí chưa đủ căn cứ và 2 tiêu chí không đạt. Khả năng trúng có thể cải thiện đáng kể nếu bổ sung đầy đủ hồ sơ theo danh sách việc cần làm.</p></div>
+              <div class="mb-12">
+                <div class="sw-header strength"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><p>Điểm mạnh</p></div>
+                <div class="sw-list">
+                  <div class="sw-item strength"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Doanh thu trung bình vượt ngưỡng yêu cầu 25%, thể hiện năng lực tài chính vững chắc</span></div>
+                  <div class="sw-item strength"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Có kinh nghiệm triển khai hệ thống mạng WAN cho 3 ngân hàng thương mại quy mô tương đương</span></div>
+                </div>
+              </div>
+              <div>
+                <div class="sw-header weakness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg><p>Điểm yếu / Rủi ro</p></div>
+                <div class="sw-list">
+                  <div class="sw-item weakness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Thiếu 5 tài liệu chứng minh quan trọng (cam kết, hạn mức tín dụng, chứng chỉ ISO)</span></div>
+                  <div class="sw-item weakness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Chưa có hợp đồng tương tự với quy mô trên 40 tỷ VND trong lĩnh vực bảo mật mạng</span></div>
+                  <div class="sw-item weakness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Đội ngũ nhân sự đề xuất chưa có chứng chỉ Cisco CCNP Security theo yêu cầu HSMT</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y" id="tab-extract" style="display:none;"><div class="td-card" style="text-align:center;padding:40px;"><p style="font-size:15px;font-weight:600;color:var(--bf-ink2);">Tab Bóc tách AI</p><p style="font-size:13px;margin-top:4px;color:var(--bf-ink3);">Thông tin tổng hợp từ HSMT sẽ hiển thị tại đây.</p></div></div>
+          <div class="space-y" id="tab-activities" style="display:none;"><div class="td-card" style="text-align:center;padding:40px;"><p style="font-size:15px;font-weight:600;color:var(--bf-ink2);">Việc cần làm (5)</p><p style="font-size:13px;margin-top:4px;color:var(--bf-ink3);">Danh sách hành động cần thực hiện để tăng khả năng trúng thầu.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================
+     PAGE 4: COMPANY
+     ================================================================ -->
+<div id="page-company" class="demo-page">
+
+<aside class="app-sidebar" id="sidebar-company">
+  <div class="sidebar-logo"><div class="sidebar-logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><g transform="translate(1 1) scale(.917)" fill="#fff"><path opacity=".62" d="M4.5 3h7.75a5 5 0 010 10H4.5z"/><path d="M4.5 10.5h9.75a5.25 5.25 0 010 10.5H4.5z"/></g></svg></div><span class="sidebar-logo-text">BidFusion</span></div>
+  <nav style="display:flex;flex-direction:column;gap:2px;flex:1;">
+    <div class="nav-group-title">VẬN HÀNH</div>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="nav-label">Tổng quan</span></a>
+    <a class="nav-item active" href="#"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="nav-label">Hồ sơ năng lực</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Tìm cơ hội</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Chiến lược đề xuất</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg><span class="nav-label">Quản lý gói thầu</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg><span class="nav-label">Kết quả đấu thầu</span></a>
+    <div class="nav-group-title">CẤU HÌNH</div>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 012-2h8a2 2 0 012 2v18"/><path d="M6 12H4a2 2 0 00-2 2v6a2 2 0 002 2h2"/><path d="M18 9h2a2 2 0 012 2v9a2 2 0 01-2 2h-2"/></svg><span class="nav-label">Doanh nghiệp</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span class="nav-label">Thiết lập chung</span></a>
+  </nav>
+</aside>
+
+<div class="app-main">
+  <div class="app-topbar">
+    <div class="app-search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Tìm gói thầu, hợp đồng, nhân sự"></div>
+    <div class="app-topbar-spacer"></div>
+    <button class="app-user-pill"><div class="app-user-avatar">NM</div><span>Nguyễn Minh</span></button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;padding-top:8px;">
+    <div class="company-card">
+      <div class="company-top">
+        <div class="company-icon"><svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 012-2h8a2 2 0 012 2v18"/><path d="M6 12H4a2 2 0 00-2 2v6a2 2 0 002 2h2"/><path d="M18 9h2a2 2 0 012 2v9a2 2 0 01-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
+        <div class="company-info">
+          <h1 class="company-name">Công ty Cổ phần Công nghệ Công nghiệp Bưu chính Viễn thông (VNPT Technology)</h1>
+          <div class="company-badges"><span class="badge-pill badge-n1">VNPT-IT</span><span class="tax-code">MST: 0102379919</span></div>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div><p class="info-label">Người đại diện</p><p class="info-value">Nguyễn Trọng Khải</p><p class="info-sub">Tổng Giám đốc</p></div>
+        <div><p class="info-label">Vốn điều lệ</p><p class="info-value">2,619.3 tỷ</p></div>
+        <div><p class="info-label">Công ty mẹ</p><p class="info-value">Tập đoàn VNPT</p></div>
+        <div><p class="info-label">Lĩnh vực</p><div class="domain-badges"><span class="badge-pill badge-g2">CNTT</span><span class="badge-pill badge-g2">Viễn thông</span><span class="badge-pill badge-g2">Giải pháp số</span></div></div>
+      </div>
+    </div>
+    <div class="pill-tabs">
+      <button class="pill-tab" data-tab="c-contracts"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>HĐ tương tự (6)</button>
+      <button class="pill-tab" data-tab="c-personnel"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Nhân sự (10)</button>
+      <button class="pill-tab" data-tab="c-financials"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Tài chính (3)</button>
+      <button class="pill-tab" data-tab="c-certifications"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>Chứng chỉ (8)</button>
+      <button class="pill-tab" data-tab="c-partners"><svg viewBox="0 0 24 24"><path d="M20.42 4.58a5.4 5.4 0 00-7.65 0l-.77.78-.77-.78a5.4 5.4 0 00-7.65 7.65l.78.77L12 20.65l7.65-7.65.77-.78a5.4 5.4 0 000-7.65z"/></svg>Đối tác (5)</button>
+      <button class="pill-tab" data-tab="c-equipment"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Thiết bị (4)</button>
+      <button class="pill-tab active" data-tab="c-changelog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Lịch sử HSNL (3)</button>
+    </div>
+    <div class="tab-content-card">
+      <div id="tab-c-changelog">
+        <div class="changelog-header">
+          <p class="changelog-count">3 cập nhật</p>
+          <button class="btn-reevaluate"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>Quét lại tất cả gói thầu</button>
+        </div>
+        <div class="timeline">
+          <div class="timeline-line"></div>
+          <div class="tl-events">
+            <div class="tl-event">
+              <div class="tl-dot tl-dot-upgrade"><svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg></div>
+              <div class="tl-event-card">
+                <div class="tl-card-top">
+                  <div style="flex:1;min-width:0;"><div class="tl-card-badges"><span class="badge-pill badge-vibg">Tải lên tài liệu</span><span class="badge-pill badge-n1">upload_document</span></div><p class="tl-desc">Hoàn thành: Bổ sung tài liệu thuế GTGT 2023-2025</p><p class="tl-evidence">File: ToKhaiThueGTGT_2023-2025.pdf</p><p class="tl-evidence-text">VNPT-IT đã nộp đầy đủ tờ khai thuế GTGT năm 2023-2025 có xác nhận của Chi cục thuế Quận Cầu Giấy, Hà Nội.</p></div>
+                  <span class="tl-time">31/12/2026, 10:36</span>
+                </div>
+                <div class="reeval-section">
+                  <div class="reeval-header"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg><span class="reeval-label">Đánh giá lại: 3 gói thầu</span><span class="reeval-upgrade-badge"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><line x1="12" y1="16" x2="12" y2="8"/><polyline points="8 12 12 8 16 12"/></svg>1 tiêu chí nâng hạng</span></div>
+                  <div class="reeval-details"><div class="reeval-detail-card"><p class="reeval-detail-title">Nâng cấp hệ thống mạng WAN cho Tổng công ty Điện lực miền Bắc</p><div class="change-row"><span class="old-conclusion">Không đạt</span><span class="arrow-sep">&rarr;</span><span class="new-conclusion">Đạt</span><span class="change-text">Nhà thầu phải cung cấp đầy đủ tờ khai thuế GTGT của 3 năm gần nhất (2023-2025) có xác nhận của cơ quan thuế.</span></div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="tl-event">
+              <div class="tl-dot tl-dot-upgrade"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              <div class="tl-event-card">
+                <div class="tl-card-top">
+                  <div style="flex:1;min-width:0;"><div class="tl-card-badges"><span class="badge-pill badge-vibg">Bổ sung bằng chứng</span></div><p class="tl-desc">Hoàn thành: Bổ sung bảo lãnh dự thầu VietinBank</p></div>
+                  <span class="tl-time">30/12/2026, 15:22</span>
+                </div>
+                <div class="reeval-section">
+                  <div class="reeval-header"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg><span class="reeval-label">Đánh giá lại: 3 gói thầu</span><span class="reeval-upgrade-badge"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><line x1="12" y1="16" x2="12" y2="8"/><polyline points="8 12 12 8 16 12"/></svg>1 tiêu chí nâng hạng</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="tl-event">
+              <div class="tl-dot tl-dot-default"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></div>
+              <div class="tl-event-card">
+                <div class="tl-card-top">
+                  <div style="flex:1;min-width:0;"><div class="tl-card-badges"><span class="badge-pill badge-vibg">Quét lại thủ công</span></div><p class="tl-desc">Quét lại toàn bộ gói thầu đã phân tích</p></div>
+                  <span class="tl-time">28/12/2026, 09:15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-c-contracts" style="display:none;"></div>
+      <div id="tab-c-personnel" style="display:none;"></div>
+      <div id="tab-c-financials" style="display:none;"></div>
+      <div id="tab-c-certifications" style="display:none;"></div>
+      <div id="tab-c-partners" style="display:none;"></div>
+      <div id="tab-c-equipment" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================
+     PAGE 5: ACTIVITIES
+     ================================================================ -->
+<div id="page-activities" class="demo-page">
+
+<aside class="app-sidebar" id="sidebar-activities">
+  <div class="sidebar-logo"><div class="sidebar-logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><g transform="translate(1 1) scale(.917)" fill="#fff"><path opacity=".62" d="M4.5 3h7.75a5 5 0 010 10H4.5z"/><path d="M4.5 10.5h9.75a5.25 5.25 0 010 10.5H4.5z"/></g></svg></div><span class="sidebar-logo-text">BidFusion</span></div>
+  <nav style="display:flex;flex-direction:column;gap:2px;flex:1;">
+    <div class="nav-group-title">VẬN HÀNH</div>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="nav-label">Tổng quan</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="nav-label">Hồ sơ năng lực</span></a>
+    <a class="nav-item active" href="#"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-label">Tìm cơ hội</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Chiến lược đề xuất</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg><span class="nav-label">Quản lý gói thầu</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg><span class="nav-label">Kết quả đấu thầu</span></a>
+    <div class="nav-group-title">CẤU HÌNH</div>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 012-2h8a2 2 0 012 2v18"/><path d="M6 12H4a2 2 0 00-2 2v6a2 2 0 002 2h2"/><path d="M18 9h2a2 2 0 012 2v9a2 2 0 01-2 2h-2"/></svg><span class="nav-label">Doanh nghiệp</span></a>
+    <a class="nav-item" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span class="nav-label">Thiết lập chung</span></a>
+  </nav>
+</aside>
+
+<div class="app-main">
+  <div class="app-topbar">
+    <div class="app-search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Tìm gói thầu, hợp đồng, nhân sự"></div>
+    <div style="flex:1;"></div>
+    <button class="app-user-pill"><div class="app-user-avatar">NM</div><span>Nguyễn Minh</span></button>
+  </div>
+  <div class="act-split">
+    <div class="act-split-left">
+      <div class="act-pdf-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <div class="act-pdf-label">HSMT PDF Preview</div>
+        <div class="act-pdf-pages">83 trang</div>
+      </div>
+    </div>
+    <div class="act-split-right">
+      <div class="act-tender-header">
+        <div class="act-tender-title">Nâng cấp hệ thống mạng WAN và bảo mật cho 28 chi nhánh Ngân hàng Phát triển Việt Nam (VDB)</div>
+        <div class="act-tender-meta"><span class="badge-pill badge-n1">IB2400523004</span><span class="badge-pill badge-g2">Đã phân tích</span></div>
+      </div>
+      <div class="act-tabs-bar">
+        <button class="act-tab-btn">Tổng quan</button>
+        <button class="act-tab-btn">Tiêu chí</button>
+        <button class="act-tab-btn">Đánh giá</button>
+        <button class="act-tab-btn active">Việc cần làm <span class="act-tab-count">7</span></button>
+      </div>
+      <div class="activities-content">
+        <div class="activities-inner">
+          <div class="progress-card">
+            <div class="progress-top"><span class="progress-label">Tiến độ</span><span class="progress-pct">43%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:43%;"></div></div>
+            <div class="progress-stats"><span>3/7 hoàn thành</span><span>4 còn lại</span></div>
+          </div>
+
+          <div class="act-group-card">
+            <header class="act-group-header"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><h2 class="act-group-title">TƯ CÁCH HỢP LỆ</h2><span class="act-group-counter">2/3</span></header>
+            <div class="act-items">
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-done"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+                  <div class="act-body"><div class="act-badges"><span class="req-id">TC-007</span><span class="priority-badge priority-critical">critical</span><button class="act-source-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Tr.42</button><span class="ai-badge">AI</span></div><p class="act-title act-title-done">Bổ sung tài liệu thuế GTGT</p></div>
+                  <button class="act-expand"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+                </div>
+                <div class="done-section"><div class="done-header"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="done-label">Đã hoàn thành</span><span class="done-type">Đính kèm tài liệu</span></div><p class="done-note">VNPT-IT đã nộp đầy đủ tờ khai thuế GTGT năm 2023-2025 có xác nhận của Chi cục thuế Quận Cầu Giấy.</p><div class="done-file"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><a href="#">ToKhaiThueGTGT_2023-2025.pdf</a></div><button class="btn-undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>Hoàn tác</button></div>
+              </div>
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-done"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+                  <div class="act-body"><div class="act-badges"><span class="req-id">TC-001</span><span class="priority-badge priority-critical">critical</span><button class="act-source-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Tr.15</button><span class="ai-badge">AI</span></div><p class="act-title act-title-done">Bổ sung bảo lãnh dự thầu</p></div>
+                  <button class="act-expand"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+                </div>
+                <div class="done-section"><div class="done-header"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="done-label">Đã hoàn thành</span><span class="done-type">Hoàn thành đơn giản</span></div><button class="btn-undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>Hoàn tác</button></div>
+              </div>
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-todo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></div>
+                  <div class="act-body"><div class="act-badges"><span class="req-id">TC-011</span><span class="priority-badge priority-high">high</span><button class="act-source-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Tr.58</button><span class="ai-badge">AI</span></div><p class="act-title">Bổ sung tài liệu bảo hành</p></div>
+                  <button class="act-expand"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+                </div>
+                <div class="mode-selector"><p class="mode-selector-label">Chọn cách hoàn thành</p><div class="mode-buttons"><button class="mode-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Đính kèm tài liệu</button><button class="mode-btn"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Ghi nhận kết quả</button><button class="mode-btn"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Hoàn thành đơn giản</button></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="act-group-card">
+            <header class="act-group-header"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><h2 class="act-group-title">NĂNG LỰC KINH NGHIỆM</h2><span class="act-group-counter">1/2</span></header>
+            <div class="act-items">
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-done"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+                  <div class="act-body"><div class="act-badges"><span class="req-id">TC-003</span><span class="priority-badge priority-medium">medium</span><button class="act-source-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Tr.28</button><span class="ai-badge">AI</span></div><p class="act-title act-title-done">Xác minh tư cách hợp lệ</p></div>
+                  <button class="act-expand"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+                </div>
+                <div class="done-section"><div class="done-header"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="done-label">Đã hoàn thành</span><span class="done-type">Ghi nhận kết quả</span></div><button class="btn-undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>Hoàn tác</button></div>
+              </div>
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-todo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></div>
+                  <div class="act-body"><div class="act-badges"><span class="req-id">TC-012</span><span class="priority-badge priority-high">high</span><button class="act-source-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Tr.62</button><span class="ai-badge">AI</span></div><p class="act-title">Chứng minh năng lực sản xuất</p></div>
+                  <button class="act-expand"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+                </div>
+                <div class="mode-selector"><p class="mode-selector-label">Chọn cách hoàn thành</p><div class="mode-buttons"><button class="mode-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Đính kèm tài liệu</button><button class="mode-btn"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Ghi nhận kết quả</button><button class="mode-btn"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Hoàn thành đơn giản</button></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="act-group-card">
+            <header class="act-group-header"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><h2 class="act-group-title">NĂNG LỰC TÀI CHÍNH</h2><span class="act-group-counter">0/2</span></header>
+            <div class="act-items">
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-todo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></div>
+                  <div class="act-body"><div class="act-badges"><span class="req-id">TC-002</span><span class="priority-badge priority-medium">medium</span><button class="act-source-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Tr.23</button><span class="ai-badge">AI</span></div><p class="act-title">Bổ sung thỏa thuận liên danh</p></div>
+                  <button class="act-expand"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+                </div>
+                <div class="mode-selector"><p class="mode-selector-label">Chọn cách hoàn thành</p><div class="mode-buttons"><button class="mode-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Đính kèm tài liệu</button><button class="mode-btn"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Ghi nhận kết quả</button><button class="mode-btn"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Hoàn thành đơn giản</button></div></div>
+              </div>
+              <div class="act-item">
+                <div class="act-row">
+                  <div class="act-icon act-icon-todo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></div>
+                  <div class="act-body"><div class="act-badges"><span class="req-id">TC-009</span><span class="priority-badge priority-medium">medium</span><button class="act-source-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Tr.35</button><span class="ai-badge">AI</span></div><p class="act-title">Bổ sung BCTC kiểm toán</p></div>
+                  <button class="act-expand"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+                </div>
+                <div class="mode-selector"><p class="mode-selector-label">Chọn cách hoàn thành</p><div class="mode-buttons"><button class="mode-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Đính kèm tài liệu</button><button class="mode-btn"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Ghi nhận kết quả</button><button class="mode-btn"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Hoàn thành đơn giản</button></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================
+     JAVASCRIPT
+     ================================================================ -->
+<script>
+// Page switching
+function showPage(name) {
+  document.querySelectorAll('.demo-page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.demo-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Tender detail tabs
+function switchTenderTab(tabId, btn) {
+  document.querySelectorAll('.tender-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.scroll-area > .space-y').forEach(function(t) { t.style.display = 'none'; });
+  document.getElementById(tabId).style.display = '';
+}
+
+// Match item expand/collapse
+function toggleMatchItem(header) {
+  var item = header.closest('.match-item');
+  document.querySelectorAll('.match-item.expanded').forEach(function(el) {
+    if (el !== item) el.classList.remove('expanded');
+  });
+  item.classList.toggle('expanded');
+}
+
+// Company pill tabs
+document.querySelectorAll('.pill-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.pill-tab').forEach(function(t) { t.classList.remove('active'); });
+    tab.classList.add('active');
+    var target = tab.getAttribute('data-tab');
+    document.querySelectorAll('.tab-content-card > div').forEach(function(p) { p.style.display = 'none'; });
+    var panel = document.getElementById('tab-' + target);
+    if (panel) panel.style.display = 'block';
+  });
+});
+</script>
+
+</body>
+</html>

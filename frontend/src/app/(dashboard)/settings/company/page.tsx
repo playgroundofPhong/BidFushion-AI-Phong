@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/use-auth";
 import apiClient from "@/lib/api-client";
 import { Building2, Loader2 } from "lucide-react";
 
@@ -16,12 +17,14 @@ interface Company {
 }
 
 export default function CompanySettingsPage() {
+  const { user } = useAuth();
   const companiesQuery = useQuery<Array<{ id: string }>>({
-    queryKey: ["companies"],
+    queryKey: ["companies", user?.company_id],
     queryFn: async () => (await apiClient.get("/companies")).data,
+    enabled: !user?.company_id,
   });
 
-  const companyId = companiesQuery.data?.[0]?.id;
+  const companyId = user?.company_id ?? companiesQuery.data?.[0]?.id;
 
   const companyQuery = useQuery<Company>({
     queryKey: ["company-detail", companyId],

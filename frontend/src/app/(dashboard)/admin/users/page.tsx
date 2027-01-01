@@ -26,6 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { Loader2, CheckCircle2, XCircle, Ban, Users } from "lucide-react";
+import { Paginated } from "@/components/paginated";
 
 function statusBadge(status: UserStatus) {
   const map: Record<UserStatus, { label: string; className: string }> = {
@@ -88,73 +89,77 @@ function UserTable({
   }
 
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Họ tên</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead>Vai trò</TableHead>
-          <TableHead>Trạng thái</TableHead>
-          {showActions && <TableHead className="text-right">Thao tác</TableHead>}
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {users.map((u) => (
-          <TableRow key={u.id}>
-            <TableCell className="font-medium">{u.full_name}</TableCell>
-            <TableCell>{u.email}</TableCell>
-            <TableCell>{roleBadge(u.role)}</TableCell>
-            <TableCell>{statusBadge(u.status)}</TableCell>
-            {showActions && (
-              <TableCell className="text-right">
-                <div className="flex items-center justify-end gap-2">
-                  {u.status === "waiting" && (
-                    <>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={actionLoading === u.id}
-                        onClick={() => onApprove?.(u.id)}
-                        className="text-green-600 border-green-200 hover:bg-green-50"
-                      >
-                        {actionLoading === u.id ? (
-                          <Loader2 className="size-3 animate-spin" />
-                        ) : (
-                          <CheckCircle2 className="size-3" />
-                        )}
-                        Duyệt
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={actionLoading === u.id}
-                        onClick={() => onReject?.(u.id)}
-                        className="text-red-600 border-red-200 hover:bg-red-50"
-                      >
-                        <XCircle className="size-3" />
-                        Từ chối
-                      </Button>
-                    </>
-                  )}
-                  {u.status === "active" && (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={actionLoading === u.id}
-                      onClick={() => onDeactivate?.(u.id)}
-                      className="text-orange-600 border-orange-200 hover:bg-orange-50"
-                    >
-                      <Ban className="size-3" />
-                      Vô hiệu hóa
-                    </Button>
-                  )}
-                </div>
-              </TableCell>
-            )}
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <Paginated items={users}>
+      {(rows) => (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Họ tên</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Vai trò</TableHead>
+              <TableHead>Trạng thái</TableHead>
+              {showActions && <TableHead className="text-right">Thao tác</TableHead>}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((u) => (
+              <TableRow key={u.id}>
+                <TableCell className="font-medium">{u.full_name}</TableCell>
+                <TableCell>{u.email}</TableCell>
+                <TableCell>{roleBadge(u.role)}</TableCell>
+                <TableCell>{statusBadge(u.status)}</TableCell>
+                {showActions && (
+                  <TableCell className="text-right">
+                    <div className="flex items-center justify-end gap-2">
+                      {u.status === "waiting" && (
+                        <>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={actionLoading === u.id}
+                            onClick={() => onApprove?.(u.id)}
+                            className="text-green-600 border-green-200 hover:bg-green-50"
+                          >
+                            {actionLoading === u.id ? (
+                              <Loader2 className="size-3 animate-spin" />
+                            ) : (
+                              <CheckCircle2 className="size-3" />
+                            )}
+                            Duyệt
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={actionLoading === u.id}
+                            onClick={() => onReject?.(u.id)}
+                            className="text-red-600 border-red-200 hover:bg-red-50"
+                          >
+                            <XCircle className="size-3" />
+                            Từ chối
+                          </Button>
+                        </>
+                      )}
+                      {u.status === "active" && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={actionLoading === u.id}
+                          onClick={() => onDeactivate?.(u.id)}
+                          className="text-orange-600 border-orange-200 hover:bg-orange-50"
+                        >
+                          <Ban className="size-3" />
+                          Vô hiệu hóa
+                        </Button>
+                      )}
+                    </div>
+                  </TableCell>
+                )}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </Paginated>
   );
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { Database, RefreshCw } from "lucide-react";
+import { Paginated } from "@/components/paginated";
 
 const sources = [
   { name: "Hop thu TBMT", type: "Nguon goi thau", cost: "Mien phi", schedule: "Theo lich quet chung", status: "ok", lastSync: "Hom nay 06:00" },
@@ -34,55 +35,59 @@ export default function SourcesPage() {
       </div>
 
       <div className="bg-[var(--bf-card)] rounded-[22px] p-5">
-        <div className="overflow-x-auto -mx-2">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Tên nguồn</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Loại</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Chi phí</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Lịch quét</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Trạng thái</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Đồng bộ lần cuối</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sources.map((s) => (
-                <tr key={s.name} className="group">
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-bold text-[13px] rounded-l-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    <div className="flex items-center gap-2">
-                      <RefreshCw className="size-4 text-[var(--bf-ink3)]" />
-                      {s.name}
-                    </div>
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {s.type}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    <span className={`inline-flex items-center text-[12.5px] font-bold rounded-full px-[11px] py-[3px] whitespace-nowrap ${
-                      s.cost === "Miễn phí" ? "bg-[var(--bf-g2)] text-[var(--bf-gd)]" : "bg-[var(--bf-ambg)] text-[var(--bf-amt)]"
-                    }`}>
-                      {s.cost}
-                    </span>
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {s.schedule}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    <span className={`inline-flex items-center text-[12.5px] font-bold rounded-full px-[11px] py-[3px] whitespace-nowrap ${
-                      s.status === "ok" ? "bg-[var(--bf-g2)] text-[var(--bf-gd)]" : "bg-[var(--bf-redbg)] text-[var(--bf-redt)]"
-                    }`}>
-                      {s.status === "ok" ? "Hoạt động tốt" : "Mất kết nối"}
-                    </span>
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium rounded-r-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {s.lastSync}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Paginated items={sources}>
+          {(rows) => (
+            <div className="overflow-x-auto -mx-2">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Tên nguồn</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Loại</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Chi phí</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Lịch quét</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Trạng thái</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Đồng bộ lần cuối</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((s) => (
+                    <tr key={s.name} className="group">
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-bold text-[13px] rounded-l-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        <div className="flex items-center gap-2">
+                          <RefreshCw className="size-4 text-[var(--bf-ink3)]" />
+                          {s.name}
+                        </div>
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {s.type}
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        <span className={`inline-flex items-center text-[12.5px] font-bold rounded-full px-[11px] py-[3px] whitespace-nowrap ${
+                          s.cost === "Miễn phí" ? "bg-[var(--bf-g2)] text-[var(--bf-gd)]" : "bg-[var(--bf-ambg)] text-[var(--bf-amt)]"
+                        }`}>
+                          {s.cost}
+                        </span>
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {s.schedule}
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        <span className={`inline-flex items-center text-[12.5px] font-bold rounded-full px-[11px] py-[3px] whitespace-nowrap ${
+                          s.status === "ok" ? "bg-[var(--bf-g2)] text-[var(--bf-gd)]" : "bg-[var(--bf-redbg)] text-[var(--bf-redt)]"
+                        }`}>
+                          {s.status === "ok" ? "Hoạt động tốt" : "Mất kết nối"}
+                        </span>
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium rounded-r-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {s.lastSync}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Paginated>
       </div>
     </div>
   );

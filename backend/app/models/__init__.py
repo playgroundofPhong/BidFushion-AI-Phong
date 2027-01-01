@@ -1,7 +1,9 @@
 from app.models.ai_task import AITask
+from app.models.tender_activity import TenderActivity
 from app.models.approval import ApprovalDecision, ApprovalGate
 from app.models.audit_log import AuditLog
 from app.models.base import Base, TimestampMixin
+from app.models.capability_event import CapabilityEvent
 from app.models.capability import (
     Certification,
     Contract,
@@ -63,4 +65,5 @@ __all__ = [
     "TenderResult",
     "AuditLog",
     "TenderCost",
+    "CapabilityEvent",
 ]

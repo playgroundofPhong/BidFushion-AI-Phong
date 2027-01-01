@@ -1,0 +1,172 @@
+[
+  {
+    "domain": "XL",
+    "email": "xaylap@bidfusion.ai",
+    "company": "Minh Phát JSC",
+    "company_id": "d717afcd-983d-4d97-b16f-3341043342ec",
+    "qdrant_collection": "capability_d717afcd",
+    "qdrant_points": 26,
+    "tender_id": "9ef83013-0734-49be-9d89-c64007315941",
+    "tender_code": "IB2600473228-00",
+    "requirements": 13,
+    "documents_required": 14,
+    "technical_specs": 7,
+    "commercial_terms_keys": 5,
+    "matching_summary": {
+      "total": 13,
+      "passed": 9,
+      "failed": 0,
+      "insufficient": 4,
+      "gaps": 4
+    },
+    "win_probability": 0.15,
+    "stage1_reused_from": "90eadcd2-14bf-471b-a781-6605e7ae6b3d",
+    "run_understand_s": 0.1,
+    "run_verify_s": 44.1,
+    "cross_tenant": "403_OK",
+    "hsnl_counts": {
+      "hd": 5,
+      "ns": 5,
+      "fin": 3,
+      "cc": 4,
+      "tb": 5,
+      "dt": 3
+    }
+  },
+  {
+    "domain": "HH",
+    "email": "admin@bidfusion.ai",
+    "company": "VNPT-IT",
+    "company_id": "d1f0611f-bbfe-4005-a8b3-057ed4b71438",
+    "qdrant_collection": "capability_d1f0611f",
+    "qdrant_points": 38,
+    "tender_id": "bbb0e613-12b6-4de1-8b67-6602c98895fe",
+    "tender_code": "IB2600632897-01",
+    "requirements": 15,
+    "documents_required": 29,
+    "technical_specs": 1,
+    "commercial_terms_keys": 8,
+    "matching_summary": {
+      "total": 15,
+      "passed": 3,
+      "failed": 0,
+      "insufficient": 12,
+      "gaps": 10
+    },
+    "win_probability": 0.05,
+    "stage1_reused_from": null,
+    "run_understand_s": 1379.3,
+    "run_verify_s": 59.5,
+    "cross_tenant": "N/A",
+    "hsnl_counts": {
+      "hd": 6,
+      "ns": 10,
+      "fin": 3,
+      "cc": 8,
+      "tb": 5,
+      "dt": 5
+    }
+  },
+  {
+    "domain": "PTV",
+    "email": "phituvan@bidfusion.ai",
+    "company": "VietService Cloud",
+    "company_id": "fe769f59-c14e-4b0d-8ec0-56a33bc080ae",
+    "qdrant_collection": "capability_fe769f59",
+    "qdrant_points": 25,
+    "tender_id": "f33b6235-51fb-4556-83bf-7b1e09fcbb13",
+    "tender_code": "IB2600628635-00",
+    "requirements": 12,
+    "documents_required": 27,
+    "technical_specs": 1,
+    "commercial_terms_keys": 8,
+    "matching_summary": {
+      "total": 12,
+      "passed": 4,
+      "failed": 0,
+      "insufficient": 8,
+      "gaps": 6
+    },
+    "win_probability": 0.15,
+    "stage1_reused_from": null,
+    "run_understand_s": 714.5,
+    "run_verify_s": 44.9,
+    "cross_tenant": "403_OK",
+    "hsnl_counts": {
+      "hd": 5,
+      "ns": 5,
+      "fin": 3,
+      "cc": 4,
+      "tb": 4,
+      "dt": 3
+    }
+  },
+  {
+    "domain": "TV",
+    "email": "tuvan@bidfusion.ai",
+    "company": "Alpha Consulting",
+    "company_id": "18e39a82-7d5c-424c-8f44-d8a83e877819",
+    "qdrant_collection": "capability_18e39a82",
+    "qdrant_points": 24,
+    "tender_id": "c262f385-3663-44e1-aa03-2072339c7305",
+    "tender_code": "IB2600645438-00",
+    "requirements": 11,
+    "documents_required": 28,
+    "technical_specs": 1,
+    "commercial_terms_keys": 8,
+    "matching_summary": {
+      "total": 11,
+      "passed": 1,
+      "failed": 0,
+      "insufficient": 10,
+      "gaps": 8
+    },
+    "win_probability": 0.05,
+    "stage1_reused_from": null,
+    "run_understand_s": 845.0,
+    "run_verify_s": 33.7,
+    "cross_tenant": "403_OK",
+    "hsnl_counts": {
+      "hd": 5,
+      "ns": 5,
+      "fin": 3,
+      "cc": 4,
+      "tb": 3,
+      "dt": 3
+    }
+  },
+  {
+    "domain": "HHop",
+    "email": "honhop@bidfusion.ai",
+    "company": "Trường An EPC",
+    "company_id": "ae7a7644-2ec5-4f47-ba21-fbe8765f0ecf",
+    "qdrant_collection": "capability_ae7a7644",
+    "qdrant_points": 25,
+    "tender_id": "80f72b5f-7d05-4f03-92ae-69a7abe0d505",
+    "tender_code": "IB2600649130-00",
+    "requirements": 16,
+    "documents_required": 31,
+    "technical_specs": 0,
+    "commercial_terms_keys": 8,
+    "matching_summary": {
+      "total": 16,
+      "passed": 5,
+      "failed": 0,
+      "insufficient": 11,
+      "gaps": 10
+    },
+    "win_probability": 0.15,
+    "stage1_reused_from": null,
+    "run_understand_s": 946.9,
+    "run_verify_s": 61.0,
+    "cross_tenant": "403_OK",
+    "hsnl_counts": {
+      "hd": 5,
+      "ns": 5,
+      "fin": 3,
+      "cc": 4,
+      "tb": 4,
+      "dt": 3
+    }
+  }
+]

@@ -1,0 +1,185 @@
+{
+  "profile_key": "nonconsulting_vietservice",
+  "target_domains": ["PTV_Cloud", "PTV_DichVuCNTT", "PTV_VanHanh"],
+  "company": {
+    "name": "Công ty Cổ phần Dịch vụ Hạ tầng & Đám mây Việt",
+    "short_name": "VietService Cloud",
+    "tax_code": "0317556699",
+    "address": "88 Hàm Nghi, Quận 1, TP. Hồ Chí Minh",
+    "phone": "028 3821 9045",
+    "email": "info@vietservicecloud.vn",
+    "representative": "Vũ Thanh Tùng",
+    "representative_title": "Tổng Giám đốc",
+    "established_date": "2019-03-15",
+    "charter_capital": 45000000000,
+    "industry": ["Dịch vụ hạ tầng Cloud (IaaS/PaaS)", "Vận hành trung tâm dữ liệu", "Dịch vụ giám sát ATTT (SOC)", "Bảo trì & thuê ngoài CNTT"],
+    "settings": {
+      "enterprise_size": "medium",
+      "enterprise_size_vi": "Doanh nghiệp vừa",
+      "tax_clearance": {
+        "last_year": 2025,
+        "filed": true,
+        "paid": true,
+        "doc_ref": "XN-THUE-2025-HCM-0317556699",
+        "note": "Đã hoàn thành kê khai và nộp thuế đầy đủ năm tài chính 2025"
+      },
+      "legal_declarations": {
+        "independent_accounting": true,
+        "not_bankrupt": true,
+        "not_banned": true,
+        "no_criminal_record": true
+      }
+    }
+  },
+  "financials": [
+    { "year": 2025, "revenue": 62000000000, "profit": 7400000000, "equity": 29000000000, "total_assets": 48000000000, "credit_line": 9000000000, "audited": true, "auditor": "KPMG Việt Nam" },
+    { "year": 2024, "revenue": 45500000000, "profit": 5100000000, "equity": 22500000000, "total_assets": 39000000000, "credit_line": 7000000000, "audited": true, "auditor": "KPMG Việt Nam" },
+    { "year": 2023, "revenue": 28400000000, "profit": 3200000000, "equity": 16200000000, "total_assets": 29500000000, "credit_line": 5000000000, "audited": true, "auditor": "KPMG Việt Nam" }
+  ],
+  "contracts": [
+    {
+      "contract_number": "HD-PTV-2024-101",
+      "contract_name": "Cung cấp dịch vụ hạ tầng đám mây IaaS và sao lưu dữ liệu DR 24 tháng",
+      "client_name": "Tổng Công ty Bảo hiểm Phương Nam",
+      "contract_value": 9800000000,
+      "signed_date": "2024-01-15",
+      "start_date": "2024-02-01",
+      "end_date": "2026-01-31",
+      "completion_date": "2026-01-30",
+      "status": "completed",
+      "scope": "Cho thuê hạ tầng máy chủ ảo hóa, lưu trữ SAN/Object Storage, sao lưu dự phòng DR, cam kết SLA 99.95%.",
+      "acceptance_note": "Nghiệm thu dịch vụ đạt SLA 99.97% trong suốt 24 tháng",
+      "relevant_keywords": ["PTV", "Cloud", "IaaS", "DR", "SLA", "ảo hóa"]
+    },
+    {
+      "contract_number": "HD-PTV-2025-018",
+      "contract_name": "Dịch vụ giám sát an toàn thông tin SOC 24/7 và ứng cứu sự cố",
+      "client_name": "Công ty CP Bán lẻ Miền Đông",
+      "contract_value": 4650000000,
+      "signed_date": "2025-02-01",
+      "start_date": "2025-02-10",
+      "end_date": "2025-12-31",
+      "completion_date": "2025-12-30",
+      "status": "completed",
+      "scope": "Vận hành SIEM/SOAR, trực giám sát bảo mật 24/7 và đánh giá lỗ hổng định kỳ.",
+      "acceptance_note": "Thanh lý hoàn thành đúng tiến độ",
+      "relevant_keywords": ["PTV", "SOC", "ATTT", "SIEM", "bảo mật"]
+    },
+    {
+      "contract_number": "HD-PTV-2023-045",
+      "contract_name": "Dịch vụ bảo trì UPS, điều hòa chính xác và vận hành phòng máy chủ",
+      "client_name": "Công ty Chứng khoán Á Châu",
+      "contract_value": 2850000000,
+      "signed_date": "2023-03-20",
+      "start_date": "2023-04-01",
+      "end_date": "2024-03-31",
+      "completion_date": "2024-03-29",
+      "status": "completed",
+      "scope": "Bảo trì định kỳ hạ tầng cơ điện phòng máy Tier-3, trực kỹ thuật 24/7.",
+      "acceptance_note": "Hoàn thành không phát sinh downtime",
+      "relevant_keywords": ["PTV", "Data Center", "bảo trì", "UPS", "Tier-3"]
+    },
+    {
+      "contract_number": "HD-PTV-2024-077",
+      "contract_name": "Thuê dịch vụ đường truyền số liệu và quản trị mạng diện rộng (liên danh)",
+      "client_name": "Tập đoàn Thực phẩm Đồng Nai",
+      "contract_value": 3400000000,
+      "signed_date": "2024-06-01",
+      "start_date": "2024-06-15",
+      "end_date": "2025-06-14",
+      "completion_date": "2025-06-12",
+      "status": "completed",
+      "scope": "Managed SD-WAN kết nối 18 nhà máy và kho vận (thành viên liên danh phụ trách phần quản trị).",
+      "acceptance_note": "Nghiệm thu hoàn thành tốt",
+      "relevant_keywords": ["PTV", "SD-WAN", "managed service", "liên danh"]
+    },
+    {
+      "contract_number": "HD-PTV-2026-009",
+      "contract_name": "Thuê nền tảng Kubernetes & DevSecOps quản trị tập trung (đang thực hiện)",
+      "client_name": "Công ty CP Fintech Sông Hồng",
+      "contract_value": 5200000000,
+      "signed_date": "2026-07-01",
+      "start_date": "2026-07-15",
+      "end_date": "2027-07-14",
+      "completion_date": null,
+      "status": "in_progress",
+      "scope": "Cung cấp dịch vụ Managed K8s cluster, observability và backup tự động.",
+      "acceptance_note": "Đang vận hành ổn định, SLA 99.98%",
+      "relevant_keywords": ["PTV", "đang thực hiện", "Kubernetes", "DevSecOps", "Cloud"]
+    }
+  ],
+  "personnel": [
+    {
+      "full_name": "Nguyễn Hải Đăng",
+      "position": "Kiến trúc sư trưởng hạ tầng Cloud",
+      "education": "Thạc sĩ Khoa học Máy tính — ĐH Bách Khoa TP.HCM",
+      "qualification": "Thạc sĩ Khoa học Máy tính",
+      "years_experience": 11,
+      "certifications": ["VMware VCP-DCV", "AWS Solutions Architect Professional"],
+      "cert_expiry": { "VMware VCP-DCV": "2028-10-01", "AWS Solutions Architect Professional": "2028-04-15" },
+      "projects_participated": ["HD-PTV-2024-101", "HD-PTV-2026-009"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Lê Minh Khoa",
+      "position": "Chuyên gia an toàn thông tin (SOC Lead)",
+      "education": "Kỹ sư An toàn thông tin — Học viện KTMM",
+      "qualification": "Kỹ sư An toàn thông tin",
+      "years_experience": 8,
+      "certifications": ["CISSP", "CEH"],
+      "cert_expiry": { "CISSP": "2028-12-31", "CEH": "2027-09-30" },
+      "projects_participated": ["HD-PTV-2025-018", "HD-PTV-2024-101"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Trần Thu Thủy",
+      "position": "Quản lý chất lượng dịch vụ & SLA",
+      "education": "Cử nhân Hệ thống thông tin — ĐH Kinh tế Quốc dân",
+      "qualification": "Cử nhân HTTT",
+      "years_experience": 7,
+      "certifications": ["ITIL v4 Managing Professional", "PMP"],
+      "cert_expiry": { "ITIL v4 Managing Professional": "2029-01-01" },
+      "projects_participated": ["HD-PTV-2024-101", "HD-PTV-2024-077"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Phạm Quốc Bảo",
+      "position": "Kỹ sư vận hành trung tâm dữ liệu",
+      "education": "Kỹ sư Điện – Điện tử — ĐH SPKT TP.HCM",
+      "qualification": "Kỹ sư Điện – Điện tử",
+      "years_experience": 6,
+      "certifications": ["CDCP (Certified Data Centre Professional)"],
+      "cert_expiry": { "CDCP (Certified Data Centre Professional)": "2028-05-20" },
+      "projects_participated": ["HD-PTV-2023-045"],
+      "availability": "busy"
+    },
+    {
+      "full_name": "Đặng Thảo Vy",
+      "position": "Kỹ sư hệ thống Linux & Backup DR",
+      "education": "Kỹ sư CNTT — ĐH CNTT (UIT)",
+      "qualification": "Kỹ sư CNTT",
+      "years_experience": 5,
+      "certifications": ["RHCSA", "Veeam VMCE"],
+      "cert_expiry": { "RHCSA": "2028-03-10" },
+      "projects_participated": ["HD-PTV-2024-101", "HD-PTV-2026-009"],
+      "availability": "available"
+    }
+  ],
+  "certifications": [
+    { "cert_name": "ISO/IEC 27001:2022", "issuer": "BSI Việt Nam", "issue_date": "2024-05-12", "expiry_date": "2027-05-12", "scope": "Dịch vụ hạ tầng Cloud, sao lưu DR và SOC", "status": "valid" },
+    { "cert_name": "ISO/IEC 20000-1:2018", "issuer": "TÜV SÜD", "issue_date": "2024-07-01", "expiry_date": "2027-07-01", "scope": "Quản lý dịch vụ CNTT (ITSM)", "status": "valid" },
+    { "cert_name": "ISO 9001:2015", "issuer": "QUACERT", "issue_date": "2024-04-01", "expiry_date": "2027-04-01", "scope": "Cung cấp dịch vụ hạ tầng số", "status": "valid" },
+    { "cert_name": "PCI-DSS v4.0 Attestation (sắp hết hạn)", "issuer": "QSA International", "issue_date": "2026-02-15", "expiry_date": "2027-02-15", "scope": "Hạ tầng thanh toán & lưu trữ bảo mật", "status": "expiring_soon" }
+  ],
+  "equipment": [
+    { "equipment_name": "Cụm máy chủ ảo hóa Dell PowerEdge (Lab/DR)", "quantity": 8, "capacity": 512.0, "condition": "Tốt", "status_label": "Sở hữu", "description": "8 node dự phòng nóng RAM 512GB/node đặt tại DC Tier-3." },
+    { "equipment_name": "Hệ thống lưu trữ SAN All-Flash", "quantity": 2, "capacity": 200.0, "condition": "Tốt", "status_label": "Sở hữu", "description": "Dung lượng khả dụng 200 TB, nhân bản đồng bộ DC/DR." },
+    { "equipment_name": "Cặp thiết bị tường lửa & cân bằng tải HA", "quantity": 2, "capacity": 40.0, "condition": "Tốt", "status_label": "Sở hữu", "description": "Throughput 40 Gbps phục vụ cụm khách hàng dịch vụ Cloud." },
+    { "equipment_name": "Máy đo điện trở tiếp địa & chất lượng nguồn DC", "quantity": 2, "capacity": 1.0, "condition": "Tốt", "status_label": "Sở hữu", "description": "Phục vụ bảo trì định kỳ hạ tầng điện phòng máy." }
+  ],
+  "partners": [
+    { "partner_name": "Viettel IDC", "partnership_type": "Đối tác Data Center", "capability": "Thuê chỗ đặt tủ rack Tier-3 dự phòng tại 2 miền", "cooperation_since": "2020" },
+    { "partner_name": "VMware by Broadcom", "partnership_type": "OEM / Hãng công nghệ", "capability": "Giấy phép CSP cho dịch vụ Cloud & vSAN", "cooperation_since": "2021" },
+    { "partner_name": "Veeam Software", "partnership_type": "OEM / Hãng công nghệ", "capability": "Giải pháp sao lưu và khôi phục thảm họa DR", "cooperation_since": "2022" }
+  ]
+}

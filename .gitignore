@@ -71,5 +71,7 @@ api_mau/
 # --- Accounts with passwords ---
 ACCOUNTS.md
 
-# --- Claude/AI ---
+# --- Claude/AI & Local Packaging ---
 .claude/
+.seeded
+*.zip

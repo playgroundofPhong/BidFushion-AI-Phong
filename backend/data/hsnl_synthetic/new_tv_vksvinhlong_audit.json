@@ -1,0 +1,2228 @@
+{
+  "tender_id": "ed73f912-069e-485c-af22-d24652abd95f",
+  "elapsed_s": 902.4,
+  "tender": {
+    "id": "ed73f912-069e-485c-af22-d24652abd95f",
+    "title": "Gói thầu TV mới: IB2600647644-00 (Thiết kế VKS Vĩnh Long)",
+    "description": null,
+    "tender_code": "IB2600647644-00",
+    "estimated_value": null,
+    "procuring_entity": "Viện kiểm sát nhân dân tỉnh Vĩnh Long",
+    "procuring_entity_address": "Số 99, Phạm Hùng, Phường Long Châu, Tỉnh Vĩnh Long",
+    "procurement_method": null,
+    "selection_procedure": "1 giai đoạn 2 túi hồ sơ",
+    "evaluation_method": "kết hợp giữa kỹ thuật và giá",
+    "funding_source": "Ngân sách trung ương",
+    "publish_date": null,
+    "submission_deadline": null,
+    "validity_period_days": 90,
+    "contract_duration_days": null,
+    "bid_security_amount": null,
+    "technical_weight": null,
+    "price_weight": null,
+    "minimum_technical_score": null,
+    "warranty_period": null,
+    "status": "analyzed",
+    "win_probability": 0.45,
+    "win_probability_basis": "scoring_model_no_history",
+    "decision": null,
+    "decision_reason": null,
+    "company_id": "18e39a82-7d5c-424c-8f44-d8a83e877819",
+    "created_by": "8d08718d-fd00-4bec-829f-b1320c9ace89",
+    "created_at": "2027-01-01T16:41:21.988462Z",
+    "updated_at": "2027-01-01T16:56:16.821676Z"
+  },
+  "analysis": {
+    "tender_id": "ed73f912-069e-485c-af22-d24652abd95f",
+    "status": "analyzed",
+    "win_probability": 0.45,
+    "win_probability_basis": "scoring_model_no_history",
+    "analysis": {
+      "status": "completed",
+      "stage1_reused_from": null,
+      "pdf_routing": [
+        {
+          "file_name": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+          "role": "hsmt"
+        }
+      ],
+      "tender_info": {
+        "ten_goi_thau": "Tư vấn lập thiết kế bản vẽ thi công và dự toán công trình",
+        "ma_tbmt": "IB2600647644-00",
+        "chu_dau_tu": "Viện kiểm sát nhân dân tỉnh Vĩnh Long",
+        "dia_chi": "Số 99, Phạm Hùng, Phường Long Châu, Tỉnh Vĩnh Long",
+        "gia_tri_du_kien": 0,
+        "thoi_gian_nop": "",
+        "hinh_thuc": "",
+        "phuong_thuc": "1 giai đoạn 2 túi hồ sơ",
+        "phuong_phap_danh_gia": "kết hợp giữa kỹ thuật và giá",
+        "nguon_von": "Ngân sách trung ương",
+        "thoi_gian_thuc_hien": "",
+        "thoi_gian_thuc_hien_ngay": 0,
+        "thoi_gian_hieu_luc_ngay": 90,
+        "bao_dam_du_thau": 0,
+        "bao_hanh": "",
+        "ebdl_pages": "22-27",
+        "ebdl_source": "cover+ch2(22-27)"
+      },
+      "toc": {
+        "co_muc_luc": false,
+        "trang_muc_luc": null,
+        "tong_so_trang": 94,
+        "cau_truc": [
+          {
+            "stt": 1,
+            "ten": "Chương I: CHỈ DẪN NHÀ THẦU",
+            "ten_viet_tat": "E-CDNT",
+            "trang_bat_dau": 2,
+            "trang_ket_thuc": 21,
+            "muc_do": "P1",
+            "vai_tro": "Chỉ dẫn nhà thầu: quy định chung về quy trình đấu thầu qua mạng",
+            "chua": [
+              "phạm vi gói thầu",
+              "tư cách hợp lệ của nhà thầu",
+              "thành phần E-HSDT",
+              "quy trình mở thầu và đánh giá"
+            ]
+          },
+          {
+            "stt": 2,
+            "ten": "Chương II: BẢNG DỮ LIỆU ĐẤU THẦU",
+            "ten_viet_tat": "E-BDL",
+            "trang_bat_dau": 22,
+            "trang_ket_thuc": 27,
+            "muc_do": "P0",
+            "vai_tro": "Bảng dữ liệu đấu thầu: thông tin cụ thể hóa các chỉ dẫn đối với gói thầu",
+            "chua": [
+              "thông tin gói thầu",
+              "chủ đầu tư",
+              "thời gian hiệu lực E-HSDT",
+              "quy định cụ thể khi dự thầu"
+            ]
+          },
+          {
+            "stt": 3,
+            "ten": "Chương III: TIÊU CHUẨN ĐÁNH GIÁ E-HSDT",
+            "ten_viet_tat": "TCDG",
+            "trang_bat_dau": 28,
+            "trang_ket_thuc": 43,
+            "muc_do": "P0",
+            "vai_tro": "Tiêu chuẩn đánh giá: hợp lệ, kỹ thuật, tài chính",
+            "chua": [
+              "đánh giá tính hợp lệ",
+              "tiêu chuẩn đánh giá về kỹ thuật",
+              "tiêu chuẩn đánh giá về tài chính"
+            ]
+          },
+          {
+            "stt": 4,
+            "ten": "Chương IV: BIỂU MẪU MỜI THẦU VÀ DỰ THẦU",
+            "ten_viet_tat": "BM",
+            "trang_bat_dau": 44,
+            "trang_ket_thuc": 65,
+            "muc_do": "P2",
+            "vai_tro": "Biểu mẫu mời thầu và các mẫu nhà thầu phải hoàn thiện khi nộp E-HSDT",
+            "chua": [
+              "đơn dự thầu",
+              "thỏa thuận liên danh",
+              "lý lịch chuyên gia",
+              "giải pháp phương pháp luận",
+              "bảng tổng hợp chi phí"
+            ]
+          },
+          {
+            "stt": 5,
+            "ten": "Chương V: ĐIỀU KHOẢN THAM CHIẾU",
+            "ten_viet_tat": "TOR",
+            "trang_bat_dau": 66,
+            "trang_ket_thuc": 66,
+            "muc_do": "P1",
+            "vai_tro": "Yêu cầu kỹ thuật và phạm vi công việc dịch vụ tư vấn",
+            "chua": [
+              "điều khoản tham chiếu",
+              "tài liệu yêu cầu kỹ thuật đính kèm"
+            ]
+          },
+          {
+            "stt": 6,
+            "ten": "Chương VI: ĐIỀU KIỆN CHUNG CỦA HỢP ĐỒNG",
+            "ten_viet_tat": "E-ĐKC",
+            "trang_bat_dau": 67,
+            "trang_ket_thuc": 76,
+            "muc_do": "P2",
+            "vai_tro": "Quy định pháp lý chung điều chỉnh thực hiện hợp đồng",
+            "chua": [
+              "định nghĩa",
+              "quyền và nghĩa vụ các bên",
+              "thay đổi nhân sự",
+              "tạm ngừng và chấm dứt hợp đồng",
+              "giải quyết tranh chấp"
+            ]
+          },
+          {
+            "stt": 7,
+            "ten": "Chương VII: ĐIỀU KIỆN CỤ THỂ CỦA HỢP ĐỒNG",
+            "ten_viet_tat": "E-ĐKCT",
+            "trang_bat_dau": 77,
+            "trang_ket_thuc": 83,
+            "muc_do": "P2",
+            "vai_tro": "Chi tiết hóa các điều khoản chung áp dụng riêng cho gói thầu",
+            "chua": [
+              "thông tin chủ đầu tư",
+              "tạm ứng",
+              "phương thức thanh toán",
+              "thời hạn thay thế nhân sự",
+              "phạt vi phạm hợp đồng"
+            ]
+          },
+          {
+            "stt": 8,
+            "ten": "Chương VIII: BIỂU MẪU HỢP ĐỒNG",
+            "ten_viet_tat": "BM-HĐ",
+            "trang_bat_dau": 84,
+            "trang_ket_thuc": 94,
+            "muc_do": "P2",
+            "vai_tro": "Biểu mẫu hợp đồng, thư chấp thuận và giấy ủy quyền",
+            "chua": [
+              "mẫu văn bản hợp đồng",
+              "thư chấp thuận E-HSDT và trao hợp đồng",
+              "giấy ủy quyền"
+            ]
+          }
+        ],
+        "tong_so_trang_thuc": 94
+      },
+      "requirements": [
+        {
+          "id": "TC-001",
+          "raw_text": "Đã thực hiện nghĩa vụ kê khai thuế và nộp thuế. Trường hợp thời điểm đóng thầu sau ngày kết thúc năm tài chính của nhà thầu (năm Y) và trước hoặc trong ngày cuối cùng của tháng thứ 3 tính từ ngày kết thúc năm Y, yêu cầu đã thực hiện nghĩa vụ kê khai thuế và nộp thuế áp dụng đối với năm tài chính trước năm Y (năm Y-1)(Ví dụ: thời điểm đóng thầu là vào ngày 20/3/2024, năm tài chính của nhà thầu kết thúc vào ngày 31/12 thì nhà thầu phải chứng minh đã thực hiện nghĩa vụ kê khai thuế và nộp thuế của năm 2022);",
+          "group": "Tư cách",
+          "type": "bắt buộc",
+          "max_score": null,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "nghĩa vụ kê khai thuế và nộp thuế"
+          },
+          "source_page": 28,
+          "source_bbox": [
+            0.135,
+            0.388,
+            0.951,
+            0.539
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.98,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-002",
+          "raw_text": "Trường hợp nhà thầu liên danh thì trong thỏa thuận liên danh phải nêu rõ nội dung công việc cụ thể và ước tính giá trị tương ứng mà từng thành viên trong liên danh sẽ thực hiện. Việc phân chia công việc trong liên danh phải căn cứ các hạng mục công việc nêu trong điều khoản tham chiếu, đề xuất kỹ thuật, không được phân chia các công việc không thuộc các hạng mục này;",
+          "group": "Tư cách",
+          "type": "bắt buộc",
+          "max_score": null,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "thỏa thuận liên danh"
+          },
+          "source_page": 28,
+          "source_bbox": [
+            0.135,
+            0.553,
+            0.948,
+            0.672
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.98,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-003",
+          "raw_text": "Trong thời hạn 03 năm trước thời điểm đóng thầu, nhà thầu không có nhân sự (ký kết hợp đồng lao động với nhà thầu tại thời điểm nhân sự thực hiện hành vi vi phạm) bị Tòa án kết án có hành vi vi phạm quy định về đấu thầu gây hậu quả nghiêm trọng theo quy định pháp luật về hình sự nhằm mục đích cho nhà thầu đó trúng thầu;",
+          "group": "Tư cách",
+          "type": "bắt buộc",
+          "max_score": null,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": 3,
+            "certification": null,
+            "scope": "không có nhân sự bị kết án vi phạm quy định về đấu thầu"
+          },
+          "source_page": 28,
+          "source_bbox": [
+            0.135,
+            0.686,
+            0.944,
+            0.775
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.98,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-004",
+          "raw_text": "Nhà thầu bảo đảm tư cách hợp lệ theo quy định tại Mục 5 E-CDNT;",
+          "group": "Tư cách",
+          "type": "bắt buộc",
+          "max_score": null,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "tư cách hợp lệ theo Mục 5 E-CDNT"
+          },
+          "source_page": 28,
+          "source_bbox": [
+            0.135,
+            0.788,
+            0.587,
+            0.814
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.98,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-005",
+          "raw_text": "Không trong trạng thái bị tạm ngừng, chấm dứt tham gia Hệ thống;",
+          "group": "Tư cách",
+          "type": "bắt buộc",
+          "max_score": null,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "trạng thái hoạt động trên Hệ thống e-GP"
+          },
+          "source_page": 28,
+          "source_bbox": [
+            0.135,
+            0.828,
+            0.583,
+            0.854
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.98,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-006",
+          "raw_text": "Có đủ điều kiện năng lực hoạt động theo quy định của pháp luật quản lý ngành và lĩnh vực (nếu có).",
+          "group": "Tư cách",
+          "type": "bắt buộc",
+          "max_score": null,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "năng lực hoạt động theo quy định chuyên ngành"
+          },
+          "source_page": 28,
+          "source_bbox": [
+            0.135,
+            0.868,
+            0.802,
+            0.894
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.95,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-007",
+          "raw_text": "Kinh nghiệm và năng lực của nhà thầu (Từ 0 đến 15% tổng số điểm): Điểm tối đa 10 điểm. Bao gồm: 1.1 a) Đã thực hiện gói thầu có tính chất tương tự trong những năm gần đây (Điểm tối đa: 5 điểm): Kinh nghiệm thực hiện hợp đồng lập báo cáo kinh tế kỹ thuật hoặc lập thiết kế kỹ thuật hoặc lập thiết kế bản vẽ thi công hoặc lập thiết kế xây dựng triển khai sau khi dự án được phê duyệt công trình dân dụng, từ cấp II trở lên, đã hoàn thành từ ngày 01/01/2022 đến trước thời điểm đóng thầu. Đối với nhà thầu liên danh: Từng thành viên liên danh phải có kinh nghiệm tương ứng với phần công việc đảm nhận trong liên danh. Điểm của liên danh được tính bằng tổng điểm của các thành viên liên danh; trường hợp nhiều thành viên liên danh cùng thực hiện thiết kế cùng hạng mục công trình thì điểm của liên danh được xác định theo thành viên đạt số điểm thấp hơn. Tài liệu chứng minh hợp đồng theo quy định tại Chương V của E-HSMT này. Thang điểm: ≥ 2 hợp đồng: 5,0 điểm; 01 hợp đồng: 3,0 điểm; 0 hợp đồng: 0 điểm. (Hợp đồng tương tự được xác định trên cơ sở tương tự về tính chất, không căn cứ vào quy mô giá trị hợp đồng). 1.2 b) Các yếu tố khác - Yêu cầu về kinh nghiệm lập mô hình thông tin công trình (BIM) (Điểm tối đa: 3 điểm): Đối với nhà thầu độc lập: Hợp đồng tương tự đã hoàn thành kể từ ngày 01/01/2022 đến thời điểm đóng thầu, là hợp đồng Tư vấn có áp dụng mô hình thông tin công trình (BIM) của công trình xây dựng dân dụng, từ cấp II trở lên. Đối với nhà thầu liên danh: Từng thành viên liên danh phải có kinh nghiệm tương ứng với phần công việc đảm nhận trong liên danh. Điểm của liên danh được tính bằng tổng điểm của các thành viên liên danh; trường hợp nhiều thành viên liên danh cùng thực hiện thiết kế cùng hạng mục công trình thì điểm của liên danh được xác định theo thành viên đạt số điểm thấp hơn. Tài liệu chứng minh hợp đồng theo quy định tại Chương V, E-HSMT. Thang điểm: ≥ 2 hợp đồng: 3,0 điểm; 01 hợp đồng: 1,2 điểm; 0 hợp đồng: 0 điểm. 1.3 Thiết bị huy động tối thiểu (Điểm tối đa: 2 điểm): Máy tính, có cấu hình phù hợp với việc gói thầu số lượng 08 bộ. Đính kèm tài liệu chứng minh bản quyền phần mềm office. Phần mềm Dựng mô hình không gian 3 chiều với phần mềm Revit (hoặc tương đương do nhà thầu đề xuất). Đính kèm tài liệu chứng minh bản quyền phần mềm. Thang điểm: Có kê khai phần mềm (có bản quyền), phần cứng phù hợp: 2,0 điểm; Không kê khai hoặc không có tài liệu chứng minh: 0 điểm.",
+          "group": "Năng lực",
+          "type": "chấm điểm",
+          "max_score": 10,
+          "parsed_params": {
+            "min_count": 2,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "lập báo cáo kinh tế kỹ thuật/thiết kế công trình dân dụng cấp II trở lên và tư vấn áp dụng BIM từ 01/01/2022 đến trước đóng thầu; thiết bị 08 bộ máy tính và bản quyền Revit/Office"
+          },
+          "source_page": 30,
+          "source_bbox": [
+            0.074,
+            0.403,
+            0.797,
+            0.803
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.95,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-008",
+          "raw_text": "Uy tín của nhà thầu thông qua việc tham dự thầu, kết quả thực hiện hợp đồng của nhà thầu (5% tổng số điểm): Điểm tối đa 5 điểm. Uy tín của nhà thầu thông qua việc tham dự thầu và kết quả thực hiện hợp đồng của nhà thầu (Ghi chú: Trường hợp phát hiện nhà thầu cam kết không trung thực thì nhà thầu sẽ bị coi là có hành vi gian lận quy định tại khoản 4, Điều 16 Luật đấu thầu và nhà thầu sẽ bị loại, đồng thời bị xử lý theo quy định của pháp luật). Thang điểm chi tiết: - Nhà thầu có bản cam kết không vi phạm quy định tại khoản 1 và khoản 3, điều 20 Nghị định số 214/2025/NĐ-CP ngày 04/8/2025: 5,0 điểm; - Nhà thầu không có bản cam kết hoặc có trường hợp vi phạm quy định tại khoản 1 và khoản 3, điều 20 Nghị định số 214/2025/NĐ-CP ngày 04/8/2025: 0 điểm.",
+          "group": "Năng lực",
+          "type": "chấm điểm",
+          "max_score": 5,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "cam kết không vi phạm khoản 1 và khoản 3 Điều 20 Nghị định số 214/2025/NĐ-CP"
+          },
+          "source_page": 31,
+          "source_bbox": [
+            0.074,
+            0.816,
+            0.794,
+            0.473
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.95,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-009",
+          "raw_text": "Giải pháp và phương pháp luận: Điểm tối đa 30 điểm, mức điểm yêu cầu tối thiểu 18 điểm. Bao gồm: 3.1 a) Hiểu rõ mục đích gói thầu (5 điểm): Hiểu rõ về phạm vi, quy mô của gói thầu nêu trong điều khoản tham chiếu, thể hiện đầy đủ, chi tiết hợp lý và phù hợp (có nghiên cứu về các điều kiện địa lý tự nhiên kinh tế - xã hội của khu vực đầu tư dự án; Khảo sát cụ thể chi tiết khu vực lập thiết kế xây dựng, có tài liệu, hình ảnh chứng minh việc khảo sát hiện trường): 5 điểm. 3.2 b) Cách tiếp cận và phương pháp luận (13 điểm): 3.2.1 b.1 Đề xuất về kỹ thuật (8 điểm): Đề xuất về kỹ thuật bao gồm tất cả hạng mục công việc quy định trong điều khoản tham chiếu. Các hạng mục công việc được phân chia thành những nhiệm vụ cụ thể một cách hoàn chỉnh và logic; đồng thời có phân công cho từng chuyên gia tư vấn đề xuất cho dự án: Đầy đủ các hạng mục: 8 điểm; Không đầy đủ các hạng mục: 2,5 điểm. 3.2.2 b.2 Phương pháp luận (5 điểm): Phương pháp luận phù hợp với nhiệm vụ, tiêu chuẩn, quy chuẩn áp dụng và quy định pháp luật về xây dựng hiện hành: 5,0 điểm. 3.3 c) Sáng kiến cải tiến (1 điểm): Có đề xuất các sáng kiến cải tiến để thực hiện tốt hơn các công việc nhằm nâng cao hiệu quả dự án: 1,0 điểm. 3.4 d) Cách trình bày (1 điểm): Cách trình bày khoa học, hợp lý, dễ theo dõi, hoàn chỉnh và thuyết phục: 1,0 điểm. 3.5 đ) Kế hoạch triển khai (7 điểm): - Kế hoạch công việc bao gồm tất cả nhiệm vụ để thực hiện dự án. Mỗi một nhiệm vụ cụ thể phải được phân tích, mô tả một cách hoàn chỉnh, phù hợp và rõ ràng: 3 điểm; - Kế hoạch triển khai phù hợp với phương pháp luận và tiến độ dự kiến: 2,0 điểm; - Các bảng biểu mô tả kế hoạch thực hiện công việc và tiến độ nộp báo cáo: 2,0 điểm. 3.6 e) Bố trí nhân sự (3 điểm): Bố trí nhân sự chủ chốt hợp lý theo phương pháp luận và kế hoạch triển khai: 3 điểm.",
+          "group": "Kỹ thuật",
+          "type": "chấm điểm",
+          "max_score": 30,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "giải pháp và phương pháp luận thiết kế xây dựng (điểm tối thiểu 18 điểm)"
+          },
+          "source_page": 32,
+          "source_bbox": [
+            0.068,
+            0.487,
+            0.797,
+            0.874
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.95,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-010",
+          "raw_text": "Nhân sự chủ chốt: Điểm tối đa 55 điểm, mức điểm yêu cầu tối thiểu 33 điểm. Bao gồm: 4.1 Chủ nhiệm thiết kế xây dựng (1 người - 10 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình), từ hạng II trở lên còn hiệu lực hoặc có chứng chỉ hành nghề Kiến trúc còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.1.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.1.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.2 Chủ trì thiết kế kết cấu công trình (1 người - 10 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế xây dựng công trình (Kết cấu công trình), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.2.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.2.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.3 Chủ trì thiết kế kiến trúc công trình (1 người - 10 điểm): 4.3.1 Kinh nghiệm (2 điểm): Từ đủ 5 năm trở lên: 2 điểm; Từ đủ 3 năm đến dưới 5 năm: 1,2 điểm; Dưới 3 năm: 0 điểm. 4.3.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.4 Chủ trì thiết kế Hệ thống điện (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế cơ - điện công trình (Hệ thống điện), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.4.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.4.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.5 Chủ trì thiết kế Hệ thống thông gió (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế cơ - điện công trình (Hệ thống thông gió), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.5.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.5.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.6 Chủ trì thiết kế hệ thống cấp - thoát nước công trình (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế Hệ thống cấp - thoát nước công trình, từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.6.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.6.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.7 Chủ trì thiết kế Hệ thống phòng cháy chữa cháy (1 người - 5 điểm): Yêu cầu bắt buộc: Tốt nghiệp đại học trở lên chuyên ngành phòng cháy chữa cháy hoặc chuyên ngành kỹ thuật liên quan (xây dựng, kiến trúc, cơ điện, cấp thoát nước, điện...) (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.7.1 Kinh nghiệm (2 điểm): Từ đủ 4 năm trở lên: 2 điểm; Từ đủ 2 năm đến dưới 4 năm: 1,2 điểm; Dưới 2 năm: 0 điểm. 4.7.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.8 Chủ trì lập dự toán/lập tổng mức đầu tư xây dựng (1 người - 5 điểm): Yêu cầu bắt buộc: Có chuyên ngành hoặc chuyên môn đào tạo phù hợp (Kinh tế xây dựng, Kỹ thuật xây dựng,...). (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.8.1 Kinh nghiệm (2 điểm): Từ đủ 4 năm trở lên: 2 điểm; Từ đủ 2 năm đến dưới 4 năm: 1,2 điểm; Dưới 2 năm: 0 điểm. 4.8.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm.",
+          "group": "Kỹ thuật",
+          "type": "chấm điểm",
+          "max_score": 55,
+          "parsed_params": {
+            "min_count": 8,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": "Chứng chỉ hành nghề thiết kế xây dựng hạng II trở lên; chứng chỉ hành nghề kiến trúc",
+            "scope": "nhân sự chủ chốt gồm 8 vị trí chuyên môn (điểm tối thiểu 33 điểm)"
+          },
+          "source_page": 34,
+          "source_bbox": [
+            0.068,
+            0.887,
+            0.797,
+            0.726
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.95,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-011",
+          "raw_text": "Tổng cộng điểm kỹ thuật: 100 điểm. Mức điểm yêu cầu tối thiểu là 70 điểm. Mức điểm yêu cầu tối thiểu đối với tiêu chuẩn giải pháp và phương pháp luận, nhân sự không được quy định thấp hơn 60% điểm tối đa của tiêu chuẩn đó (Giải pháp và phương pháp luận ≥ 18 điểm; Nhân sự chủ chốt ≥ 33 điểm). E-HSDT không đáp ứng mức điểm yêu cầu tối thiểu đối với một hoặc các tiêu chuẩn giải pháp và phương pháp luận, nhân sự hoặc có điểm kỹ thuật không đạt từ 70 điểm trở lên được đánh giá là không đáp ứng yêu cầu về kỹ thuật.",
+          "group": "Kỹ thuật",
+          "type": "bắt buộc",
+          "max_score": 100,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "tổng điểm kỹ thuật đạt tối thiểu 70/100 điểm, các phần bắt buộc đạt điểm tối thiểu"
+          },
+          "source_page": 39,
+          "source_bbox": [
+            0.048,
+            0.755,
+            0.955,
+            0.156
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.95,
+          "ambiguity": null
+        },
+        {
+          "id": "TC-012",
+          "raw_text": "Mục 3. Tiêu chuẩn đánh giá về tài chính: Phương pháp đánh giá về giá: Phương pháp kết hợp giữa kỹ thuật và giá. Điểm giá được xác định như sau: Điểm giá đang xét = (G thấp nhất x T) / G đang xét. Trong đó: G thấp nhất là giá dự thầu sau giảm giá (nếu có) thấp nhất trong số các nhà thầu được đánh giá chi tiết về tài chính; G đang xét là giá dự thầu sau giảm giá (nếu có) của E-HSĐXTC đang xét; T là mức điểm tối đa kỹ thuật. Xác định điểm tổng hợp: Điểm tổng hợp đang xét = K x Điểm kỹ thuật đang xét + G x Điểm giá đang xét; Trong đó K = 80% (tỷ trọng điểm kỹ thuật), G = 20% (tỷ trọng điểm giá), K + G = 100%. Xếp hạng nhà thầu: E-HSDT có điểm tổng hợp cao nhất được xếp hạng thứ nhất.",
+          "group": "Tài chính",
+          "type": "chấm điểm",
+          "max_score": null,
+          "parsed_params": {
+            "min_count": null,
+            "min_value": null,
+            "time_window_years": null,
+            "certification": null,
+            "scope": "phương pháp kết hợp kỹ thuật và giá với tỷ trọng K=80%, G=20%"
+          },
+          "source_page": 42,
+          "source_bbox": [
+            0.048,
+            0.072,
+            0.956,
+            0.625
+          ],
+          "source_section": "TCDG",
+          "confidence": 0.95,
+          "ambiguity": null
+        }
+      ],
+      "documents_required": [
+        {
+          "id": "HS-001",
+          "document_name": "Đơn dự thầu thuộc E-HSĐXKT",
+          "description": "Đơn dự thầu trong Hồ sơ đề xuất về kỹ thuật, được Hệ thống mạng đấu thầu quốc gia tự trích xuất",
+          "is_mandatory": true,
+          "template_ref": "Quy định tại Mục 11 E-CDNT, Chương IV",
+          "notes": "Hệ thống tự trích xuất dựa trên thông tin nhà thầu kê khai",
+          "source_page": 7
+        },
+        {
+          "id": "HS-002",
+          "document_name": "Thỏa thuận liên danh",
+          "description": "Thỏa thuận liên danh đối với trường hợp nhà thầu tham dự thầu theo hình thức liên danh",
+          "is_mandatory": false,
+          "template_ref": "Mẫu số 03, Chương IV",
+          "notes": "Chỉ áp dụng đối với nhà thầu liên danh; thành viên đứng đầu liên danh đại diện nộp E-HSDT sau khi được các thành viên chấp thuận",
+          "source_page": 7
+        },
+        {
+          "id": "HS-003",
+          "document_name": "Đề xuất kỹ thuật (Giải pháp và phương pháp luận)",
+          "description": "Đề xuất kỹ thuật, giải pháp và phương pháp luận thực hiện gói thầu dịch vụ tư vấn (file đính kèm)",
+          "is_mandatory": true,
+          "template_ref": "Mục 14 E-CDNT và các Mẫu thuộc Chương IV",
+          "notes": "Không được chứa bất kỳ thông tin tài chính nào; đánh giá trên cơ sở file đính kèm",
+          "source_page": 7
+        },
+        {
+          "id": "HS-004",
+          "document_name": "Lý lịch chuyên gia và tài liệu nhân sự chủ chốt",
+          "description": "Thông tin nhân sự và lý lịch chuyên gia cho các vị trí nhân sự chủ chốt",
+          "is_mandatory": true,
+          "template_ref": "Chương IV",
+          "notes": "Kê khai trên webform; mỗi vị trí nhân sự chủ chốt chỉ được đề xuất một lý lịch chuyên gia, không đề xuất phương án khác",
+          "source_page": 8
+        },
+        {
+          "id": "HS-005",
+          "document_name": "Tài liệu chứng minh năng lực kinh nghiệm (Hợp đồng tương tự)",
+          "description": "Kê khai thông tin và đính kèm tài liệu chứng minh kinh nghiệm thực hiện hợp đồng tương tự",
+          "is_mandatory": true,
+          "template_ref": "Chương IV",
+          "notes": "Kê khai và đính kèm trong E-HSDT để tổ chuyên gia đánh giá",
+          "source_page": 10
+        },
+        {
+          "id": "HS-006",
+          "document_name": "Bảng kê khai nhà thầu phụ",
+          "description": "Bảng kê khai sử dụng nhà thầu phụ và các hạng mục công việc dành cho nhà thầu phụ",
+          "is_mandatory": false,
+          "template_ref": "Mẫu số 10, Chương IV",
+          "notes": "Áp dụng trường hợp có sử dụng nhà thầu phụ; giá trị không vượt quá tỷ lệ quy định tại E-BDL",
+          "source_page": 15
+        },
+        {
+          "id": "HS-007",
+          "document_name": "Tài liệu chứng minh hưởng ưu đãi",
+          "description": "Tài liệu chứng minh nhà thầu thuộc đối tượng hưởng ưu đãi trong lựa chọn nhà thầu",
+          "is_mandatory": false,
+          "template_ref": "Mục 25 E-CDNT",
+          "notes": "Đính kèm trong E-HSDT nếu nhà thầu thuộc đối tượng được hưởng ưu đãi",
+          "source_page": 15
+        },
+        {
+          "id": "HS-008",
+          "document_name": "Đơn dự thầu thuộc E-HSĐXTC",
+          "description": "Đơn dự thầu trong Hồ sơ đề xuất về tài chính, Hệ thống trích xuất",
+          "is_mandatory": true,
+          "template_ref": "Quy định tại Mục 11, Mục 12 E-CDNT",
+          "notes": "Hệ thống tự động trích xuất giá dự thầu từ Mẫu số 15 Chương IV vào đơn; ghi tỷ lệ % giảm giá nếu có",
+          "source_page": 7
+        },
+        {
+          "id": "HS-009",
+          "document_name": "Đề xuất về tài chính và các bảng biểu chi phí",
+          "description": "Bảng tổng hợp chi phí, giá dự thầu và phân tích thù lao chuyên gia, chi phí thực hiện gói thầu",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 15, Chương IV",
+          "notes": "Ghi đầy đủ thông tin theo quy định tại Mục 11 và Mục 12 E-CDNT; đồng tiền dự thầu là VND",
+          "source_page": 7
+        },
+        {
+          "id": "HS-010",
+          "document_name": "Hồ sơ đối chiếu tài liệu và thương thảo hợp đồng",
+          "description": "Bộ tài liệu chứng minh tính hợp lệ, năng lực và kinh nghiệm, nhân sự, thực hiện nghĩa vụ thuế của nhà thầu",
+          "is_mandatory": true,
+          "template_ref": "Mục 27 E-CDNT",
+          "notes": "Nộp khi được mời vào đối chiếu tài liệu và thương thảo hợp đồng; bao gồm tờ khai thuế, giấy nộp tiền/xác nhận nghĩa vụ thuế nếu hệ thống chưa trích xuất tự động",
+          "source_page": 16
+        },
+        {
+          "id": "HS-011",
+          "document_name": "Tài liệu chứng minh điều kiện năng lực hoạt động của nhà thầu",
+          "description": "Chứng minh điều kiện năng lực hoạt động của nhà thầu theo quy định tại STT6 mục 1 Chương III của E-HSMT",
+          "is_mandatory": true,
+          "template_ref": "STT6 mục 1 Chương III",
+          "notes": "Nộp cùng với E-HSDT theo E-CDNT 10.3",
+          "source_page": 25
+        },
+        {
+          "id": "HS-012",
+          "document_name": "Tài liệu chứng minh năng lực, kinh nghiệm của nhà thầu",
+          "description": "Hồ sơ, tài liệu chứng minh năng lực và kinh nghiệm thực hiện theo quy định tại mục IV Chương V Điều khoản tham chiếu của E-HSMT",
+          "is_mandatory": true,
+          "template_ref": "Mục IV Chương V",
+          "notes": "Nộp cùng với E-HSDT theo E-CDNT 10.3",
+          "source_page": 25
+        },
+        {
+          "id": "HS-013",
+          "document_name": "Tài liệu chứng minh tình hình tài chính năm 2025 và xác nhận hoàn thành nghĩa vụ thuế",
+          "description": "Tài liệu chứng minh tình hình tài chính của năm 2025, kèm theo văn bản/tài liệu xác nhận đã hoàn thành nghĩa vụ thuế",
+          "is_mandatory": true,
+          "template_ref": null,
+          "notes": "Bắt buộc nộp chứng minh tài chính năm 2025 và hoàn thành nghĩa vụ thuế theo E-CDNT 10.3",
+          "source_page": 25
+        },
+        {
+          "id": "HS-014",
+          "document_name": "Tài liệu chứng minh thuộc đối tượng ưu đãi",
+          "description": "Tài liệu chứng minh nhà thầu thuộc đối tượng được hưởng ưu đãi theo quy định tại Mục 25 E-CDNT",
+          "is_mandatory": false,
+          "template_ref": "Mục 25 E-CDNT",
+          "notes": "Áp dụng đối với trường hợp nhà thầu đề xuất hưởng ưu đãi trong đấu thầu",
+          "source_page": 25
+        },
+        {
+          "id": "HS-015",
+          "document_name": "E-HSĐXTC (Hồ sơ đề xuất về tài chính)",
+          "description": "Đề xuất về tài chính của nhà thầu theo quy định của gói thầu",
+          "is_mandatory": true,
+          "template_ref": null,
+          "notes": "Nộp cùng với E-HSDT theo E-CDNT 10.3; không yêu cầu phân tích chi phí thù lao cho chuyên gia theo E-CDNT 12.2",
+          "source_page": 25
+        },
+        {
+          "id": "HS-016",
+          "document_name": "Giấy chứng nhận đăng ký doanh nghiệp / Quyết định thành lập",
+          "description": "Giấy chứng nhận đăng ký doanh nghiệp hoặc quyết định thành lập, giấy tờ có giá trị tương đương để chứng minh tư cách hợp lệ và tỷ lệ sở hữu vốn, bảo đảm cạnh tranh",
+          "is_mandatory": true,
+          "template_ref": null,
+          "notes": "Căn cứ xác định tỷ lệ cổ phần, vốn góp tại thời điểm đóng thầu nhằm đảm bảo cạnh tranh theo E-CDNT 5.1(c)",
+          "source_page": 23
+        },
+        {
+          "id": "HS-017",
+          "document_name": "Đơn dự thầu (thuộc E-HSĐXKT)",
+          "description": "Cam kết thực hiện gói thầu và các cam kết về tư cách hợp lệ, nghĩa vụ thuế, phòng chống tham nhũng, cạnh tranh trong đấu thầu",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 02, Chương IV",
+          "notes": "Đơn dự thầu được ký bằng chữ ký số của nhà thầu khi nộp E-HSDT",
+          "source_page": 45
+        },
+        {
+          "id": "HS-018",
+          "document_name": "Cơ cấu tổ chức và kinh nghiệm của nhà thầu tư vấn",
+          "description": "Kê khai cơ cấu tổ chức, nhân sự dài hạn và các hợp đồng dịch vụ tư vấn tương tự đã thực hiện trong số năm quy định",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 04, Chương IV",
+          "notes": "Lập theo mẫu và scan đính kèm trên Hệ thống",
+          "source_page": 51
+        },
+        {
+          "id": "HS-019",
+          "document_name": "Tài liệu chứng minh hợp đồng tương tự",
+          "description": "Bản chụp các văn bản, tài liệu liên quan chứng minh kinh nghiệm thực hiện hợp đồng tương tự đã kê khai (hợp đồng, biên bản nghiệm thu/thanh lý)",
+          "is_mandatory": true,
+          "template_ref": "Ghi chú Mẫu số 04, Chương IV",
+          "notes": "Đính kèm cùng biểu mẫu kê khai kinh nghiệm Mẫu số 04",
+          "source_page": 52
+        },
+        {
+          "id": "HS-020",
+          "document_name": "Những góp ý để hoàn thiện nội dung điều khoản tham chiếu (nếu có)",
+          "description": "Ý kiến đề xuất sửa đổi, bổ sung điều khoản tham chiếu nhằm thực hiện hợp đồng",
+          "is_mandatory": false,
+          "template_ref": "Mẫu số 05, Chương IV",
+          "notes": "Scan đính kèm nếu nhà thầu có đề xuất",
+          "source_page": 53
+        },
+        {
+          "id": "HS-021",
+          "document_name": "Giải pháp và phương pháp luận tổng quát (Đề xuất kỹ thuật)",
+          "description": "Đề xuất kỹ thuật gồm 3 phần: Giải pháp và phương pháp luận, Kế hoạch công tác/thực hiện, Tổ chức và nhân sự (kèm biểu đồ nếu có)",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 06, Chương IV",
+          "notes": "Scan đính kèm trong E-HSĐXKT",
+          "source_page": 54
+        },
+        {
+          "id": "HS-022",
+          "document_name": "Lý lịch chuyên gia tư vấn",
+          "description": "Bản khai lý lịch của từng cá nhân chuyên gia tư vấn (chuyên môn, quá trình công tác phù hợp)",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 07, Chương IV",
+          "notes": "Từng chuyên gia tư vấn trong danh sách Mẫu số 09 phải kê khai và ký tên; scan đính kèm",
+          "source_page": 55
+        },
+        {
+          "id": "HS-023",
+          "document_name": "Hồ sơ năng lực chuyên gia tư vấn",
+          "description": "Bản scan hợp đồng lao động, bản chụp bằng tốt nghiệp, chứng chỉ hành nghề chuyên môn của các chuyên gia tư vấn",
+          "is_mandatory": true,
+          "template_ref": "Ghi chú Mẫu số 07, Chương IV",
+          "notes": "Scan đính kèm cùng E-HSDT để chứng minh năng lực nhân sự",
+          "source_page": 56
+        },
+        {
+          "id": "HS-024",
+          "document_name": "Tiến độ thực hiện công việc",
+          "description": "Bảng tiến độ và biểu đồ thời gian thực hiện chi tiết cho từng hạng mục công việc",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 08, Chương IV",
+          "notes": "Kê khai trên Hệ thống e-GP kèm biểu đồ tiến độ",
+          "source_page": 57
+        },
+        {
+          "id": "HS-025",
+          "document_name": "Danh sách chuyên gia tham gia thực hiện dịch vụ tư vấn",
+          "description": "Danh sách chi tiết nhân sự chủ chốt và nhân sự khác, vị trí đảm nhận, cách thức huy động, địa điểm và số công",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 09, Chương IV",
+          "notes": "Kê khai theo webform trên Hệ thống",
+          "source_page": 59
+        },
+        {
+          "id": "HS-026",
+          "document_name": "Phạm vi công việc sử dụng nhà thầu phụ",
+          "description": "Bảng kê khai phạm vi công việc, tỷ lệ % đảm nhận của nhà thầu phụ kèm hợp đồng/thỏa thuận nguyên tắc",
+          "is_mandatory": false,
+          "template_ref": "Mẫu số 10, Chương IV",
+          "notes": "Áp dụng trong trường hợp nhà thầu có sử dụng thầu phụ; scan đính kèm văn bản thỏa thuận/hợp đồng",
+          "source_page": 61
+        },
+        {
+          "id": "HS-027",
+          "document_name": "Đơn dự thầu (thuộc E-HSĐXTC)",
+          "description": "Cam kết giá dự thầu, tỷ lệ giảm giá (nếu có), hiệu lực của đề xuất tài chính",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 11, Chương IV",
+          "notes": "Ký bằng chữ ký số của nhà thầu khi nộp E-HSĐXTC",
+          "source_page": 62
+        },
+        {
+          "id": "HS-028",
+          "document_name": "Chi phí hạng mục công việc dựa trên đơn giá và khối lượng",
+          "description": "Bảng tính chi tiết đơn giá, thành tiền bao gồm VAT cho từng hạng mục công việc",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 14, Chương IV",
+          "notes": "Điền đơn giá đã bao gồm các chi phí thực hiện, thuế, phí, lệ phí trên Hệ thống",
+          "source_page": 63
+        },
+        {
+          "id": "HS-029",
+          "document_name": "Bảng tổng hợp chi phí",
+          "description": "Bảng tổng hợp giá dự thầu bao gồm thù lao, chi phí khác và chi phí hạng mục công việc",
+          "is_mandatory": true,
+          "template_ref": "Mẫu số 15, Chương IV",
+          "notes": "Hệ thống tự động tính và trích xuất ra giá dự thầu trong đơn dự thầu thuộc E-HSĐXTC",
+          "source_page": 64
+        },
+        {
+          "id": "HS-030",
+          "document_name": "Giấy ủy quyền",
+          "description": "Áp dụng trường hợp người đại diện theo pháp luật của nhà thầu ủy quyền cho cấp phó, cấp dưới, giám đốc chi nhánh, người đứng đầu văn phòng đại diện thực hiện các công việc trong quá trình tham dự thầu (tham gia, ký các tài liệu khi đối chiếu tài liệu, thương thảo hợp đồng, hoàn thiện hợp đồng). Bản gốc phải gửi cho Chủ đầu tư khi đối chiếu tài liệu, thương thảo, hoàn thiện hợp đồng.",
+          "is_mandatory": false,
+          "template_ref": "Mẫu số 18, Chương VIII",
+          "notes": "Người được ủy quyền không được tiếp tục ủy quyền cho người khác. Phải có chữ ký của người ủy quyền, người được ủy quyền và đóng dấu theo quy định.",
+          "source_page": 93
+        }
+      ],
+      "technical_specs": [
+        {
+          "id": "KT-001",
+          "category": "Điều khoản tham chiếu",
+          "item_name": "Tài liệu kỹ thuật đính kèm",
+          "specs": "Yêu cầu kỹ thuật chi tiết được quy định tại các tệp đính kèm: CHUONG V _ DIEU KHOAN THAM CHIEU.pdf và .KT VKS TINH VL - (3 BO MON).pdf",
+          "quantity": null,
+          "notes": "Nội dung Chương V dẫn chiếu đến các file đính kèm riêng biệt trên Hệ thống e-GP",
+          "source_page": 66
+        }
+      ],
+      "commercial_terms": {
+        "contract_duration": "60 ngày",
+        "warranty": {
+          "period": "Không áp dụng",
+          "scope": null,
+          "condition": null
+        },
+        "payment_terms": [
+          {
+            "milestone": "Khối lượng công việc hoàn thành được nghiệm thu",
+            "percentage": null,
+            "condition": "Thanh toán thành nhiều lần trong vòng 14 ngày làm việc kể từ ngày Chủ đầu tư nhận đủ hồ sơ thanh toán hợp lệ"
+          }
+        ],
+        "late_penalty": "Phạt theo mức 1 cho mỗi ngày chậm hoàn thành công việc, tổng số tiền phạt không vượt quá 487.445.476 VND",
+        "performance_bond": null,
+        "advance_payment": {
+          "allowed": true,
+          "percentage": 30,
+          "condition": "Tối đa không quá 30% giá trị hợp đồng"
+        },
+        "insurance": null,
+        "source_pages": [
+          79,
+          81
+        ]
+      },
+      "matching": {
+        "matching_results": [
+          {
+            "requirement_id": "TC-001",
+            "conclusion": "Đạt",
+            "evidence_used": [
+              "Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha"
+            ],
+            "reasoning": "Dựa trên ngày hiện tại là 2027-01-01, thời điểm đóng thầu nằm trong giai đoạn sau khi kết thúc năm tài chính 2026 và trước hoặc trong ngày cuối cùng của tháng thứ 3 tính từ ngày kết thúc năm đó. Theo tiêu chí, nhà thầu cần chứng minh nghĩa vụ thuế của năm tài chính trước (năm 2025). Bằng chứng trực tiếp từ hồ sơ doanh nghiệp 'Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha' xác nhận: Nghĩa vụ thuế năm 2025 đã kê khai=True và đã nộp thuế=True, kèm theo mã xác nhận XN-THUE-2025-HN-0109223344. Do đó, doanh nghiệp đáp ứng đầy đủ yêu cầu về thực hiện nghĩa vụ kê khai và nộp thuế cho năm quy định.",
+            "gap": null,
+            "canonical_key": "THUE_NGHIA_VU",
+            "matched_evidence": [
+              {
+                "source_id": "18e39a82-7d5c-424c-8f44-d8a83e877819",
+                "evidence_type": "company",
+                "source_name": "Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha",
+                "semantic_score": 0.6079,
+                "keyword_score": 0.8182,
+                "final_score": 0.671
+              },
+              {
+                "source_id": "80e7f8d8-8555-4265-9019-9ec5d070a3cc",
+                "evidence_type": "certification",
+                "source_name": "Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II",
+                "semantic_score": 0.6359,
+                "keyword_score": 0.0,
+                "final_score": 0.4451
+              },
+              {
+                "source_id": "59661ce3-98e2-4422-887c-2d538ef28e6d",
+                "evidence_type": "financial",
+                "source_name": "BCTC 2024",
+                "semantic_score": 0.6273,
+                "keyword_score": 0.0,
+                "final_score": 0.4391
+              },
+              {
+                "source_id": "4fa29c2a-9298-40d1-9469-e52ce73e64d7",
+                "evidence_type": "financial",
+                "source_name": "BCTC 2023",
+                "semantic_score": 0.6206,
+                "keyword_score": 0.0,
+                "final_score": 0.4344
+              }
+            ],
+            "source_page": 28,
+            "source_bbox": [
+              0.135,
+              0.388,
+              0.951,
+              0.539
+            ],
+            "category": "Tư cách",
+            "type": "bắt buộc",
+            "raw_text": "Đã thực hiện nghĩa vụ kê khai thuế và nộp thuế. Trường hợp thời điểm đóng thầu sau ngày kết thúc năm tài chính của nhà thầu (năm Y) và trước hoặc trong ngày cuối cùng của tháng thứ 3 tính từ ngày kết thúc năm Y, yêu cầu đã thực hiện nghĩa vụ kê khai thuế và nộp thuế áp dụng đối với năm tài chính trước năm Y (năm Y-1)(Ví dụ: thời điểm đóng thầu là vào ngày 20/3/2024, năm tài chính của nhà thầu kết thúc vào ngày 31/12 thì nhà thầu phải chứng minh đã thực hiện nghĩa vụ kê khai thuế và nộp thuế của năm 2022);"
+          },
+          {
+            "requirement_id": "TC-002",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [
+              "certification",
+              "partner"
+            ],
+            "reasoning": "Tiêu chí TC-002 yêu cầu bắt buộc đối với trường hợp nhà thầu liên danh phải có 'Thỏa thuận liên danh' nêu rõ nội dung công việc cụ thể và ước tính giá trị tương ứng của từng thành viên. Trong bằng chứng được cung cấp chỉ có thông tin về Chứng chỉ năng lực (của một đơn vị) và danh sách các đối tác chuyên môn, hoàn toàn thiếu văn bản Thỏa thuận liên danh hoặc bất kỳ tài liệu nào mô tả sự phân chia công việc và giá trị giữa các thành viên trong liên danh theo đúng điều khoản tham chiếu.",
+            "gap": "Thiếu văn bản Thỏa thuận liên danh quy định chi tiết nội dung công việc và giá trị tương ứng của từng thành viên.",
+            "canonical_key": "THOA_THUAN_LIEN_DANH",
+            "matched_evidence": [
+              {
+                "source_id": "80e7f8d8-8555-4265-9019-9ec5d070a3cc",
+                "evidence_type": "certification",
+                "source_name": "Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II",
+                "semantic_score": 0.6103,
+                "keyword_score": 0.0,
+                "final_score": 0.4272
+              },
+              {
+                "source_id": "0d988990-217d-4a7c-b92b-066e247f6c5b",
+                "evidence_type": "partner",
+                "source_name": "Viện Địa kỹ thuật miền Bắc",
+                "semantic_score": 0.5847,
+                "keyword_score": 0.0,
+                "final_score": 0.4093
+              },
+              {
+                "source_id": "8fcf41c4-40e4-4f4c-b9b5-5a5b148bce2b",
+                "evidence_type": "partner",
+                "source_name": "Trung tâm Kiểm định Chất lượng PCCC Hà Nội",
+                "semantic_score": 0.5793,
+                "keyword_score": 0.0,
+                "final_score": 0.4055
+              }
+            ],
+            "source_page": 28,
+            "source_bbox": [
+              0.135,
+              0.553,
+              0.948,
+              0.672
+            ],
+            "category": "Tư cách",
+            "type": "bắt buộc",
+            "raw_text": "Trường hợp nhà thầu liên danh thì trong thỏa thuận liên danh phải nêu rõ nội dung công việc cụ thể và ước tính giá trị tương ứng mà từng thành viên trong liên danh sẽ thực hiện. Việc phân chia công việc trong liên danh phải căn cứ các hạng mục công việc nêu trong điều khoản tham chiếu, đề xuất kỹ thuật, không được phân chia các công việc không thuộc các hạng mục này;"
+          },
+          {
+            "requirement_id": "TC-003",
+            "canonical_key": "KHONG_CAM_THAU",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [],
+            "matched_evidence": [],
+            "reasoning": "Tiêu chí thuộc nhóm cam kết/tư cách pháp lý — cần xác nhận theo E-BDL, Đơn dự thầu hoặc tra cứu bên ngoài (hệ thống không ghép hợp đồng/BCTC không liên quan).",
+            "gap": "Cần rà soát & xác nhận cam kết pháp lý trước khi nộp thầu.",
+            "source_page": 28,
+            "source_bbox": [
+              0.135,
+              0.686,
+              0.944,
+              0.775
+            ],
+            "category": "Tư cách",
+            "type": "bắt buộc",
+            "raw_text": "Trong thời hạn 03 năm trước thời điểm đóng thầu, nhà thầu không có nhân sự (ký kết hợp đồng lao động với nhà thầu tại thời điểm nhân sự thực hiện hành vi vi phạm) bị Tòa án kết án có hành vi vi phạm quy định về đấu thầu gây hậu quả nghiêm trọng theo quy định pháp luật về hình sự nhằm mục đích cho nhà thầu đó trúng thầu;"
+          },
+          {
+            "requirement_id": "TC-004",
+            "conclusion": "Đạt",
+            "evidence_used": [
+              "Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha",
+              "Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II"
+            ],
+            "reasoning": "Nhà thầu Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ Giấy phép kinh doanh hợp lệ với mã số thuế 0109223344 và đã hoàn thành nghĩa vụ thuế năm 2025. Quan trọng nhất, nhà thầu đang sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, còn hạn đến ngày 20/01/2034 (sau ngày kiểm tra 2027-01-01), đáp ứng trực tiếp yêu cầu về tư cách hợp lệ theo quy định tại Mục 5 E-CDNT cho các công trình thuộc phạm vi hạng II.",
+            "gap": null,
+            "canonical_key": "GPKD_CAP_DN",
+            "matched_evidence": [
+              {
+                "source_id": "18e39a82-7d5c-424c-8f44-d8a83e877819",
+                "evidence_type": "company",
+                "source_name": "Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha",
+                "semantic_score": 0.5712,
+                "keyword_score": 0.4286,
+                "final_score": 0.5284
+              },
+              {
+                "source_id": "80e7f8d8-8555-4265-9019-9ec5d070a3cc",
+                "evidence_type": "certification",
+                "source_name": "Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II",
+                "semantic_score": 0.6547,
+                "keyword_score": 0.1429,
+                "final_score": 0.5012
+              },
+              {
+                "source_id": "0750b189-279c-43a7-ab49-87fbfea4a208",
+                "evidence_type": "certification",
+                "source_name": "Giấy xác nhận đủ điều kiện kinh doanh dịch vụ PCCC (sắp hết hạn)",
+                "semantic_score": 0.6099,
+                "keyword_score": 0.0,
+                "final_score": 0.4269
+              },
+              {
+                "source_id": "54732b45-beb0-4156-ad61-69e320af3d37",
+                "evidence_type": "certification",
+                "source_name": "ISO 9001:2015",
+                "semantic_score": 0.5901,
+                "keyword_score": 0.0,
+                "final_score": 0.4131
+              }
+            ],
+            "source_page": 28,
+            "source_bbox": [
+              0.135,
+              0.788,
+              0.587,
+              0.814
+            ],
+            "category": "Tư cách",
+            "type": "bắt buộc",
+            "raw_text": "Nhà thầu bảo đảm tư cách hợp lệ theo quy định tại Mục 5 E-CDNT;"
+          },
+          {
+            "requirement_id": "TC-005",
+            "canonical_key": "KHONG_TAM_NGUNG",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [],
+            "matched_evidence": [],
+            "reasoning": "Tiêu chí thuộc nhóm cam kết/tư cách pháp lý — cần xác nhận theo E-BDL, Đơn dự thầu hoặc tra cứu bên ngoài (hệ thống không ghép hợp đồng/BCTC không liên quan).",
+            "gap": "Cần rà soát & xác nhận cam kết pháp lý trước khi nộp thầu.",
+            "source_page": 28,
+            "source_bbox": [
+              0.135,
+              0.828,
+              0.583,
+              0.854
+            ],
+            "category": "Tư cách",
+            "type": "bắt buộc",
+            "raw_text": "Không trong trạng thái bị tạm ngừng, chấm dứt tham gia Hệ thống;"
+          },
+          {
+            "requirement_id": "TC-006",
+            "conclusion": "Đạt",
+            "evidence_used": [
+              "Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha",
+              "Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II"
+            ],
+            "reasoning": "Doanh nghiệp Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ giấy phép kinh doanh và nghĩa vụ thuế năm 2025 đã hoàn thành. Đặc biệt, doanh nghiệp sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, có hạn đến ngày 2034-01-20 (hơn ngày kiểm tra 2027-01-01), chứng minh trực tiếp việc đáp ứng điều kiện năng lực hoạt động theo quy định pháp luật quản lý ngành xây dựng.",
+            "gap": null,
+            "canonical_key": "GPKD_CAP_DN",
+            "matched_evidence": [
+              {
+                "source_id": "18e39a82-7d5c-424c-8f44-d8a83e877819",
+                "evidence_type": "company",
+                "source_name": "Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha",
+                "semantic_score": 0.5866,
+                "keyword_score": 0.4286,
+                "final_score": 0.5392
+              },
+              {
+                "source_id": "80e7f8d8-8555-4265-9019-9ec5d070a3cc",
+                "evidence_type": "certification",
+                "source_name": "Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II",
+                "semantic_score": 0.676,
+                "keyword_score": 0.1429,
+                "final_score": 0.5161
+              },
+              {
+                "source_id": "0750b189-279c-43a7-ab49-87fbfea4a208",
+                "evidence_type": "certification",
+                "source_name": "Giấy xác nhận đủ điều kiện kinh doanh dịch vụ PCCC (sắp hết hạn)",
+                "semantic_score": 0.636,
+                "keyword_score": 0.0,
+                "final_score": 0.4452
+              },
+              {
+                "source_id": "54732b45-beb0-4156-ad61-69e320af3d37",
+                "evidence_type": "certification",
+                "source_name": "ISO 9001:2015",
+                "semantic_score": 0.6086,
+                "keyword_score": 0.0,
+                "final_score": 0.426
+              }
+            ],
+            "source_page": 28,
+            "source_bbox": [
+              0.135,
+              0.868,
+              0.802,
+              0.894
+            ],
+            "category": "Tư cách",
+            "type": "bắt buộc",
+            "raw_text": "Có đủ điều kiện năng lực hoạt động theo quy định của pháp luật quản lý ngành và lĩnh vực (nếu có)."
+          },
+          {
+            "requirement_id": "TC-007",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [
+              "HD-TV-2023-031",
+              "HD-TV-2025-008",
+              "HD-TV-2024-019"
+            ],
+            "reasoning": "Đã xác định được 01 hợp đồng tương tự (HD-TV-2024-019: Thẩm tra thiết kế kỹ thuật công trình năng lượng cấp II, hoàn thành 2024) thuộc nhóm 'lập thiết kế kỹ thuật' hoặc 'thẩm tra thiết kế' cho công trình cấp II trở lên trong giai đoạn 2022-2026. Tuy nhiên, các hợp đồng còn lại không đáp ứng đầy đủ tiêu chí: HD-TV-2023-031 là 'Tư vấn giám sát' (không phải lập thiết kế), HD-TV-2025-008 là công trình cấp III (dưới yêu cầu cấp II). Do đó, số lượng hợp đồng đạt chuẩn chỉ là 01 (đạt 3 điểm theo thang điểm tối đa 5 điểm của mục 1.1a), chưa đủ để kết luận 'Đạt' toàn bộ tiêu chí nếu yêu cầu là tối thiểu 2 hợp đồng hoặc cần đánh giá tổng thể điểm số. Ngoài ra, chưa có bằng chứng trực tiếp về kinh nghiệm BIM (mục 1.2b) hay danh sách thiết bị/phần mềm bản quyền (mục 1.3) trong dữ liệu cung cấp.",
+            "gap": "Thiếu hợp đồng thứ 2 có tính chất 'lập thiết kế' (KT/BCTC/TVTK) cho công trình dân dụng/cấp II trở lên; Thiếu tài liệu chứng minh kinh nghiệm BIM và danh mục thiết bị/phần mềm bản quyền.",
+            "canonical_key": "HD_TUONG_TU",
+            "matched_evidence": [
+              {
+                "source_id": "9ddc9f32-8233-43be-b712-a945c3d2f05d",
+                "evidence_type": "contract",
+                "source_name": "Tư vấn giám sát thi công tòa nhà hành chính Trường CĐ Kỹ thuật",
+                "semantic_score": 0.6756,
+                "keyword_score": 0.6471,
+                "final_score": 0.667
+              },
+              {
+                "source_id": "5a3b022f-2b9c-404c-8a53-c4d231ffccff",
+                "evidence_type": "contract",
+                "source_name": "Khảo sát địa hình và lập BCNCKT cải tạo trụ sở Viện Kiểm sát",
+                "semantic_score": 0.6585,
+                "keyword_score": 0.6471,
+                "final_score": 0.6551
+              },
+              {
+                "source_id": "fb52cfc5-05d8-4a75-8b67-b024d5981214",
+                "evidence_type": "contract",
+                "source_name": "Tư vấn thẩm tra thiết kế BVTC và dự toán trạm biến áp 110kV",
+                "semantic_score": 0.6476,
+                "keyword_score": 0.6471,
+                "final_score": 0.6474
+              },
+              {
+                "source_id": "15e4c2b0-39be-412f-84af-95f2cd6167ca",
+                "evidence_type": "contract",
+                "source_name": "Dịch vụ bảo trì định kỳ hệ thống điện nhẹ, CCTV và PCCC tòa nhà",
+                "semantic_score": 0.6356,
+                "keyword_score": 0.5294,
+                "final_score": 0.6037
+              },
+              {
+                "source_id": "abaa9342-d331-4493-bc80-f582b26c4a1f",
+                "evidence_type": "contract",
+                "source_name": "Thẩm tra thiết kế điều chỉnh tuyến đường dây 220kV (đang thực hiện)",
+                "semantic_score": 0.6329,
+                "keyword_score": 0.5294,
+                "final_score": 0.6018
+              }
+            ],
+            "source_page": 30,
+            "source_bbox": [
+              0.074,
+              0.403,
+              0.797,
+              0.803
+            ],
+            "category": "Năng lực",
+            "type": "chấm điểm",
+            "raw_text": "Kinh nghiệm và năng lực của nhà thầu (Từ 0 đến 15% tổng số điểm): Điểm tối đa 10 điểm. Bao gồm: 1.1 a) Đã thực hiện gói thầu có tính chất tương tự trong những năm gần đây (Điểm tối đa: 5 điểm): Kinh nghiệm thực hiện hợp đồng lập báo cáo kinh tế kỹ thuật hoặc lập thiết kế kỹ thuật hoặc lập thiết kế bản vẽ thi công hoặc lập thiết kế xây dựng triển khai sau khi dự án được phê duyệt công trình dân dụng, từ cấp II trở lên, đã hoàn thành từ ngày 01/01/2022 đến trước thời điểm đóng thầu. Đối với nhà thầu liên danh: Từng thành viên liên danh phải có kinh nghiệm tương ứng với phần công việc đảm nhận trong liên danh. Điểm của liên danh được tính bằng tổng điểm của các thành viên liên danh; trường hợp nhiều thành viên liên danh cùng thực hiện thiết kế cùng hạng mục công trình thì điểm của liên danh được xác định theo thành viên đạt số điểm thấp hơn. Tài liệu chứng minh hợp đồng theo quy định tại Chương V của E-HSMT này. Thang điểm: ≥ 2 hợp đồng: 5,0 điểm; 01 hợp đồng: 3,0 điểm; 0 hợp đồng: 0 điểm. (Hợp đồng tương tự được xác định trên cơ sở tương tự về tính chất, không căn cứ vào quy mô giá trị hợp đồng). 1.2 b) Các yếu tố khác - Yêu cầu về kinh nghiệm lập mô hình thông tin công trình (BIM) (Điểm tối đa: 3 điểm): Đối với nhà thầu độc lập: Hợp đồng tương tự đã hoàn thành kể từ ngày 01/01/2022 đến thời điểm đóng thầu, là hợp đồng Tư vấn có áp dụng mô hình thông tin công trình (BIM) của công trình xây dựng dân dụng, từ cấp II trở lên. Đối với nhà thầu liên danh: Từng thành viên liên danh phải có kinh nghiệm tương ứng với phần công việc đảm nhận trong liên danh. Điểm của liên danh được tính bằng tổng điểm của các thành viên liên danh; trường hợp nhiều thành viên liên danh cùng thực hiện thiết kế cùng hạng mục công trình thì điểm của liên danh được xác định theo thành viên đạt số điểm thấp hơn. Tài liệu chứng minh hợp đồng theo quy định tại Chương V, E-HSMT. Thang điểm: ≥ 2 hợp đồng: 3,0 điểm; 01 hợp đồng: 1,2 điểm; 0 hợp đồng: 0 điểm. 1.3 Thiết bị huy động tối thiểu (Điểm tối đa: 2 điểm): Máy tính, có cấu hình phù hợp với việc gói thầu số lượng 08 bộ. Đính kèm tài liệu chứng minh bản quyền phần mềm office. Phần mềm Dựng mô hình không gian 3 chiều với phần mềm Revit (hoặc tương đương do nhà thầu đề xuất). Đính kèm tài liệu chứng minh bản quyền phần mềm. Thang điểm: Có kê khai phần mềm (có bản quyền), phần cứng phù hợp: 2,0 điểm; Không kê khai hoặc không có tài liệu chứng minh: 0 điểm."
+          },
+          {
+            "requirement_id": "TC-008",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [
+              "Danh sách hợp đồng thực hiện"
+            ],
+            "reasoning": "Bằng chứng cung cấp là danh sách các hợp đồng đã hoàn thành và đang thực hiện, trong đó không ghi nhận trường hợp hợp đồng nào bị hủy bỏ hoặc không hoàn thành do lỗi của nhà thầu. Tuy nhiên, để đánh giá chính xác tiêu chí 'không có >=2 HĐ không hoàn thành do lỗi' theo quy định HSMT, cần có văn bản xác nhận chính thức từ cơ quan quản lý hoặc Mẫu 07 (theo quy định chung về đấu thầu) xác nhận tình trạng thực hiện hợp đồng. Việc chỉ dựa vào dữ liệu nội bộ chưa đủ tính pháp lý để kết luận 'Đạt'.",
+            "gap": "Cần bổ sung Mẫu 07 hoặc văn bản xác nhận uy tín từ cơ quan có thẩm quyền để khẳng định không vi phạm quy định tại khoản 1 và khoản 3, điều 20 Nghị định số 214/2025/NĐ-CP.",
+            "canonical_key": "UY_TIN_THAU",
+            "matched_evidence": [
+              {
+                "source_id": "15e4c2b0-39be-412f-84af-95f2cd6167ca",
+                "evidence_type": "contract",
+                "source_name": "Dịch vụ bảo trì định kỳ hệ thống điện nhẹ, CCTV và PCCC tòa nhà",
+                "semantic_score": 0.6409,
+                "keyword_score": 0.4118,
+                "final_score": 0.5722
+              },
+              {
+                "source_id": "abaa9342-d331-4493-bc80-f582b26c4a1f",
+                "evidence_type": "contract",
+                "source_name": "Thẩm tra thiết kế điều chỉnh tuyến đường dây 220kV (đang thực hiện)",
+                "semantic_score": 0.6118,
+                "keyword_score": 0.4118,
+                "final_score": 0.5518
+              },
+              {
+                "source_id": "5a3b022f-2b9c-404c-8a53-c4d231ffccff",
+                "evidence_type": "contract",
+                "source_name": "Khảo sát địa hình và lập BCNCKT cải tạo trụ sở Viện Kiểm sát",
+                "semantic_score": 0.6117,
+                "keyword_score": 0.4118,
+                "final_score": 0.5517
+              },
+              {
+                "source_id": "9ddc9f32-8233-43be-b712-a945c3d2f05d",
+                "evidence_type": "contract",
+                "source_name": "Tư vấn giám sát thi công tòa nhà hành chính Trường CĐ Kỹ thuật",
+                "semantic_score": 0.6116,
+                "keyword_score": 0.4118,
+                "final_score": 0.5517
+              }
+            ],
+            "source_page": 31,
+            "source_bbox": [
+              0.074,
+              0.816,
+              0.794,
+              0.473
+            ],
+            "category": "Năng lực",
+            "type": "chấm điểm",
+            "raw_text": "Uy tín của nhà thầu thông qua việc tham dự thầu, kết quả thực hiện hợp đồng của nhà thầu (5% tổng số điểm): Điểm tối đa 5 điểm. Uy tín của nhà thầu thông qua việc tham dự thầu và kết quả thực hiện hợp đồng của nhà thầu (Ghi chú: Trường hợp phát hiện nhà thầu cam kết không trung thực thì nhà thầu sẽ bị coi là có hành vi gian lận quy định tại khoản 4, Điều 16 Luật đấu thầu và nhà thầu sẽ bị loại, đồng thời bị xử lý theo quy định của pháp luật). Thang điểm chi tiết: - Nhà thầu có bản cam kết không vi phạm quy định tại khoản 1 và khoản 3, điều 20 Nghị định số 214/2025/NĐ-CP ngày 04/8/2025: 5,0 điểm; - Nhà thầu không có bản cam kết hoặc có trường hợp vi phạm quy định tại khoản 1 và khoản 3, điều 20 Nghị định số 214/2025/NĐ-CP ngày 04/8/2025: 0 điểm."
+          },
+          {
+            "requirement_id": "TC-009",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [
+              "contract: HD-TV-2023-031",
+              "personnel: TS. Hoàng Gia Bảo",
+              "contract: HD-TV-2024-019",
+              "contract: HD-TV-2025-008"
+            ],
+            "reasoning": "Dữ liệu hiện có cung cấp thông tin về các hợp đồng đã hoàn thành (giám sát, thẩm tra, khảo sát) và nhân sự chủ chốt, tuy nhiên chưa có bằng chứng trực tiếp nào trong hồ sơ đề xuất để đánh giá cụ thể các tiêu chí chi tiết của giải pháp kỹ thuật như: (1) Tài liệu/hình ảnh chứng minh việc khảo sát hiện trường chi tiết cho gói thầu này; (2) Phương pháp luận chi tiết áp dụng cho từng hạng mục công việc theo Điều khoản tham chiếu; (3) Sáng kiến cải tiến cụ thể; (4) Kế hoạch triển khai chi tiết với bảng biểu tiến độ; (5) Phân công nhiệm vụ cụ thể cho từng chuyên gia trong phương án đề xuất. Các hợp đồng quá khứ chỉ chứng minh năng lực thực hiện chứ không thay thế được nội dung giải pháp kỹ thuật của gói thầu đang xét.",
+            "gap": "Thiếu tài liệu mô tả chi tiết giải pháp kỹ thuật, phương pháp luận, kế hoạch triển khai, sáng kiến cải tiến và bằng chứng khảo sát hiện trường cụ thể cho gói thầu.",
+            "canonical_key": "GIAI_PHAP_KY_THUAT",
+            "matched_evidence": [
+              {
+                "source_id": "9ddc9f32-8233-43be-b712-a945c3d2f05d",
+                "evidence_type": "contract",
+                "source_name": "Tư vấn giám sát thi công tòa nhà hành chính Trường CĐ Kỹ thuật",
+                "semantic_score": 0.6459,
+                "keyword_score": 0.2222,
+                "final_score": 0.5188
+              },
+              {
+                "source_id": "d639f4e4-0860-42f2-8242-536d4ffe6195",
+                "evidence_type": "personnel",
+                "source_name": "TS. Hoàng Gia Bảo",
+                "semantic_score": 0.6449,
+                "keyword_score": 0.2222,
+                "final_score": 0.5181
+              },
+              {
+                "source_id": "fb52cfc5-05d8-4a75-8b67-b024d5981214",
+                "evidence_type": "contract",
+                "source_name": "Tư vấn thẩm tra thiết kế BVTC và dự toán trạm biến áp 110kV",
+                "semantic_score": 0.6317,
+                "keyword_score": 0.2222,
+                "final_score": 0.5089
+              },
+              {
+                "source_id": "5a3b022f-2b9c-404c-8a53-c4d231ffccff",
+                "evidence_type": "contract",
+                "source_name": "Khảo sát địa hình và lập BCNCKT cải tạo trụ sở Viện Kiểm sát",
+                "semantic_score": 0.6518,
+                "keyword_score": 0.0,
+                "final_score": 0.4563
+              }
+            ],
+            "source_page": 32,
+            "source_bbox": [
+              0.068,
+              0.487,
+              0.797,
+              0.874
+            ],
+            "category": "Kỹ thuật",
+            "type": "chấm điểm",
+            "raw_text": "Giải pháp và phương pháp luận: Điểm tối đa 30 điểm, mức điểm yêu cầu tối thiểu 18 điểm. Bao gồm: 3.1 a) Hiểu rõ mục đích gói thầu (5 điểm): Hiểu rõ về phạm vi, quy mô của gói thầu nêu trong điều khoản tham chiếu, thể hiện đầy đủ, chi tiết hợp lý và phù hợp (có nghiên cứu về các điều kiện địa lý tự nhiên kinh tế - xã hội của khu vực đầu tư dự án; Khảo sát cụ thể chi tiết khu vực lập thiết kế xây dựng, có tài liệu, hình ảnh chứng minh việc khảo sát hiện trường): 5 điểm. 3.2 b) Cách tiếp cận và phương pháp luận (13 điểm): 3.2.1 b.1 Đề xuất về kỹ thuật (8 điểm): Đề xuất về kỹ thuật bao gồm tất cả hạng mục công việc quy định trong điều khoản tham chiếu. Các hạng mục công việc được phân chia thành những nhiệm vụ cụ thể một cách hoàn chỉnh và logic; đồng thời có phân công cho từng chuyên gia tư vấn đề xuất cho dự án: Đầy đủ các hạng mục: 8 điểm; Không đầy đủ các hạng mục: 2,5 điểm. 3.2.2 b.2 Phương pháp luận (5 điểm): Phương pháp luận phù hợp với nhiệm vụ, tiêu chuẩn, quy chuẩn áp dụng và quy định pháp luật về xây dựng hiện hành: 5,0 điểm. 3.3 c) Sáng kiến cải tiến (1 điểm): Có đề xuất các sáng kiến cải tiến để thực hiện tốt hơn các công việc nhằm nâng cao hiệu quả dự án: 1,0 điểm. 3.4 d) Cách trình bày (1 điểm): Cách trình bày khoa học, hợp lý, dễ theo dõi, hoàn chỉnh và thuyết phục: 1,0 điểm. 3.5 đ) Kế hoạch triển khai (7 điểm): - Kế hoạch công việc bao gồm tất cả nhiệm vụ để thực hiện dự án. Mỗi một nhiệm vụ cụ thể phải được phân tích, mô tả một cách hoàn chỉnh, phù hợp và rõ ràng: 3 điểm; - Kế hoạch triển khai phù hợp với phương pháp luận và tiến độ dự kiến: 2,0 điểm; - Các bảng biểu mô tả kế hoạch thực hiện công việc và tiến độ nộp báo cáo: 2,0 điểm. 3.6 e) Bố trí nhân sự (3 điểm): Bố trí nhân sự chủ chốt hợp lý theo phương pháp luận và kế hoạch triển khai: 3 điểm."
+          },
+          {
+            "requirement_id": "TC-010",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [
+              "TS. Hoàng Gia Bảo",
+              "Nguyễn Phương Thảo",
+              "Bùi Quang Hải"
+            ],
+            "reasoning": "Dữ liệu nhân sự hiện có chưa đáp ứng đầy đủ các yêu cầu bắt buộc về chứng chỉ hành nghề cho tất cả các vị trí chủ chốt theo tiêu chí HSMT: 1) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình) hạng II trở lên còn hiệu lực cho vị trí 'Chủ trì thiết kế kết cấu công trình' (4.2). TS. Hoàng Gia Bảo có chứng chỉ nhưng đang đảm nhiệm vai trò Chủ nhiệm dự án, cần xác nhận rõ ràng việc kiêm nhiệm hoặc bổ sung nhân sự khác. 2) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế cơ - điện công trình (Hệ thống thông gió) hạng II trở lên còn hiệu lực cho vị trí 4.5. Bùi Quang Hải có chứng chỉ PCCC và ATLĐ điện nhẹ, không phải hệ thống thông gió. 3) Thiếu bằng chứng trực tiếp về hợp đồng thực hiện cụ thể cho từng vị trí chủ chốt (số lượng hợp đồng, giá trị, thời gian hoàn thành) để chấm điểm phần kinh nghiệm và hợp đồng. Cần cung cấp danh sách hợp đồng chi tiết và Mẫu 07 xác nhận uy tín nếu có.",
+            "gap": null,
+            "canonical_key": "NHAN_SU_CHU_CHOT",
+            "matched_evidence": [
+              {
+                "source_id": "3a0262e7-e3f5-4489-acbf-93da84a3f4d3",
+                "evidence_type": "personnel",
+                "source_name": "Lê Minh Châu",
+                "semantic_score": 0.6373,
+                "keyword_score": 0.8261,
+                "final_score": 0.6939
+              },
+              {
+                "source_id": "cb754aef-f164-42b8-a5f9-b5bd827d0ffd",
+                "evidence_type": "personnel",
+                "source_name": "Nguyễn Phương Thảo",
+                "semantic_score": 0.663,
+                "keyword_score": 0.6957,
+                "final_score": 0.6728
+              },
+              {
+                "source_id": "f3a4066b-fb12-4f47-ac3d-7adf4c6243eb",
+                "evidence_type": "personnel",
+                "source_name": "Phạm Đức Anh",
+                "semantic_score": 0.6364,
+                "keyword_score": 0.6957,
+                "final_score": 0.6542
+              },
+              {
+                "source_id": "1dabed83-7f62-449e-9cad-b005b636eda9",
+                "evidence_type": "personnel",
+                "source_name": "Bùi Quang Hải",
+                "semantic_score": 0.628,
+                "keyword_score": 0.6957,
+                "final_score": 0.6483
+              },
+              {
+                "source_id": "d639f4e4-0860-42f2-8242-536d4ffe6195",
+                "evidence_type": "personnel",
+                "source_name": "TS. Hoàng Gia Bảo",
+                "semantic_score": 0.6966,
+                "keyword_score": 0.4783,
+                "final_score": 0.6311
+              }
+            ],
+            "source_page": 34,
+            "source_bbox": [
+              0.068,
+              0.887,
+              0.797,
+              0.726
+            ],
+            "category": "Kỹ thuật",
+            "type": "chấm điểm",
+            "raw_text": "Nhân sự chủ chốt: Điểm tối đa 55 điểm, mức điểm yêu cầu tối thiểu 33 điểm. Bao gồm: 4.1 Chủ nhiệm thiết kế xây dựng (1 người - 10 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình), từ hạng II trở lên còn hiệu lực hoặc có chứng chỉ hành nghề Kiến trúc còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.1.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.1.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.2 Chủ trì thiết kế kết cấu công trình (1 người - 10 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế xây dựng công trình (Kết cấu công trình), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.2.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.2.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.3 Chủ trì thiết kế kiến trúc công trình (1 người - 10 điểm): 4.3.1 Kinh nghiệm (2 điểm): Từ đủ 5 năm trở lên: 2 điểm; Từ đủ 3 năm đến dưới 5 năm: 1,2 điểm; Dưới 3 năm: 0 điểm. 4.3.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.4 Chủ trì thiết kế Hệ thống điện (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế cơ - điện công trình (Hệ thống điện), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.4.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.4.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.5 Chủ trì thiết kế Hệ thống thông gió (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế cơ - điện công trình (Hệ thống thông gió), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.5.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.5.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.6 Chủ trì thiết kế hệ thống cấp - thoát nước công trình (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế Hệ thống cấp - thoát nước công trình, từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.6.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.6.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.7 Chủ trì thiết kế Hệ thống phòng cháy chữa cháy (1 người - 5 điểm): Yêu cầu bắt buộc: Tốt nghiệp đại học trở lên chuyên ngành phòng cháy chữa cháy hoặc chuyên ngành kỹ thuật liên quan (xây dựng, kiến trúc, cơ điện, cấp thoát nước, điện...) (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.7.1 Kinh nghiệm (2 điểm): Từ đủ 4 năm trở lên: 2 điểm; Từ đủ 2 năm đến dưới 4 năm: 1,2 điểm; Dưới 2 năm: 0 điểm. 4.7.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.8 Chủ trì lập dự toán/lập tổng mức đầu tư xây dựng (1 người - 5 điểm): Yêu cầu bắt buộc: Có chuyên ngành hoặc chuyên môn đào tạo phù hợp (Kinh tế xây dựng, Kỹ thuật xây dựng,...). (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.8.1 Kinh nghiệm (2 điểm): Từ đủ 4 năm trở lên: 2 điểm; Từ đủ 2 năm đến dưới 4 năm: 1,2 điểm; Dưới 2 năm: 0 điểm. 4.8.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm."
+          },
+          {
+            "requirement_id": "TC-011",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [
+              "Nguyễn Phương Thảo"
+            ],
+            "reasoning": "Dữ liệu hiện có chỉ cung cấp thông tin về 01 nhân sự (Nguyễn Phương Thảo) với vai trò Chuyên gia thẩm tra dự toán. Tuy nhiên, tiêu chí yêu cầu đánh giá tổng thể điểm kỹ thuật (tối thiểu 70/100), trong đó riêng mục 'Nhân sự chủ chốt' phải đạt tối thiểu 33 điểm và 'Giải pháp và phương pháp luận' phải đạt tối thiểu 18 điểm. Với chỉ một hồ sơ nhân sự được liệt kê, không thể xác định được tổng số lượng nhân sự chủ chốt, các chứng chỉ chuyên môn khác, hay mức độ đáp ứng của toàn bộ đội ngũ để tính toán điểm số cụ thể cho tiêu chuẩn Nhân sự (cần >=33 điểm). Do thiếu dữ liệu đầu vào để chấm điểm chi tiết theo thang đo của HSMT, chưa thể kết luận Đạt hoặc Không đạt.",
+            "gap": "Thiếu danh sách đầy đủ các nhân sự chủ chốt tham gia dự án cùng với bằng chứng chứng minh năng lực tương ứng để tính toán điểm số đạt ngưỡng 33 điểm cho tiêu chuẩn Nhân sự và 18 điểm cho Giải pháp; thiếu tài liệu giải pháp chi tiết để chấm điểm phần Giải pháp và phương pháp luận.",
+            "canonical_key": "GIAI_PHAP_KY_THUAT",
+            "matched_evidence": [
+              {
+                "source_id": "cb754aef-f164-42b8-a5f9-b5bd827d0ffd",
+                "evidence_type": "personnel",
+                "source_name": "Nguyễn Phương Thảo",
+                "semantic_score": 0.6099,
+                "keyword_score": 0.3333,
+                "final_score": 0.5269
+              },
+              {
+                "source_id": "abaa9342-d331-4493-bc80-f582b26c4a1f",
+                "evidence_type": "contract",
+                "source_name": "Thẩm tra thiết kế điều chỉnh tuyến đường dây 220kV (đang thực hiện)",
+                "semantic_score": 0.6271,
+                "keyword_score": 0.2222,
+                "final_score": 0.5056
+              },
+              {
+                "source_id": "fb52cfc5-05d8-4a75-8b67-b024d5981214",
+                "evidence_type": "contract",
+                "source_name": "Tư vấn thẩm tra thiết kế BVTC và dự toán trạm biến áp 110kV",
+                "semantic_score": 0.624,
+                "keyword_score": 0.2222,
+                "final_score": 0.5035
+              },
+              {
+                "source_id": "9ddc9f32-8233-43be-b712-a945c3d2f05d",
+                "evidence_type": "contract",
+                "source_name": "Tư vấn giám sát thi công tòa nhà hành chính Trường CĐ Kỹ thuật",
+                "semantic_score": 0.6232,
+                "keyword_score": 0.2222,
+                "final_score": 0.5029
+              }
+            ],
+            "source_page": 39,
+            "source_bbox": [
+              0.048,
+              0.755,
+              0.955,
+              0.156
+            ],
+            "category": "Kỹ thuật",
+            "type": "bắt buộc",
+            "raw_text": "Tổng cộng điểm kỹ thuật: 100 điểm. Mức điểm yêu cầu tối thiểu là 70 điểm. Mức điểm yêu cầu tối thiểu đối với tiêu chuẩn giải pháp và phương pháp luận, nhân sự không được quy định thấp hơn 60% điểm tối đa của tiêu chuẩn đó (Giải pháp và phương pháp luận ≥ 18 điểm; Nhân sự chủ chốt ≥ 33 điểm). E-HSDT không đáp ứng mức điểm yêu cầu tối thiểu đối với một hoặc các tiêu chuẩn giải pháp và phương pháp luận, nhân sự hoặc có điểm kỹ thuật không đạt từ 70 điểm trở lên được đánh giá là không đáp ứng yêu cầu về kỹ thuật."
+          },
+          {
+            "requirement_id": "TC-012",
+            "canonical_key": "PHUONG_PHAP_CHAM_GIA",
+            "conclusion": "Chưa đủ căn cứ",
+            "evidence_used": [],
+            "matched_evidence": [],
+            "reasoning": "Đây là phương pháp đánh giá/xếp hạng giá sau khi mở thầu — không phải tiêu chí năng lực cần đối chiếu với HSNL.",
+            "gap": null,
+            "source_page": 42,
+            "source_bbox": [
+              0.048,
+              0.072,
+              0.956,
+              0.625
+            ],
+            "category": "Tài chính",
+            "type": "chấm điểm",
+            "raw_text": "Mục 3. Tiêu chuẩn đánh giá về tài chính: Phương pháp đánh giá về giá: Phương pháp kết hợp giữa kỹ thuật và giá. Điểm giá được xác định như sau: Điểm giá đang xét = (G thấp nhất x T) / G đang xét. Trong đó: G thấp nhất là giá dự thầu sau giảm giá (nếu có) thấp nhất trong số các nhà thầu được đánh giá chi tiết về tài chính; G đang xét là giá dự thầu sau giảm giá (nếu có) của E-HSĐXTC đang xét; T là mức điểm tối đa kỹ thuật. Xác định điểm tổng hợp: Điểm tổng hợp đang xét = K x Điểm kỹ thuật đang xét + G x Điểm giá đang xét; Trong đó K = 80% (tỷ trọng điểm kỹ thuật), G = 20% (tỷ trọng điểm giá), K + G = 100%. Xếp hạng nhà thầu: E-HSDT có điểm tổng hợp cao nhất được xếp hạng thứ nhất."
+          }
+        ],
+        "summary": {
+          "total": 12,
+          "passed": 3,
+          "failed": 0,
+          "insufficient": 9,
+          "gaps": 7
+        }
+      },
+      "win_probability": {
+        "win_probability": 0.45,
+        "confidence_level": "low",
+        "basis": "scoring_model_no_history",
+        "strengths": [
+          "TC-001: Đạt (THUE_NGHIA_VU)",
+          "TC-004: Đạt (GPKD_CAP_DN)",
+          "TC-006: Đạt (GPKD_CAP_DN)"
+        ],
+        "weaknesses": [
+          "TC-007: Chưa đủ căn cứ — Thiếu hợp đồng thứ 2 có tính chất 'lập thiết kế' (KT/BCTC/TVTK) cho công trình dân dụng/cấ",
+          "TC-008: Chưa đủ căn cứ — Cần bổ sung Mẫu 07 hoặc văn bản xác nhận uy tín từ cơ quan có thẩm quyền để khẳng định khô",
+          "TC-009: Chưa đủ căn cứ — Thiếu tài liệu mô tả chi tiết giải pháp kỹ thuật, phương pháp luận, kế hoạch triển khai, s",
+          "TC-011: Chưa đủ căn cứ — Thiếu danh sách đầy đủ các nhân sự chủ chốt tham gia dự án cùng với bằng chứng chứng minh "
+        ],
+        "reasoning": "Ước lượng theo mô hình điểm năng lực (chưa có dữ liệu lịch sử đấu thầu): Đạt 3/7 tiêu chí năng lực đối chiếu trực tiếp, Không đạt 0 tiêu chí, và 3 cam kết/tư cách pháp lý cần rà soát khi nộp thầu."
+      },
+      "cost": {
+        "total_calls": 29,
+        "total_tokens_in": 225978,
+        "total_tokens_out": 14988,
+        "total_tokens": 240966,
+        "total_cost_usd": 0.023082,
+        "total_duration_ms": 723998,
+        "elapsed_s": 894.6,
+        "calls": [
+          {
+            "service": "llm",
+            "model": "gemini-3.5-flash",
+            "tokens_in": 43453,
+            "tokens_out": 1423,
+            "cost_usd": 0.002457,
+            "duration_ms": 26368,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.7-flash",
+            "tokens_in": 28495,
+            "tokens_out": 6085,
+            "cost_usd": 0.004105,
+            "duration_ms": 292046,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.8-flash",
+            "tokens_in": 48665,
+            "tokens_out": 1396,
+            "cost_usd": 0.005425,
+            "duration_ms": 175020,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.8-flash",
+            "tokens_in": 7393,
+            "tokens_out": 1005,
+            "cost_usd": 0.001141,
+            "duration_ms": 13922,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.8-flash",
+            "tokens_in": 27452,
+            "tokens_out": 1885,
+            "cost_usd": 0.003499,
+            "duration_ms": 20938,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.8-flash",
+            "tokens_in": 13944,
+            "tokens_out": 182,
+            "cost_usd": 0.001467,
+            "duration_ms": 9975,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.8-flash",
+            "tokens_in": 504,
+            "tokens_out": 118,
+            "cost_usd": 9.8e-05,
+            "duration_ms": 71742,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.6-flash",
+            "tokens_in": 22978,
+            "tokens_out": 214,
+            "cost_usd": 0.001192,
+            "duration_ms": 31041,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.6-flash",
+            "tokens_in": 5493,
+            "tokens_out": 169,
+            "cost_usd": 0.000308,
+            "duration_ms": 20881,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "llm",
+            "model": "gemini-3.5-flash",
+            "tokens_in": 10641,
+            "tokens_out": 228,
+            "cost_usd": 0.000578,
+            "duration_ms": 27416,
+            "node": "",
+            "detail": "provider=gemini"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 1497,
+            "tokens_out": 0,
+            "cost_usd": 0.000225,
+            "duration_ms": 1736,
+            "node": "capability_index",
+            "detail": "24 texts"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 127,
+            "tokens_out": 0,
+            "cost_usd": 1.9e-05,
+            "duration_ms": 881,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 1195,
+            "tokens_out": 224,
+            "cost_usd": 0.000209,
+            "duration_ms": 2236,
+            "node": "",
+            "detail": "provider=smartbot"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 92,
+            "tokens_out": 0,
+            "cost_usd": 1.4e-05,
+            "duration_ms": 827,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 820,
+            "tokens_out": 180,
+            "cost_usd": 0.000154,
+            "duration_ms": 2137,
+            "node": "",
+            "detail": "provider=smartbot"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 15,
+            "tokens_out": 0,
+            "cost_usd": 2e-06,
+            "duration_ms": 831,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 1041,
+            "tokens_out": 206,
+            "cost_usd": 0.000187,
+            "duration_ms": 2127,
+            "node": "",
+            "detail": "provider=smartbot"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 24,
+            "tokens_out": 0,
+            "cost_usd": 4e-06,
+            "duration_ms": 867,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 1045,
+            "tokens_out": 182,
+            "cost_usd": 0.000177,
+            "duration_ms": 1922,
+            "node": "",
+            "detail": "provider=smartbot"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 602,
+            "tokens_out": 0,
+            "cost_usd": 9e-05,
+            "duration_ms": 1066,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 2061,
+            "tokens_out": 387,
+            "cost_usd": 0.000361,
+            "duration_ms": 4039,
+            "node": "",
+            "detail": "provider=smartbot"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 188,
+            "tokens_out": 0,
+            "cost_usd": 2.8e-05,
+            "duration_ms": 1129,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 1435,
+            "tokens_out": 225,
+            "cost_usd": 0.000234,
+            "duration_ms": 2487,
+            "node": "",
+            "detail": "provider=smartbot"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 448,
+            "tokens_out": 0,
+            "cost_usd": 6.7e-05,
+            "duration_ms": 931,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 1676,
+            "tokens_out": 302,
+            "cost_usd": 0.000288,
+            "duration_ms": 3068,
+            "node": "",
+            "detail": "provider=smartbot"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 929,
+            "tokens_out": 0,
+            "cost_usd": 0.000139,
+            "duration_ms": 962,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 2365,
+            "tokens_out": 293,
+            "cost_usd": 0.000354,
+            "duration_ms": 3438,
+            "node": "",
+            "detail": "provider=smartbot"
+          },
+          {
+            "service": "embedding",
+            "model": "gemini-embedding-001",
+            "tokens_in": 128,
+            "tokens_out": 0,
+            "cost_usd": 1.9e-05,
+            "duration_ms": 952,
+            "node": "evidence_query",
+            "detail": "1 texts"
+          },
+          {
+            "service": "llm",
+            "model": "smartbot",
+            "tokens_in": 1272,
+            "tokens_out": 284,
+            "cost_usd": 0.000241,
+            "duration_ms": 3013,
+            "node": "",
+            "detail": "provider=smartbot"
+          }
+        ],
+        "by_model": {
+          "gemini-3.5-flash": {
+            "calls": 2,
+            "tokens_in": 54094,
+            "tokens_out": 1651,
+            "cost_usd": 0.003035
+          },
+          "gemini-3.7-flash": {
+            "calls": 1,
+            "tokens_in": 28495,
+            "tokens_out": 6085,
+            "cost_usd": 0.004105
+          },
+          "gemini-3.8-flash": {
+            "calls": 5,
+            "tokens_in": 97958,
+            "tokens_out": 4586,
+            "cost_usd": 0.01163
+          },
+          "gemini-3.6-flash": {
+            "calls": 2,
+            "tokens_in": 28471,
+            "tokens_out": 383,
+            "cost_usd": 0.0015
+          },
+          "gemini-embedding-001": {
+            "calls": 10,
+            "tokens_in": 4050,
+            "tokens_out": 0,
+            "cost_usd": 0.000607
+          },
+          "smartbot": {
+            "calls": 9,
+            "tokens_in": 12910,
+            "tokens_out": 2283,
+            "cost_usd": 0.002205
+          }
+        }
+      },
+      "node_timings": {
+        "load_data": 0.2,
+        "extract_pdf": 17.1,
+        "extract_toc": 90.0,
+        "extract_requirements": 721.2,
+        "run_understand_total": 856.2,
+        "index_capabilities": 2.5,
+        "match_evidence": 35.5,
+        "calculate_win": 0.0,
+        "run_verify_total": 38.0
+      }
+    }
+  },
+  "requirements_table": {
+    "tender_id": "ed73f912-069e-485c-af22-d24652abd95f",
+    "count": 12,
+    "requirements": [
+      {
+        "id": "2149495a-abd8-47dd-84e2-ceffc6dec979",
+        "req_code": "TC-001",
+        "canonical_key": "THUE_NGHIA_VU",
+        "section": "Tư cách",
+        "content": "Đã thực hiện nghĩa vụ kê khai thuế và nộp thuế. Trường hợp thời điểm đóng thầu sau ngày kết thúc năm tài chính của nhà thầu (năm Y) và trước hoặc trong ngày cuối cùng của tháng thứ 3 tính từ ngày kết thúc năm Y, yêu cầu đã thực hiện nghĩa vụ kê khai thuế và nộp thuế áp dụng đối với năm tài chính trước năm Y (năm Y-1)(Ví dụ: thời điểm đóng thầu là vào ngày 20/3/2024, năm tài chính của nhà thầu kết thúc vào ngày 31/12 thì nhà thầu phải chứng minh đã thực hiện nghĩa vụ kê khai thuế và nộp thuế của năm 2022);",
+        "requirement_type": "MANDATORY",
+        "max_score": null,
+        "source_page": 28,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "company",
+            "capability_id": "18e39a82-7d5c-424c-8f44-d8a83e877819",
+            "keyword_score": 0.8182,
+            "semantic_score": 0.6079,
+            "llm_score": 1.0,
+            "final_score": 0.671,
+            "explanation": "Dựa trên ngày hiện tại là 2027-01-01, thời điểm đóng thầu nằm trong giai đoạn sau khi kết thúc năm tài chính 2026 và trước hoặc trong ngày cuối cùng của tháng thứ 3 tính từ ngày kết thúc năm đó. Theo tiêu chí, nhà thầu cần chứng minh nghĩa vụ thuế của năm tài chính trước (năm 2025). Bằng chứng trực tiếp từ hồ sơ doanh nghiệp 'Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha' xác nhận: Nghĩa vụ thuế năm 2025 đã kê khai=True và đã nộp thuế=True, kèm theo mã xác nhận XN-THUE-2025-HN-0109223344. Do đó, doanh nghiệp đáp ứng đầy đủ yêu cầu về thực hiện nghĩa vụ kê khai và nộp thuế cho năm quy định."
+          },
+          {
+            "capability_type": "certification",
+            "capability_id": "80e7f8d8-8555-4265-9019-9ec5d070a3cc",
+            "keyword_score": 0.0,
+            "semantic_score": 0.6359,
+            "llm_score": 1.0,
+            "final_score": 0.4451,
+            "explanation": "Dựa trên ngày hiện tại là 2027-01-01, thời điểm đóng thầu nằm trong giai đoạn sau khi kết thúc năm tài chính 2026 và trước hoặc trong ngày cuối cùng của tháng thứ 3 tính từ ngày kết thúc năm đó. Theo tiêu chí, nhà thầu cần chứng minh nghĩa vụ thuế của năm tài chính trước (năm 2025). Bằng chứng trực tiếp từ hồ sơ doanh nghiệp 'Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha' xác nhận: Nghĩa vụ thuế năm 2025 đã kê khai=True và đã nộp thuế=True, kèm theo mã xác nhận XN-THUE-2025-HN-0109223344. Do đó, doanh nghiệp đáp ứng đầy đủ yêu cầu về thực hiện nghĩa vụ kê khai và nộp thuế cho năm quy định."
+          },
+          {
+            "capability_type": "financial",
+            "capability_id": "59661ce3-98e2-4422-887c-2d538ef28e6d",
+            "keyword_score": 0.0,
+            "semantic_score": 0.6273,
+            "llm_score": 1.0,
+            "final_score": 0.4391,
+            "explanation": "Dựa trên ngày hiện tại là 2027-01-01, thời điểm đóng thầu nằm trong giai đoạn sau khi kết thúc năm tài chính 2026 và trước hoặc trong ngày cuối cùng của tháng thứ 3 tính từ ngày kết thúc năm đó. Theo tiêu chí, nhà thầu cần chứng minh nghĩa vụ thuế của năm tài chính trước (năm 2025). Bằng chứng trực tiếp từ hồ sơ doanh nghiệp 'Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha' xác nhận: Nghĩa vụ thuế năm 2025 đã kê khai=True và đã nộp thuế=True, kèm theo mã xác nhận XN-THUE-2025-HN-0109223344. Do đó, doanh nghiệp đáp ứng đầy đủ yêu cầu về thực hiện nghĩa vụ kê khai và nộp thuế cho năm quy định."
+          },
+          {
+            "capability_type": "financial",
+            "capability_id": "4fa29c2a-9298-40d1-9469-e52ce73e64d7",
+            "keyword_score": 0.0,
+            "semantic_score": 0.6206,
+            "llm_score": 1.0,
+            "final_score": 0.4344,
+            "explanation": "Dựa trên ngày hiện tại là 2027-01-01, thời điểm đóng thầu nằm trong giai đoạn sau khi kết thúc năm tài chính 2026 và trước hoặc trong ngày cuối cùng của tháng thứ 3 tính từ ngày kết thúc năm đó. Theo tiêu chí, nhà thầu cần chứng minh nghĩa vụ thuế của năm tài chính trước (năm 2025). Bằng chứng trực tiếp từ hồ sơ doanh nghiệp 'Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha' xác nhận: Nghĩa vụ thuế năm 2025 đã kê khai=True và đã nộp thuế=True, kèm theo mã xác nhận XN-THUE-2025-HN-0109223344. Do đó, doanh nghiệp đáp ứng đầy đủ yêu cầu về thực hiện nghĩa vụ kê khai và nộp thuế cho năm quy định."
+          }
+        ]
+      },
+      {
+        "id": "6f06d0c8-cf47-4a8d-aabc-e55689c2e5b6",
+        "req_code": "TC-002",
+        "canonical_key": "THOA_THUAN_LIEN_DANH",
+        "section": "Tư cách",
+        "content": "Trường hợp nhà thầu liên danh thì trong thỏa thuận liên danh phải nêu rõ nội dung công việc cụ thể và ước tính giá trị tương ứng mà từng thành viên trong liên danh sẽ thực hiện. Việc phân chia công việc trong liên danh phải căn cứ các hạng mục công việc nêu trong điều khoản tham chiếu, đề xuất kỹ thuật, không được phân chia các công việc không thuộc các hạng mục này;",
+        "requirement_type": "MANDATORY",
+        "max_score": null,
+        "source_page": 28,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "certification",
+            "capability_id": "80e7f8d8-8555-4265-9019-9ec5d070a3cc",
+            "keyword_score": 0.0,
+            "semantic_score": 0.6103,
+            "llm_score": 0.5,
+            "final_score": 0.4272,
+            "explanation": "Tiêu chí TC-002 yêu cầu bắt buộc đối với trường hợp nhà thầu liên danh phải có 'Thỏa thuận liên danh' nêu rõ nội dung công việc cụ thể và ước tính giá trị tương ứng của từng thành viên. Trong bằng chứng được cung cấp chỉ có thông tin về Chứng chỉ năng lực (của một đơn vị) và danh sách các đối tác chuyên môn, hoàn toàn thiếu văn bản Thỏa thuận liên danh hoặc bất kỳ tài liệu nào mô tả sự phân chia công việc và giá trị giữa các thành viên trong liên danh theo đúng điều khoản tham chiếu."
+          },
+          {
+            "capability_type": "partner",
+            "capability_id": "0d988990-217d-4a7c-b92b-066e247f6c5b",
+            "keyword_score": 0.0,
+            "semantic_score": 0.5847,
+            "llm_score": 0.5,
+            "final_score": 0.4093,
+            "explanation": "Tiêu chí TC-002 yêu cầu bắt buộc đối với trường hợp nhà thầu liên danh phải có 'Thỏa thuận liên danh' nêu rõ nội dung công việc cụ thể và ước tính giá trị tương ứng của từng thành viên. Trong bằng chứng được cung cấp chỉ có thông tin về Chứng chỉ năng lực (của một đơn vị) và danh sách các đối tác chuyên môn, hoàn toàn thiếu văn bản Thỏa thuận liên danh hoặc bất kỳ tài liệu nào mô tả sự phân chia công việc và giá trị giữa các thành viên trong liên danh theo đúng điều khoản tham chiếu."
+          },
+          {
+            "capability_type": "partner",
+            "capability_id": "8fcf41c4-40e4-4f4c-b9b5-5a5b148bce2b",
+            "keyword_score": 0.0,
+            "semantic_score": 0.5793,
+            "llm_score": 0.5,
+            "final_score": 0.4055,
+            "explanation": "Tiêu chí TC-002 yêu cầu bắt buộc đối với trường hợp nhà thầu liên danh phải có 'Thỏa thuận liên danh' nêu rõ nội dung công việc cụ thể và ước tính giá trị tương ứng của từng thành viên. Trong bằng chứng được cung cấp chỉ có thông tin về Chứng chỉ năng lực (của một đơn vị) và danh sách các đối tác chuyên môn, hoàn toàn thiếu văn bản Thỏa thuận liên danh hoặc bất kỳ tài liệu nào mô tả sự phân chia công việc và giá trị giữa các thành viên trong liên danh theo đúng điều khoản tham chiếu."
+          }
+        ]
+      },
+      {
+        "id": "bd15cb37-3e9c-4ae0-ba07-6d62db7bd61e",
+        "req_code": "TC-003",
+        "canonical_key": "KHONG_CAM_THAU",
+        "section": "Tư cách",
+        "content": "Trong thời hạn 03 năm trước thời điểm đóng thầu, nhà thầu không có nhân sự (ký kết hợp đồng lao động với nhà thầu tại thời điểm nhân sự thực hiện hành vi vi phạm) bị Tòa án kết án có hành vi vi phạm quy định về đấu thầu gây hậu quả nghiêm trọng theo quy định pháp luật về hình sự nhằm mục đích cho nhà thầu đó trúng thầu;",
+        "requirement_type": "MANDATORY",
+        "max_score": null,
+        "source_page": 28,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": []
+      },
+      {
+        "id": "96f8d941-69b8-4895-93a8-fdc7e2a1459b",
+        "req_code": "TC-004",
+        "canonical_key": "GPKD_CAP_DN",
+        "section": "Tư cách",
+        "content": "Nhà thầu bảo đảm tư cách hợp lệ theo quy định tại Mục 5 E-CDNT;",
+        "requirement_type": "MANDATORY",
+        "max_score": null,
+        "source_page": 28,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "company",
+            "capability_id": "18e39a82-7d5c-424c-8f44-d8a83e877819",
+            "keyword_score": 0.4286,
+            "semantic_score": 0.5712,
+            "llm_score": 1.0,
+            "final_score": 0.5284,
+            "explanation": "Nhà thầu Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ Giấy phép kinh doanh hợp lệ với mã số thuế 0109223344 và đã hoàn thành nghĩa vụ thuế năm 2025. Quan trọng nhất, nhà thầu đang sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, còn hạn đến ngày 20/01/2034 (sau ngày kiểm tra 2027-01-01), đáp ứng trực tiếp yêu cầu về tư cách hợp lệ theo quy định tại Mục 5 E-CDNT cho các công trình thuộc phạm vi hạng II."
+          },
+          {
+            "capability_type": "certification",
+            "capability_id": "80e7f8d8-8555-4265-9019-9ec5d070a3cc",
+            "keyword_score": 0.1429,
+            "semantic_score": 0.6547,
+            "llm_score": 1.0,
+            "final_score": 0.5012,
+            "explanation": "Nhà thầu Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ Giấy phép kinh doanh hợp lệ với mã số thuế 0109223344 và đã hoàn thành nghĩa vụ thuế năm 2025. Quan trọng nhất, nhà thầu đang sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, còn hạn đến ngày 20/01/2034 (sau ngày kiểm tra 2027-01-01), đáp ứng trực tiếp yêu cầu về tư cách hợp lệ theo quy định tại Mục 5 E-CDNT cho các công trình thuộc phạm vi hạng II."
+          },
+          {
+            "capability_type": "certification",
+            "capability_id": "0750b189-279c-43a7-ab49-87fbfea4a208",
+            "keyword_score": 0.0,
+            "semantic_score": 0.6099,
+            "llm_score": 1.0,
+            "final_score": 0.4269,
+            "explanation": "Nhà thầu Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ Giấy phép kinh doanh hợp lệ với mã số thuế 0109223344 và đã hoàn thành nghĩa vụ thuế năm 2025. Quan trọng nhất, nhà thầu đang sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, còn hạn đến ngày 20/01/2034 (sau ngày kiểm tra 2027-01-01), đáp ứng trực tiếp yêu cầu về tư cách hợp lệ theo quy định tại Mục 5 E-CDNT cho các công trình thuộc phạm vi hạng II."
+          },
+          {
+            "capability_type": "certification",
+            "capability_id": "54732b45-beb0-4156-ad61-69e320af3d37",
+            "keyword_score": 0.0,
+            "semantic_score": 0.5901,
+            "llm_score": 1.0,
+            "final_score": 0.4131,
+            "explanation": "Nhà thầu Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ Giấy phép kinh doanh hợp lệ với mã số thuế 0109223344 và đã hoàn thành nghĩa vụ thuế năm 2025. Quan trọng nhất, nhà thầu đang sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, còn hạn đến ngày 20/01/2034 (sau ngày kiểm tra 2027-01-01), đáp ứng trực tiếp yêu cầu về tư cách hợp lệ theo quy định tại Mục 5 E-CDNT cho các công trình thuộc phạm vi hạng II."
+          }
+        ]
+      },
+      {
+        "id": "cda92ebe-3a99-4744-80bd-2211a83993af",
+        "req_code": "TC-005",
+        "canonical_key": "KHONG_TAM_NGUNG",
+        "section": "Tư cách",
+        "content": "Không trong trạng thái bị tạm ngừng, chấm dứt tham gia Hệ thống;",
+        "requirement_type": "MANDATORY",
+        "max_score": null,
+        "source_page": 28,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": []
+      },
+      {
+        "id": "d5366f3a-a467-4a10-8735-d8b62c4f0811",
+        "req_code": "TC-006",
+        "canonical_key": "GPKD_CAP_DN",
+        "section": "Tư cách",
+        "content": "Có đủ điều kiện năng lực hoạt động theo quy định của pháp luật quản lý ngành và lĩnh vực (nếu có).",
+        "requirement_type": "MANDATORY",
+        "max_score": null,
+        "source_page": 28,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "company",
+            "capability_id": "18e39a82-7d5c-424c-8f44-d8a83e877819",
+            "keyword_score": 0.4286,
+            "semantic_score": 0.5866,
+            "llm_score": 1.0,
+            "final_score": 0.5392,
+            "explanation": "Doanh nghiệp Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ giấy phép kinh doanh và nghĩa vụ thuế năm 2025 đã hoàn thành. Đặc biệt, doanh nghiệp sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, có hạn đến ngày 2034-01-20 (hơn ngày kiểm tra 2027-01-01), chứng minh trực tiếp việc đáp ứng điều kiện năng lực hoạt động theo quy định pháp luật quản lý ngành xây dựng."
+          },
+          {
+            "capability_type": "certification",
+            "capability_id": "80e7f8d8-8555-4265-9019-9ec5d070a3cc",
+            "keyword_score": 0.1429,
+            "semantic_score": 0.676,
+            "llm_score": 1.0,
+            "final_score": 0.5161,
+            "explanation": "Doanh nghiệp Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ giấy phép kinh doanh và nghĩa vụ thuế năm 2025 đã hoàn thành. Đặc biệt, doanh nghiệp sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, có hạn đến ngày 2034-01-20 (hơn ngày kiểm tra 2027-01-01), chứng minh trực tiếp việc đáp ứng điều kiện năng lực hoạt động theo quy định pháp luật quản lý ngành xây dựng."
+          },
+          {
+            "capability_type": "certification",
+            "capability_id": "0750b189-279c-43a7-ab49-87fbfea4a208",
+            "keyword_score": 0.0,
+            "semantic_score": 0.636,
+            "llm_score": 1.0,
+            "final_score": 0.4452,
+            "explanation": "Doanh nghiệp Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ giấy phép kinh doanh và nghĩa vụ thuế năm 2025 đã hoàn thành. Đặc biệt, doanh nghiệp sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, có hạn đến ngày 2034-01-20 (hơn ngày kiểm tra 2027-01-01), chứng minh trực tiếp việc đáp ứng điều kiện năng lực hoạt động theo quy định pháp luật quản lý ngành xây dựng."
+          },
+          {
+            "capability_type": "certification",
+            "capability_id": "54732b45-beb0-4156-ad61-69e320af3d37",
+            "keyword_score": 0.0,
+            "semantic_score": 0.6086,
+            "llm_score": 1.0,
+            "final_score": 0.426,
+            "explanation": "Doanh nghiệp Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha có đầy đủ giấy phép kinh doanh và nghĩa vụ thuế năm 2025 đã hoàn thành. Đặc biệt, doanh nghiệp sở hữu 'Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II' do Bộ Xây dựng cấp, có hạn đến ngày 2034-01-20 (hơn ngày kiểm tra 2027-01-01), chứng minh trực tiếp việc đáp ứng điều kiện năng lực hoạt động theo quy định pháp luật quản lý ngành xây dựng."
+          }
+        ]
+      },
+      {
+        "id": "39776740-899e-4c37-a132-ded90da19477",
+        "req_code": "TC-007",
+        "canonical_key": "HD_TUONG_TU",
+        "section": "Năng lực",
+        "content": "Kinh nghiệm và năng lực của nhà thầu (Từ 0 đến 15% tổng số điểm): Điểm tối đa 10 điểm. Bao gồm: 1.1 a) Đã thực hiện gói thầu có tính chất tương tự trong những năm gần đây (Điểm tối đa: 5 điểm): Kinh nghiệm thực hiện hợp đồng lập báo cáo kinh tế kỹ thuật hoặc lập thiết kế kỹ thuật hoặc lập thiết kế bản vẽ thi công hoặc lập thiết kế xây dựng triển khai sau khi dự án được phê duyệt công trình dân dụng, từ cấp II trở lên, đã hoàn thành từ ngày 01/01/2022 đến trước thời điểm đóng thầu. Đối với nhà thầu liên danh: Từng thành viên liên danh phải có kinh nghiệm tương ứng với phần công việc đảm nhận trong liên danh. Điểm của liên danh được tính bằng tổng điểm của các thành viên liên danh; trường hợp nhiều thành viên liên danh cùng thực hiện thiết kế cùng hạng mục công trình thì điểm của liên danh được xác định theo thành viên đạt số điểm thấp hơn. Tài liệu chứng minh hợp đồng theo quy định tại Chương V của E-HSMT này. Thang điểm: ≥ 2 hợp đồng: 5,0 điểm; 01 hợp đồng: 3,0 điểm; 0 hợp đồng: 0 điểm. (Hợp đồng tương tự được xác định trên cơ sở tương tự về tính chất, không căn cứ vào quy mô giá trị hợp đồng). 1.2 b) Các yếu tố khác - Yêu cầu về kinh nghiệm lập mô hình thông tin công trình (BIM) (Điểm tối đa: 3 điểm): Đối với nhà thầu độc lập: Hợp đồng tương tự đã hoàn thành kể từ ngày 01/01/2022 đến thời điểm đóng thầu, là hợp đồng Tư vấn có áp dụng mô hình thông tin công trình (BIM) của công trình xây dựng dân dụng, từ cấp II trở lên. Đối với nhà thầu liên danh: Từng thành viên liên danh phải có kinh nghiệm tương ứng với phần công việc đảm nhận trong liên danh. Điểm của liên danh được tính bằng tổng điểm của các thành viên liên danh; trường hợp nhiều thành viên liên danh cùng thực hiện thiết kế cùng hạng mục công trình thì điểm của liên danh được xác định theo thành viên đạt số điểm thấp hơn. Tài liệu chứng minh hợp đồng theo quy định tại Chương V, E-HSMT. Thang điểm: ≥ 2 hợp đồng: 3,0 điểm; 01 hợp đồng: 1,2 điểm; 0 hợp đồng: 0 điểm. 1.3 Thiết bị huy động tối thiểu (Điểm tối đa: 2 điểm): Máy tính, có cấu hình phù hợp với việc gói thầu số lượng 08 bộ. Đính kèm tài liệu chứng minh bản quyền phần mềm office. Phần mềm Dựng mô hình không gian 3 chiều với phần mềm Revit (hoặc tương đương do nhà thầu đề xuất). Đính kèm tài liệu chứng minh bản quyền phần mềm. Thang điểm: Có kê khai phần mềm (có bản quyền), phần cứng phù hợp: 2,0 điểm; Không kê khai hoặc không có tài liệu chứng minh: 0 điểm.",
+        "requirement_type": "SCORED",
+        "max_score": 10.0,
+        "source_page": 30,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "contract",
+            "capability_id": "9ddc9f32-8233-43be-b712-a945c3d2f05d",
+            "keyword_score": 0.6471,
+            "semantic_score": 0.6756,
+            "llm_score": 0.5,
+            "final_score": 0.667,
+            "explanation": "Đã xác định được 01 hợp đồng tương tự (HD-TV-2024-019: Thẩm tra thiết kế kỹ thuật công trình năng lượng cấp II, hoàn thành 2024) thuộc nhóm 'lập thiết kế kỹ thuật' hoặc 'thẩm tra thiết kế' cho công trình cấp II trở lên trong giai đoạn 2022-2026. Tuy nhiên, các hợp đồng còn lại không đáp ứng đầy đủ tiêu chí: HD-TV-2023-031 là 'Tư vấn giám sát' (không phải lập thiết kế), HD-TV-2025-008 là công trình cấp III (dưới yêu cầu cấp II). Do đó, số lượng hợp đồng đạt chuẩn chỉ là 01 (đạt 3 điểm theo thang điểm tối đa 5 điểm của mục 1.1a), chưa đủ để kết luận 'Đạt' toàn bộ tiêu chí nếu yêu cầu là tối thiểu 2 hợp đồng hoặc cần đánh giá tổng thể điểm số. Ngoài ra, chưa có bằng chứng trực tiếp về kinh nghiệm BIM (mục 1.2b) hay danh sách thiết bị/phần mềm bản quyền (mục 1.3) trong dữ liệu cung cấp."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "5a3b022f-2b9c-404c-8a53-c4d231ffccff",
+            "keyword_score": 0.6471,
+            "semantic_score": 0.6585,
+            "llm_score": 0.5,
+            "final_score": 0.6551,
+            "explanation": "Đã xác định được 01 hợp đồng tương tự (HD-TV-2024-019: Thẩm tra thiết kế kỹ thuật công trình năng lượng cấp II, hoàn thành 2024) thuộc nhóm 'lập thiết kế kỹ thuật' hoặc 'thẩm tra thiết kế' cho công trình cấp II trở lên trong giai đoạn 2022-2026. Tuy nhiên, các hợp đồng còn lại không đáp ứng đầy đủ tiêu chí: HD-TV-2023-031 là 'Tư vấn giám sát' (không phải lập thiết kế), HD-TV-2025-008 là công trình cấp III (dưới yêu cầu cấp II). Do đó, số lượng hợp đồng đạt chuẩn chỉ là 01 (đạt 3 điểm theo thang điểm tối đa 5 điểm của mục 1.1a), chưa đủ để kết luận 'Đạt' toàn bộ tiêu chí nếu yêu cầu là tối thiểu 2 hợp đồng hoặc cần đánh giá tổng thể điểm số. Ngoài ra, chưa có bằng chứng trực tiếp về kinh nghiệm BIM (mục 1.2b) hay danh sách thiết bị/phần mềm bản quyền (mục 1.3) trong dữ liệu cung cấp."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "fb52cfc5-05d8-4a75-8b67-b024d5981214",
+            "keyword_score": 0.6471,
+            "semantic_score": 0.6476,
+            "llm_score": 0.5,
+            "final_score": 0.6474,
+            "explanation": "Đã xác định được 01 hợp đồng tương tự (HD-TV-2024-019: Thẩm tra thiết kế kỹ thuật công trình năng lượng cấp II, hoàn thành 2024) thuộc nhóm 'lập thiết kế kỹ thuật' hoặc 'thẩm tra thiết kế' cho công trình cấp II trở lên trong giai đoạn 2022-2026. Tuy nhiên, các hợp đồng còn lại không đáp ứng đầy đủ tiêu chí: HD-TV-2023-031 là 'Tư vấn giám sát' (không phải lập thiết kế), HD-TV-2025-008 là công trình cấp III (dưới yêu cầu cấp II). Do đó, số lượng hợp đồng đạt chuẩn chỉ là 01 (đạt 3 điểm theo thang điểm tối đa 5 điểm của mục 1.1a), chưa đủ để kết luận 'Đạt' toàn bộ tiêu chí nếu yêu cầu là tối thiểu 2 hợp đồng hoặc cần đánh giá tổng thể điểm số. Ngoài ra, chưa có bằng chứng trực tiếp về kinh nghiệm BIM (mục 1.2b) hay danh sách thiết bị/phần mềm bản quyền (mục 1.3) trong dữ liệu cung cấp."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "15e4c2b0-39be-412f-84af-95f2cd6167ca",
+            "keyword_score": 0.5294,
+            "semantic_score": 0.6356,
+            "llm_score": 0.5,
+            "final_score": 0.6037,
+            "explanation": "Đã xác định được 01 hợp đồng tương tự (HD-TV-2024-019: Thẩm tra thiết kế kỹ thuật công trình năng lượng cấp II, hoàn thành 2024) thuộc nhóm 'lập thiết kế kỹ thuật' hoặc 'thẩm tra thiết kế' cho công trình cấp II trở lên trong giai đoạn 2022-2026. Tuy nhiên, các hợp đồng còn lại không đáp ứng đầy đủ tiêu chí: HD-TV-2023-031 là 'Tư vấn giám sát' (không phải lập thiết kế), HD-TV-2025-008 là công trình cấp III (dưới yêu cầu cấp II). Do đó, số lượng hợp đồng đạt chuẩn chỉ là 01 (đạt 3 điểm theo thang điểm tối đa 5 điểm của mục 1.1a), chưa đủ để kết luận 'Đạt' toàn bộ tiêu chí nếu yêu cầu là tối thiểu 2 hợp đồng hoặc cần đánh giá tổng thể điểm số. Ngoài ra, chưa có bằng chứng trực tiếp về kinh nghiệm BIM (mục 1.2b) hay danh sách thiết bị/phần mềm bản quyền (mục 1.3) trong dữ liệu cung cấp."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "abaa9342-d331-4493-bc80-f582b26c4a1f",
+            "keyword_score": 0.5294,
+            "semantic_score": 0.6329,
+            "llm_score": 0.5,
+            "final_score": 0.6018,
+            "explanation": "Đã xác định được 01 hợp đồng tương tự (HD-TV-2024-019: Thẩm tra thiết kế kỹ thuật công trình năng lượng cấp II, hoàn thành 2024) thuộc nhóm 'lập thiết kế kỹ thuật' hoặc 'thẩm tra thiết kế' cho công trình cấp II trở lên trong giai đoạn 2022-2026. Tuy nhiên, các hợp đồng còn lại không đáp ứng đầy đủ tiêu chí: HD-TV-2023-031 là 'Tư vấn giám sát' (không phải lập thiết kế), HD-TV-2025-008 là công trình cấp III (dưới yêu cầu cấp II). Do đó, số lượng hợp đồng đạt chuẩn chỉ là 01 (đạt 3 điểm theo thang điểm tối đa 5 điểm của mục 1.1a), chưa đủ để kết luận 'Đạt' toàn bộ tiêu chí nếu yêu cầu là tối thiểu 2 hợp đồng hoặc cần đánh giá tổng thể điểm số. Ngoài ra, chưa có bằng chứng trực tiếp về kinh nghiệm BIM (mục 1.2b) hay danh sách thiết bị/phần mềm bản quyền (mục 1.3) trong dữ liệu cung cấp."
+          }
+        ]
+      },
+      {
+        "id": "e5dfe91c-785a-4606-8465-b1d80408c9f3",
+        "req_code": "TC-008",
+        "canonical_key": "UY_TIN_THAU",
+        "section": "Năng lực",
+        "content": "Uy tín của nhà thầu thông qua việc tham dự thầu, kết quả thực hiện hợp đồng của nhà thầu (5% tổng số điểm): Điểm tối đa 5 điểm. Uy tín của nhà thầu thông qua việc tham dự thầu và kết quả thực hiện hợp đồng của nhà thầu (Ghi chú: Trường hợp phát hiện nhà thầu cam kết không trung thực thì nhà thầu sẽ bị coi là có hành vi gian lận quy định tại khoản 4, Điều 16 Luật đấu thầu và nhà thầu sẽ bị loại, đồng thời bị xử lý theo quy định của pháp luật). Thang điểm chi tiết: - Nhà thầu có bản cam kết không vi phạm quy định tại khoản 1 và khoản 3, điều 20 Nghị định số 214/2025/NĐ-CP ngày 04/8/2025: 5,0 điểm; - Nhà thầu không có bản cam kết hoặc có trường hợp vi phạm quy định tại khoản 1 và khoản 3, điều 20 Nghị định số 214/2025/NĐ-CP ngày 04/8/2025: 0 điểm.",
+        "requirement_type": "SCORED",
+        "max_score": 5.0,
+        "source_page": 31,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "contract",
+            "capability_id": "15e4c2b0-39be-412f-84af-95f2cd6167ca",
+            "keyword_score": 0.4118,
+            "semantic_score": 0.6409,
+            "llm_score": 0.5,
+            "final_score": 0.5722,
+            "explanation": "Bằng chứng cung cấp là danh sách các hợp đồng đã hoàn thành và đang thực hiện, trong đó không ghi nhận trường hợp hợp đồng nào bị hủy bỏ hoặc không hoàn thành do lỗi của nhà thầu. Tuy nhiên, để đánh giá chính xác tiêu chí 'không có >=2 HĐ không hoàn thành do lỗi' theo quy định HSMT, cần có văn bản xác nhận chính thức từ cơ quan quản lý hoặc Mẫu 07 (theo quy định chung về đấu thầu) xác nhận tình trạng thực hiện hợp đồng. Việc chỉ dựa vào dữ liệu nội bộ chưa đủ tính pháp lý để kết luận 'Đạt'."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "abaa9342-d331-4493-bc80-f582b26c4a1f",
+            "keyword_score": 0.4118,
+            "semantic_score": 0.6118,
+            "llm_score": 0.5,
+            "final_score": 0.5518,
+            "explanation": "Bằng chứng cung cấp là danh sách các hợp đồng đã hoàn thành và đang thực hiện, trong đó không ghi nhận trường hợp hợp đồng nào bị hủy bỏ hoặc không hoàn thành do lỗi của nhà thầu. Tuy nhiên, để đánh giá chính xác tiêu chí 'không có >=2 HĐ không hoàn thành do lỗi' theo quy định HSMT, cần có văn bản xác nhận chính thức từ cơ quan quản lý hoặc Mẫu 07 (theo quy định chung về đấu thầu) xác nhận tình trạng thực hiện hợp đồng. Việc chỉ dựa vào dữ liệu nội bộ chưa đủ tính pháp lý để kết luận 'Đạt'."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "5a3b022f-2b9c-404c-8a53-c4d231ffccff",
+            "keyword_score": 0.4118,
+            "semantic_score": 0.6117,
+            "llm_score": 0.5,
+            "final_score": 0.5517,
+            "explanation": "Bằng chứng cung cấp là danh sách các hợp đồng đã hoàn thành và đang thực hiện, trong đó không ghi nhận trường hợp hợp đồng nào bị hủy bỏ hoặc không hoàn thành do lỗi của nhà thầu. Tuy nhiên, để đánh giá chính xác tiêu chí 'không có >=2 HĐ không hoàn thành do lỗi' theo quy định HSMT, cần có văn bản xác nhận chính thức từ cơ quan quản lý hoặc Mẫu 07 (theo quy định chung về đấu thầu) xác nhận tình trạng thực hiện hợp đồng. Việc chỉ dựa vào dữ liệu nội bộ chưa đủ tính pháp lý để kết luận 'Đạt'."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "9ddc9f32-8233-43be-b712-a945c3d2f05d",
+            "keyword_score": 0.4118,
+            "semantic_score": 0.6116,
+            "llm_score": 0.5,
+            "final_score": 0.5517,
+            "explanation": "Bằng chứng cung cấp là danh sách các hợp đồng đã hoàn thành và đang thực hiện, trong đó không ghi nhận trường hợp hợp đồng nào bị hủy bỏ hoặc không hoàn thành do lỗi của nhà thầu. Tuy nhiên, để đánh giá chính xác tiêu chí 'không có >=2 HĐ không hoàn thành do lỗi' theo quy định HSMT, cần có văn bản xác nhận chính thức từ cơ quan quản lý hoặc Mẫu 07 (theo quy định chung về đấu thầu) xác nhận tình trạng thực hiện hợp đồng. Việc chỉ dựa vào dữ liệu nội bộ chưa đủ tính pháp lý để kết luận 'Đạt'."
+          }
+        ]
+      },
+      {
+        "id": "4bf64d45-f308-4b85-bb15-1ea64c2a96a7",
+        "req_code": "TC-009",
+        "canonical_key": "GIAI_PHAP_KY_THUAT",
+        "section": "Kỹ thuật",
+        "content": "Giải pháp và phương pháp luận: Điểm tối đa 30 điểm, mức điểm yêu cầu tối thiểu 18 điểm. Bao gồm: 3.1 a) Hiểu rõ mục đích gói thầu (5 điểm): Hiểu rõ về phạm vi, quy mô của gói thầu nêu trong điều khoản tham chiếu, thể hiện đầy đủ, chi tiết hợp lý và phù hợp (có nghiên cứu về các điều kiện địa lý tự nhiên kinh tế - xã hội của khu vực đầu tư dự án; Khảo sát cụ thể chi tiết khu vực lập thiết kế xây dựng, có tài liệu, hình ảnh chứng minh việc khảo sát hiện trường): 5 điểm. 3.2 b) Cách tiếp cận và phương pháp luận (13 điểm): 3.2.1 b.1 Đề xuất về kỹ thuật (8 điểm): Đề xuất về kỹ thuật bao gồm tất cả hạng mục công việc quy định trong điều khoản tham chiếu. Các hạng mục công việc được phân chia thành những nhiệm vụ cụ thể một cách hoàn chỉnh và logic; đồng thời có phân công cho từng chuyên gia tư vấn đề xuất cho dự án: Đầy đủ các hạng mục: 8 điểm; Không đầy đủ các hạng mục: 2,5 điểm. 3.2.2 b.2 Phương pháp luận (5 điểm): Phương pháp luận phù hợp với nhiệm vụ, tiêu chuẩn, quy chuẩn áp dụng và quy định pháp luật về xây dựng hiện hành: 5,0 điểm. 3.3 c) Sáng kiến cải tiến (1 điểm): Có đề xuất các sáng kiến cải tiến để thực hiện tốt hơn các công việc nhằm nâng cao hiệu quả dự án: 1,0 điểm. 3.4 d) Cách trình bày (1 điểm): Cách trình bày khoa học, hợp lý, dễ theo dõi, hoàn chỉnh và thuyết phục: 1,0 điểm. 3.5 đ) Kế hoạch triển khai (7 điểm): - Kế hoạch công việc bao gồm tất cả nhiệm vụ để thực hiện dự án. Mỗi một nhiệm vụ cụ thể phải được phân tích, mô tả một cách hoàn chỉnh, phù hợp và rõ ràng: 3 điểm; - Kế hoạch triển khai phù hợp với phương pháp luận và tiến độ dự kiến: 2,0 điểm; - Các bảng biểu mô tả kế hoạch thực hiện công việc và tiến độ nộp báo cáo: 2,0 điểm. 3.6 e) Bố trí nhân sự (3 điểm): Bố trí nhân sự chủ chốt hợp lý theo phương pháp luận và kế hoạch triển khai: 3 điểm.",
+        "requirement_type": "SCORED",
+        "max_score": 30.0,
+        "source_page": 32,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "contract",
+            "capability_id": "9ddc9f32-8233-43be-b712-a945c3d2f05d",
+            "keyword_score": 0.2222,
+            "semantic_score": 0.6459,
+            "llm_score": 0.5,
+            "final_score": 0.5188,
+            "explanation": "Dữ liệu hiện có cung cấp thông tin về các hợp đồng đã hoàn thành (giám sát, thẩm tra, khảo sát) và nhân sự chủ chốt, tuy nhiên chưa có bằng chứng trực tiếp nào trong hồ sơ đề xuất để đánh giá cụ thể các tiêu chí chi tiết của giải pháp kỹ thuật như: (1) Tài liệu/hình ảnh chứng minh việc khảo sát hiện trường chi tiết cho gói thầu này; (2) Phương pháp luận chi tiết áp dụng cho từng hạng mục công việc theo Điều khoản tham chiếu; (3) Sáng kiến cải tiến cụ thể; (4) Kế hoạch triển khai chi tiết với bảng biểu tiến độ; (5) Phân công nhiệm vụ cụ thể cho từng chuyên gia trong phương án đề xuất. Các hợp đồng quá khứ chỉ chứng minh năng lực thực hiện chứ không thay thế được nội dung giải pháp kỹ thuật của gói thầu đang xét."
+          },
+          {
+            "capability_type": "personnel",
+            "capability_id": "d639f4e4-0860-42f2-8242-536d4ffe6195",
+            "keyword_score": 0.2222,
+            "semantic_score": 0.6449,
+            "llm_score": 0.5,
+            "final_score": 0.5181,
+            "explanation": "Dữ liệu hiện có cung cấp thông tin về các hợp đồng đã hoàn thành (giám sát, thẩm tra, khảo sát) và nhân sự chủ chốt, tuy nhiên chưa có bằng chứng trực tiếp nào trong hồ sơ đề xuất để đánh giá cụ thể các tiêu chí chi tiết của giải pháp kỹ thuật như: (1) Tài liệu/hình ảnh chứng minh việc khảo sát hiện trường chi tiết cho gói thầu này; (2) Phương pháp luận chi tiết áp dụng cho từng hạng mục công việc theo Điều khoản tham chiếu; (3) Sáng kiến cải tiến cụ thể; (4) Kế hoạch triển khai chi tiết với bảng biểu tiến độ; (5) Phân công nhiệm vụ cụ thể cho từng chuyên gia trong phương án đề xuất. Các hợp đồng quá khứ chỉ chứng minh năng lực thực hiện chứ không thay thế được nội dung giải pháp kỹ thuật của gói thầu đang xét."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "fb52cfc5-05d8-4a75-8b67-b024d5981214",
+            "keyword_score": 0.2222,
+            "semantic_score": 0.6317,
+            "llm_score": 0.5,
+            "final_score": 0.5089,
+            "explanation": "Dữ liệu hiện có cung cấp thông tin về các hợp đồng đã hoàn thành (giám sát, thẩm tra, khảo sát) và nhân sự chủ chốt, tuy nhiên chưa có bằng chứng trực tiếp nào trong hồ sơ đề xuất để đánh giá cụ thể các tiêu chí chi tiết của giải pháp kỹ thuật như: (1) Tài liệu/hình ảnh chứng minh việc khảo sát hiện trường chi tiết cho gói thầu này; (2) Phương pháp luận chi tiết áp dụng cho từng hạng mục công việc theo Điều khoản tham chiếu; (3) Sáng kiến cải tiến cụ thể; (4) Kế hoạch triển khai chi tiết với bảng biểu tiến độ; (5) Phân công nhiệm vụ cụ thể cho từng chuyên gia trong phương án đề xuất. Các hợp đồng quá khứ chỉ chứng minh năng lực thực hiện chứ không thay thế được nội dung giải pháp kỹ thuật của gói thầu đang xét."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "5a3b022f-2b9c-404c-8a53-c4d231ffccff",
+            "keyword_score": 0.0,
+            "semantic_score": 0.6518,
+            "llm_score": 0.5,
+            "final_score": 0.4563,
+            "explanation": "Dữ liệu hiện có cung cấp thông tin về các hợp đồng đã hoàn thành (giám sát, thẩm tra, khảo sát) và nhân sự chủ chốt, tuy nhiên chưa có bằng chứng trực tiếp nào trong hồ sơ đề xuất để đánh giá cụ thể các tiêu chí chi tiết của giải pháp kỹ thuật như: (1) Tài liệu/hình ảnh chứng minh việc khảo sát hiện trường chi tiết cho gói thầu này; (2) Phương pháp luận chi tiết áp dụng cho từng hạng mục công việc theo Điều khoản tham chiếu; (3) Sáng kiến cải tiến cụ thể; (4) Kế hoạch triển khai chi tiết với bảng biểu tiến độ; (5) Phân công nhiệm vụ cụ thể cho từng chuyên gia trong phương án đề xuất. Các hợp đồng quá khứ chỉ chứng minh năng lực thực hiện chứ không thay thế được nội dung giải pháp kỹ thuật của gói thầu đang xét."
+          }
+        ]
+      },
+      {
+        "id": "8e434d0a-6d1c-479b-8709-3089fa1e2dcb",
+        "req_code": "TC-010",
+        "canonical_key": "NHAN_SU_CHU_CHOT",
+        "section": "Kỹ thuật",
+        "content": "Nhân sự chủ chốt: Điểm tối đa 55 điểm, mức điểm yêu cầu tối thiểu 33 điểm. Bao gồm: 4.1 Chủ nhiệm thiết kế xây dựng (1 người - 10 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình), từ hạng II trở lên còn hiệu lực hoặc có chứng chỉ hành nghề Kiến trúc còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.1.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.1.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.2 Chủ trì thiết kế kết cấu công trình (1 người - 10 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế xây dựng công trình (Kết cấu công trình), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.2.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.2.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.3 Chủ trì thiết kế kiến trúc công trình (1 người - 10 điểm): 4.3.1 Kinh nghiệm (2 điểm): Từ đủ 5 năm trở lên: 2 điểm; Từ đủ 3 năm đến dưới 5 năm: 1,2 điểm; Dưới 3 năm: 0 điểm. 4.3.2 Hợp đồng (8 điểm): Từ 02 hợp đồng trở lên: 8 điểm; 01 hợp đồng: 4,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.4 Chủ trì thiết kế Hệ thống điện (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế cơ - điện công trình (Hệ thống điện), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.4.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.4.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.5 Chủ trì thiết kế Hệ thống thông gió (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế cơ - điện công trình (Hệ thống thông gió), từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.5.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.5.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.6 Chủ trì thiết kế hệ thống cấp - thoát nước công trình (1 người - 5 điểm): Yêu cầu bắt buộc: Có chứng chỉ hành nghề thiết kế Hệ thống cấp - thoát nước công trình, từ hạng II trở lên còn hiệu lực (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.6.1 Kinh nghiệm (2 điểm): Từ đủ 7 năm trở lên: 2 điểm; Từ đủ 4 năm đến dưới 7 năm: 1,2 điểm; Dưới 4 năm: 0 điểm. 4.6.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.7 Chủ trì thiết kế Hệ thống phòng cháy chữa cháy (1 người - 5 điểm): Yêu cầu bắt buộc: Tốt nghiệp đại học trở lên chuyên ngành phòng cháy chữa cháy hoặc chuyên ngành kỹ thuật liên quan (xây dựng, kiến trúc, cơ điện, cấp thoát nước, điện...) (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.7.1 Kinh nghiệm (2 điểm): Từ đủ 4 năm trở lên: 2 điểm; Từ đủ 2 năm đến dưới 4 năm: 1,2 điểm; Dưới 2 năm: 0 điểm. 4.7.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm. 4.8 Chủ trì lập dự toán/lập tổng mức đầu tư xây dựng (1 người - 5 điểm): Yêu cầu bắt buộc: Có chuyên ngành hoặc chuyên môn đào tạo phù hợp (Kinh tế xây dựng, Kỹ thuật xây dựng,...). (Không đáp ứng nội dung này: 0 điểm). Chấm điểm: 4.8.1 Kinh nghiệm (2 điểm): Từ đủ 4 năm trở lên: 2 điểm; Từ đủ 2 năm đến dưới 4 năm: 1,2 điểm; Dưới 2 năm: 0 điểm. 4.8.2 Hợp đồng (3 điểm): Từ 02 hợp đồng trở lên: 3 điểm; 01 hợp đồng: 1,8 điểm; Không thực hiện hợp đồng: 0 điểm.",
+        "requirement_type": "SCORED",
+        "max_score": 55.0,
+        "source_page": 34,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "personnel",
+            "capability_id": "3a0262e7-e3f5-4489-acbf-93da84a3f4d3",
+            "keyword_score": 0.8261,
+            "semantic_score": 0.6373,
+            "llm_score": 0.5,
+            "final_score": 0.6939,
+            "explanation": "Dữ liệu nhân sự hiện có chưa đáp ứng đầy đủ các yêu cầu bắt buộc về chứng chỉ hành nghề cho tất cả các vị trí chủ chốt theo tiêu chí HSMT: 1) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình) hạng II trở lên còn hiệu lực cho vị trí 'Chủ trì thiết kế kết cấu công trình' (4.2). TS. Hoàng Gia Bảo có chứng chỉ nhưng đang đảm nhiệm vai trò Chủ nhiệm dự án, cần xác nhận rõ ràng việc kiêm nhiệm hoặc bổ sung nhân sự khác. 2) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế cơ - điện công trình (Hệ thống thông gió) hạng II trở lên còn hiệu lực cho vị trí 4.5. Bùi Quang Hải có chứng chỉ PCCC và ATLĐ điện nhẹ, không phải hệ thống thông gió. 3) Thiếu bằng chứng trực tiếp về hợp đồng thực hiện cụ thể cho từng vị trí chủ chốt (số lượng hợp đồng, giá trị, thời gian hoàn thành) để chấm điểm phần kinh nghiệm và hợp đồng. Cần cung cấp danh sách hợp đồng chi tiết và Mẫu 07 xác nhận uy tín nếu có."
+          },
+          {
+            "capability_type": "personnel",
+            "capability_id": "cb754aef-f164-42b8-a5f9-b5bd827d0ffd",
+            "keyword_score": 0.6957,
+            "semantic_score": 0.663,
+            "llm_score": 0.5,
+            "final_score": 0.6728,
+            "explanation": "Dữ liệu nhân sự hiện có chưa đáp ứng đầy đủ các yêu cầu bắt buộc về chứng chỉ hành nghề cho tất cả các vị trí chủ chốt theo tiêu chí HSMT: 1) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình) hạng II trở lên còn hiệu lực cho vị trí 'Chủ trì thiết kế kết cấu công trình' (4.2). TS. Hoàng Gia Bảo có chứng chỉ nhưng đang đảm nhiệm vai trò Chủ nhiệm dự án, cần xác nhận rõ ràng việc kiêm nhiệm hoặc bổ sung nhân sự khác. 2) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế cơ - điện công trình (Hệ thống thông gió) hạng II trở lên còn hiệu lực cho vị trí 4.5. Bùi Quang Hải có chứng chỉ PCCC và ATLĐ điện nhẹ, không phải hệ thống thông gió. 3) Thiếu bằng chứng trực tiếp về hợp đồng thực hiện cụ thể cho từng vị trí chủ chốt (số lượng hợp đồng, giá trị, thời gian hoàn thành) để chấm điểm phần kinh nghiệm và hợp đồng. Cần cung cấp danh sách hợp đồng chi tiết và Mẫu 07 xác nhận uy tín nếu có."
+          },
+          {
+            "capability_type": "personnel",
+            "capability_id": "f3a4066b-fb12-4f47-ac3d-7adf4c6243eb",
+            "keyword_score": 0.6957,
+            "semantic_score": 0.6364,
+            "llm_score": 0.5,
+            "final_score": 0.6542,
+            "explanation": "Dữ liệu nhân sự hiện có chưa đáp ứng đầy đủ các yêu cầu bắt buộc về chứng chỉ hành nghề cho tất cả các vị trí chủ chốt theo tiêu chí HSMT: 1) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình) hạng II trở lên còn hiệu lực cho vị trí 'Chủ trì thiết kế kết cấu công trình' (4.2). TS. Hoàng Gia Bảo có chứng chỉ nhưng đang đảm nhiệm vai trò Chủ nhiệm dự án, cần xác nhận rõ ràng việc kiêm nhiệm hoặc bổ sung nhân sự khác. 2) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế cơ - điện công trình (Hệ thống thông gió) hạng II trở lên còn hiệu lực cho vị trí 4.5. Bùi Quang Hải có chứng chỉ PCCC và ATLĐ điện nhẹ, không phải hệ thống thông gió. 3) Thiếu bằng chứng trực tiếp về hợp đồng thực hiện cụ thể cho từng vị trí chủ chốt (số lượng hợp đồng, giá trị, thời gian hoàn thành) để chấm điểm phần kinh nghiệm và hợp đồng. Cần cung cấp danh sách hợp đồng chi tiết và Mẫu 07 xác nhận uy tín nếu có."
+          },
+          {
+            "capability_type": "personnel",
+            "capability_id": "1dabed83-7f62-449e-9cad-b005b636eda9",
+            "keyword_score": 0.6957,
+            "semantic_score": 0.628,
+            "llm_score": 0.5,
+            "final_score": 0.6483,
+            "explanation": "Dữ liệu nhân sự hiện có chưa đáp ứng đầy đủ các yêu cầu bắt buộc về chứng chỉ hành nghề cho tất cả các vị trí chủ chốt theo tiêu chí HSMT: 1) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình) hạng II trở lên còn hiệu lực cho vị trí 'Chủ trì thiết kế kết cấu công trình' (4.2). TS. Hoàng Gia Bảo có chứng chỉ nhưng đang đảm nhiệm vai trò Chủ nhiệm dự án, cần xác nhận rõ ràng việc kiêm nhiệm hoặc bổ sung nhân sự khác. 2) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế cơ - điện công trình (Hệ thống thông gió) hạng II trở lên còn hiệu lực cho vị trí 4.5. Bùi Quang Hải có chứng chỉ PCCC và ATLĐ điện nhẹ, không phải hệ thống thông gió. 3) Thiếu bằng chứng trực tiếp về hợp đồng thực hiện cụ thể cho từng vị trí chủ chốt (số lượng hợp đồng, giá trị, thời gian hoàn thành) để chấm điểm phần kinh nghiệm và hợp đồng. Cần cung cấp danh sách hợp đồng chi tiết và Mẫu 07 xác nhận uy tín nếu có."
+          },
+          {
+            "capability_type": "personnel",
+            "capability_id": "d639f4e4-0860-42f2-8242-536d4ffe6195",
+            "keyword_score": 0.4783,
+            "semantic_score": 0.6966,
+            "llm_score": 0.5,
+            "final_score": 0.6311,
+            "explanation": "Dữ liệu nhân sự hiện có chưa đáp ứng đầy đủ các yêu cầu bắt buộc về chứng chỉ hành nghề cho tất cả các vị trí chủ chốt theo tiêu chí HSMT: 1) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế xây dựng công trình (Kết cấu công trình) hạng II trở lên còn hiệu lực cho vị trí 'Chủ trì thiết kế kết cấu công trình' (4.2). TS. Hoàng Gia Bảo có chứng chỉ nhưng đang đảm nhiệm vai trò Chủ nhiệm dự án, cần xác nhận rõ ràng việc kiêm nhiệm hoặc bổ sung nhân sự khác. 2) Thiếu nhân sự có chứng chỉ hành nghề Thiết kế cơ - điện công trình (Hệ thống thông gió) hạng II trở lên còn hiệu lực cho vị trí 4.5. Bùi Quang Hải có chứng chỉ PCCC và ATLĐ điện nhẹ, không phải hệ thống thông gió. 3) Thiếu bằng chứng trực tiếp về hợp đồng thực hiện cụ thể cho từng vị trí chủ chốt (số lượng hợp đồng, giá trị, thời gian hoàn thành) để chấm điểm phần kinh nghiệm và hợp đồng. Cần cung cấp danh sách hợp đồng chi tiết và Mẫu 07 xác nhận uy tín nếu có."
+          }
+        ]
+      },
+      {
+        "id": "d30cec07-5177-472d-b773-a8579a523439",
+        "req_code": "TC-011",
+        "canonical_key": "GIAI_PHAP_KY_THUAT",
+        "section": "Kỹ thuật",
+        "content": "Tổng cộng điểm kỹ thuật: 100 điểm. Mức điểm yêu cầu tối thiểu là 70 điểm. Mức điểm yêu cầu tối thiểu đối với tiêu chuẩn giải pháp và phương pháp luận, nhân sự không được quy định thấp hơn 60% điểm tối đa của tiêu chuẩn đó (Giải pháp và phương pháp luận ≥ 18 điểm; Nhân sự chủ chốt ≥ 33 điểm). E-HSDT không đáp ứng mức điểm yêu cầu tối thiểu đối với một hoặc các tiêu chuẩn giải pháp và phương pháp luận, nhân sự hoặc có điểm kỹ thuật không đạt từ 70 điểm trở lên được đánh giá là không đáp ứng yêu cầu về kỹ thuật.",
+        "requirement_type": "MANDATORY",
+        "max_score": 100.0,
+        "source_page": 39,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": [
+          {
+            "capability_type": "personnel",
+            "capability_id": "cb754aef-f164-42b8-a5f9-b5bd827d0ffd",
+            "keyword_score": 0.3333,
+            "semantic_score": 0.6099,
+            "llm_score": 0.5,
+            "final_score": 0.5269,
+            "explanation": "Dữ liệu hiện có chỉ cung cấp thông tin về 01 nhân sự (Nguyễn Phương Thảo) với vai trò Chuyên gia thẩm tra dự toán. Tuy nhiên, tiêu chí yêu cầu đánh giá tổng thể điểm kỹ thuật (tối thiểu 70/100), trong đó riêng mục 'Nhân sự chủ chốt' phải đạt tối thiểu 33 điểm và 'Giải pháp và phương pháp luận' phải đạt tối thiểu 18 điểm. Với chỉ một hồ sơ nhân sự được liệt kê, không thể xác định được tổng số lượng nhân sự chủ chốt, các chứng chỉ chuyên môn khác, hay mức độ đáp ứng của toàn bộ đội ngũ để tính toán điểm số cụ thể cho tiêu chuẩn Nhân sự (cần >=33 điểm). Do thiếu dữ liệu đầu vào để chấm điểm chi tiết theo thang đo của HSMT, chưa thể kết luận Đạt hoặc Không đạt."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "abaa9342-d331-4493-bc80-f582b26c4a1f",
+            "keyword_score": 0.2222,
+            "semantic_score": 0.6271,
+            "llm_score": 0.5,
+            "final_score": 0.5056,
+            "explanation": "Dữ liệu hiện có chỉ cung cấp thông tin về 01 nhân sự (Nguyễn Phương Thảo) với vai trò Chuyên gia thẩm tra dự toán. Tuy nhiên, tiêu chí yêu cầu đánh giá tổng thể điểm kỹ thuật (tối thiểu 70/100), trong đó riêng mục 'Nhân sự chủ chốt' phải đạt tối thiểu 33 điểm và 'Giải pháp và phương pháp luận' phải đạt tối thiểu 18 điểm. Với chỉ một hồ sơ nhân sự được liệt kê, không thể xác định được tổng số lượng nhân sự chủ chốt, các chứng chỉ chuyên môn khác, hay mức độ đáp ứng của toàn bộ đội ngũ để tính toán điểm số cụ thể cho tiêu chuẩn Nhân sự (cần >=33 điểm). Do thiếu dữ liệu đầu vào để chấm điểm chi tiết theo thang đo của HSMT, chưa thể kết luận Đạt hoặc Không đạt."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "fb52cfc5-05d8-4a75-8b67-b024d5981214",
+            "keyword_score": 0.2222,
+            "semantic_score": 0.624,
+            "llm_score": 0.5,
+            "final_score": 0.5035,
+            "explanation": "Dữ liệu hiện có chỉ cung cấp thông tin về 01 nhân sự (Nguyễn Phương Thảo) với vai trò Chuyên gia thẩm tra dự toán. Tuy nhiên, tiêu chí yêu cầu đánh giá tổng thể điểm kỹ thuật (tối thiểu 70/100), trong đó riêng mục 'Nhân sự chủ chốt' phải đạt tối thiểu 33 điểm và 'Giải pháp và phương pháp luận' phải đạt tối thiểu 18 điểm. Với chỉ một hồ sơ nhân sự được liệt kê, không thể xác định được tổng số lượng nhân sự chủ chốt, các chứng chỉ chuyên môn khác, hay mức độ đáp ứng của toàn bộ đội ngũ để tính toán điểm số cụ thể cho tiêu chuẩn Nhân sự (cần >=33 điểm). Do thiếu dữ liệu đầu vào để chấm điểm chi tiết theo thang đo của HSMT, chưa thể kết luận Đạt hoặc Không đạt."
+          },
+          {
+            "capability_type": "contract",
+            "capability_id": "9ddc9f32-8233-43be-b712-a945c3d2f05d",
+            "keyword_score": 0.2222,
+            "semantic_score": 0.6232,
+            "llm_score": 0.5,
+            "final_score": 0.5029,
+            "explanation": "Dữ liệu hiện có chỉ cung cấp thông tin về 01 nhân sự (Nguyễn Phương Thảo) với vai trò Chuyên gia thẩm tra dự toán. Tuy nhiên, tiêu chí yêu cầu đánh giá tổng thể điểm kỹ thuật (tối thiểu 70/100), trong đó riêng mục 'Nhân sự chủ chốt' phải đạt tối thiểu 33 điểm và 'Giải pháp và phương pháp luận' phải đạt tối thiểu 18 điểm. Với chỉ một hồ sơ nhân sự được liệt kê, không thể xác định được tổng số lượng nhân sự chủ chốt, các chứng chỉ chuyên môn khác, hay mức độ đáp ứng của toàn bộ đội ngũ để tính toán điểm số cụ thể cho tiêu chuẩn Nhân sự (cần >=33 điểm). Do thiếu dữ liệu đầu vào để chấm điểm chi tiết theo thang đo của HSMT, chưa thể kết luận Đạt hoặc Không đạt."
+          }
+        ]
+      },
+      {
+        "id": "9a82bd05-0146-4428-981c-a6512f0fab9e",
+        "req_code": "TC-012",
+        "canonical_key": "PHUONG_PHAP_CHAM_GIA",
+        "section": "Tài chính",
+        "content": "Mục 3. Tiêu chuẩn đánh giá về tài chính: Phương pháp đánh giá về giá: Phương pháp kết hợp giữa kỹ thuật và giá. Điểm giá được xác định như sau: Điểm giá đang xét = (G thấp nhất x T) / G đang xét. Trong đó: G thấp nhất là giá dự thầu sau giảm giá (nếu có) thấp nhất trong số các nhà thầu được đánh giá chi tiết về tài chính; G đang xét là giá dự thầu sau giảm giá (nếu có) của E-HSĐXTC đang xét; T là mức điểm tối đa kỹ thuật. Xác định điểm tổng hợp: Điểm tổng hợp đang xét = K x Điểm kỹ thuật đang xét + G x Điểm giá đang xét; Trong đó K = 80% (tỷ trọng điểm kỹ thuật), G = 20% (tỷ trọng điểm giá), K + G = 100%. Xếp hạng nhà thầu: E-HSDT có điểm tổng hợp cao nhất được xếp hạng thứ nhất.",
+        "requirement_type": "SCORED",
+        "max_score": null,
+        "source_page": 42,
+        "source_document": "HSMT_IB2600647644-00_TV_ThietKe_VKSVinhLong.pdf",
+        "evidence_matches": []
+      }
+    ]
+  }
+}

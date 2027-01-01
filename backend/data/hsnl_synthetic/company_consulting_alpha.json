@@ -1,0 +1,184 @@
+{
+  "profile_key": "consulting_alpha",
+  "target_domains": ["TV_ThietKe", "TV_ThamTra", "TV_KhaoSat", "PTV_DichVu"],
+  "company": {
+    "name": "Công ty TNHH Tư vấn & Dịch vụ Kỹ thuật Alpha",
+    "short_name": "Alpha Consulting",
+    "tax_code": "0109223344",
+    "address": "18 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+    "phone": "024 3938 2210",
+    "email": "hello@alphaconsult.vn",
+    "representative": "Đỗ Thu Hà",
+    "representative_title": "Giám đốc",
+    "established_date": "2019-09-02",
+    "charter_capital": 30000000000,
+    "industry": ["Tư vấn khảo sát & thiết kế", "Thẩm tra dự toán", "Giám sát thi công", "Dịch vụ kỹ thuật & bảo trì"],
+    "settings": {
+      "enterprise_size": "medium",
+      "enterprise_size_vi": "Doanh nghiệp vừa",
+      "tax_clearance": {
+        "last_year": 2025,
+        "filed": true,
+        "paid": true,
+        "doc_ref": "XN-THUE-2025-HN-0109223344",
+        "note": "Đã kê khai và nộp thuế đầy đủ năm tài chính 2025"
+      },
+      "legal_declarations": {
+        "independent_accounting": true,
+        "not_bankrupt": true,
+        "not_banned": true,
+        "no_criminal_record": true
+      }
+    }
+  },
+  "financials": [
+    { "year": 2025, "revenue": 42000000000, "profit": 4600000000, "equity": 19500000000, "total_assets": 28000000000, "credit_line": 1500000000, "audited": true, "auditor": "AAC Auditing" },
+    { "year": 2024, "revenue": 36500000000, "profit": 3900000000, "equity": 16200000000, "total_assets": 24500000000, "credit_line": 1200000000, "audited": true, "auditor": "AAC Auditing" },
+    { "year": 2023, "revenue": 31000000000, "profit": 3200000000, "equity": 13800000000, "total_assets": 21000000000, "credit_line": 1000000000, "audited": true, "auditor": "AAC Auditing" }
+  ],
+  "contracts": [
+    {
+      "contract_number": "HD-TV-2024-019",
+      "contract_name": "Tư vấn thẩm tra thiết kế BVTC và dự toán trạm biến áp 110kV",
+      "client_name": "Công ty Truyền tải điện 2 (PTC2)",
+      "contract_value": 1850000000,
+      "signed_date": "2024-04-01",
+      "start_date": "2024-04-05",
+      "end_date": "2024-08-15",
+      "completion_date": "2024-08-10",
+      "status": "completed",
+      "scope": "Thẩm tra thiết kế kỹ thuật và dự toán công trình năng lượng cấp II.",
+      "acceptance_note": "Biên bản nghiệm thu hoàn thành ngày 10/08/2024",
+      "relevant_keywords": ["TV", "thẩm tra", "thiết kế", "dự toán", "110kV", "cấp II"]
+    },
+    {
+      "contract_number": "HD-TV-2025-008",
+      "contract_name": "Khảo sát địa hình và lập BCNCKT cải tạo trụ sở Viện Kiểm sát",
+      "client_name": "Viện Kiểm sát nhân dân tỉnh Vĩnh Long",
+      "contract_value": 980000000,
+      "signed_date": "2025-02-10",
+      "start_date": "2025-02-15",
+      "end_date": "2025-06-20",
+      "completion_date": "2025-06-18",
+      "status": "completed",
+      "scope": "Khảo sát địa hình, địa chất và thiết kế sơ bộ công trình dân dụng cấp III.",
+      "acceptance_note": "Đã nghiệm thu bàn giao hồ sơ thiết kế",
+      "relevant_keywords": ["TV", "khảo sát", "thiết kế", "BCNCKT", "cấp III"]
+    },
+    {
+      "contract_number": "HD-TV-2023-031",
+      "contract_name": "Tư vấn giám sát thi công tòa nhà hành chính Trường CĐ Kỹ thuật",
+      "client_name": "Trường Cao đẳng Kỹ thuật Đông Anh",
+      "contract_value": 1240000000,
+      "signed_date": "2023-05-12",
+      "start_date": "2023-05-20",
+      "end_date": "2024-02-28",
+      "completion_date": "2024-02-25",
+      "status": "completed",
+      "scope": "Giám sát chất lượng, tiến độ và an toàn thi công phần xây dựng & MEP (thành viên liên danh).",
+      "acceptance_note": "Nghiệm thu hoàn thành đúng hạn",
+      "relevant_keywords": ["TV", "giám sát", "MEP", "dân dụng", "liên danh"]
+    },
+    {
+      "contract_number": "HD-PTV-2025-014",
+      "contract_name": "Dịch vụ bảo trì định kỳ hệ thống điện nhẹ, CCTV và PCCC tòa nhà",
+      "client_name": "Trung tâm Hội nghị tỉnh Quảng Ninh",
+      "contract_value": 1680000000,
+      "signed_date": "2025-01-05",
+      "start_date": "2025-01-10",
+      "end_date": "2025-12-31",
+      "completion_date": "2025-12-30",
+      "status": "completed",
+      "scope": "Phi tư vấn: vận hành, kiểm tra định kỳ và bảo trì 24/7 hệ thống ELV/PCCC.",
+      "acceptance_note": "Thanh lý hợp đồng ngày 30/12/2025",
+      "relevant_keywords": ["PTV", "bảo trì", "PCCC", "CCTV", "điện nhẹ"]
+    },
+    {
+      "contract_number": "HD-TV-2026-003",
+      "contract_name": "Thẩm tra thiết kế điều chỉnh tuyến đường dây 220kV (đang thực hiện)",
+      "client_name": "Công ty Truyền tải điện 4 (PTC4)",
+      "contract_value": 1420000000,
+      "signed_date": "2026-10-01",
+      "start_date": "2026-10-05",
+      "end_date": "2027-02-15",
+      "completion_date": null,
+      "status": "in_progress",
+      "scope": "Đang thẩm tra hồ sơ kỹ thuật giai đoạn cuối (80% khối lượng).",
+      "acceptance_note": "Đang thực hiện đúng tiến độ",
+      "relevant_keywords": ["TV", "đang thực hiện", "thẩm tra", "220kV"]
+    }
+  ],
+  "personnel": [
+    {
+      "full_name": "TS. Hoàng Gia Bảo",
+      "position": "Chủ nhiệm dự án tư vấn",
+      "education": "Tiến sĩ Kỹ thuật Xây dựng — ĐH Xây dựng Hà Nội",
+      "qualification": "Tiến sĩ Kỹ thuật Xây dựng",
+      "years_experience": 14,
+      "certifications": ["CCHĐ thiết kế xây dựng hạng II", "Chứng chỉ định giá xây dựng hạng II"],
+      "cert_expiry": { "CCHĐ thiết kế xây dựng hạng II": "2029-10-01" },
+      "projects_participated": ["HD-TV-2024-019", "HD-TV-2025-008"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Nguyễn Phương Thảo",
+      "position": "Chuyên gia thẩm tra dự toán",
+      "education": "Thạc sĩ Kinh tế Xây dựng — ĐH Kinh tế Quốc dân",
+      "qualification": "Thạc sĩ Kinh tế Xây dựng",
+      "years_experience": 8,
+      "certifications": ["Chứng chỉ định giá xây dựng hạng III"],
+      "cert_expiry": { "Chứng chỉ định giá xây dựng hạng III": "2028-04-15" },
+      "projects_participated": ["HD-TV-2024-019", "HD-TV-2026-003"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Phạm Đức Anh",
+      "position": "Kỹ sư khảo sát địa chất – địa hình",
+      "education": "Kỹ sư Địa chất Công trình — ĐH Mỏ - Địa chất",
+      "qualification": "Kỹ sư Địa chất Công trình",
+      "years_experience": 10,
+      "certifications": ["CCHĐ khảo sát địa chất hạng II"],
+      "cert_expiry": { "CCHĐ khảo sát địa chất hạng II": "2028-08-20" },
+      "projects_participated": ["HD-TV-2025-008"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Lê Minh Châu",
+      "position": "Chuyên gia đấu thầu & pháp chế hợp đồng",
+      "education": "Cử nhân Luật Kinh tế — ĐH Luật Hà Nội",
+      "qualification": "Cử nhân Luật Kinh tế",
+      "years_experience": 6,
+      "certifications": ["Chứng chỉ nghiệp vụ chuyên môn về đấu thầu"],
+      "cert_expiry": { "Chứng chỉ nghiệp vụ chuyên môn về đấu thầu": "2028-06-30" },
+      "projects_participated": ["HD-TV-2023-031", "HD-PTV-2025-014"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Bùi Quang Hải",
+      "position": "Kỹ sư dịch vụ bảo trì PCCC & điện nhẹ",
+      "education": "Kỹ sư Điện – Tự động hóa — ĐH Bách Khoa Hà Nội",
+      "qualification": "Kỹ sư Điện – Tự động hóa",
+      "years_experience": 7,
+      "certifications": ["Chứng chỉ tư vấn thiết kế PCCC", "ATLĐ điện"],
+      "cert_expiry": { "Chứng chỉ tư vấn thiết kế PCCC": "2027-02-20" },
+      "projects_participated": ["HD-PTV-2025-014"],
+      "availability": "busy"
+    }
+  ],
+  "certifications": [
+    { "cert_name": "Chứng chỉ năng lực hoạt động tư vấn thiết kế & thẩm tra hạng II", "issuer": "Bộ Xây dựng", "issue_date": "2024-01-20", "expiry_date": "2034-01-20", "scope": "Thiết kế, thẩm tra công trình dân dụng và hạ tầng hạng II", "status": "valid" },
+    { "cert_name": "ISO 9001:2015", "issuer": "SGS Việt Nam", "issue_date": "2024-04-10", "expiry_date": "2027-04-10", "scope": "Dịch vụ tư vấn thiết kế, khảo sát, thẩm tra", "status": "valid" },
+    { "cert_name": "ISO 14001:2015", "issuer": "SGS Việt Nam", "issue_date": "2024-04-10", "expiry_date": "2027-04-10", "scope": "Hệ thống quản lý môi trường dịch vụ tư vấn & bảo trì", "status": "valid" },
+    { "cert_name": "Giấy xác nhận đủ điều kiện kinh doanh dịch vụ PCCC (sắp hết hạn)", "issuer": "Cục C07 — Bộ Công an", "issue_date": "2024-02-15", "expiry_date": "2027-02-15", "scope": "Tư vấn & bảo trì hệ thống PCCC", "status": "expiring_soon" }
+  ],
+  "equipment": [
+    { "equipment_name": "Máy toàn đạc điện tử Leica TS07", "quantity": 2, "capacity": 1.0, "condition": "Tốt", "status_label": "Sở hữu", "description": "Đo đạc khảo sát địa hình độ chính xác cao (không phải máy thi công nặng)." },
+    { "equipment_name": "Bộ thu GPS RTK 2 tần số CHCNAV", "quantity": 3, "capacity": 2.0, "condition": "Tốt", "status_label": "Sở hữu", "description": "Phục vụ đo mốc khống chế khảo sát tuyến." },
+    { "equipment_name": "Flycam khảo sát UAV DJI Mavic 3 Enterprise", "quantity": 1, "capacity": 1.0, "condition": "Tốt", "status_label": "Thuê theo dự án", "description": "Bay chụp mô hình địa hình 3D / LiDAR." }
+  ],
+  "partners": [
+    { "partner_name": "Viện Địa kỹ thuật miền Bắc", "partnership_type": "Đối tác chuyên môn", "capability": "Khoan khảo sát địa chất, thí nghiệm mẫu đất", "cooperation_since": "2021" },
+    { "partner_name": "Công ty CP Bản đồ số SkyMap", "partnership_type": "Đối tác UAV/GIS", "capability": "Bay chụp UAV LiDAR, xử lý ảnh viễn thám", "cooperation_since": "2023" },
+    { "partner_name": "Trung tâm Kiểm định Chất lượng PCCC Hà Nội", "partnership_type": "Đơn vị kiểm định", "capability": "Thử nghiệm áp lực & nghiệm thu thiết bị PCCC", "cooperation_since": "2022" }
+  ]
+}

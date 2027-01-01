@@ -9,13 +9,14 @@ Nghiệp vụ đúng:
 Collection: capability_{company_id[:8]}
 Mỗi vector payload: text, type (contract/personnel/financial/cert/partner/equipment), source_id, metadata
 """
+from datetime import date
 import json
 import logging
 import time
 from dataclasses import dataclass, field
 
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams, PointStruct, Filter, FieldCondition, MatchValue
+from qdrant_client.models import Distance, VectorParams, PointStruct, Filter, FieldCondition, MatchAny, MatchValue
 
 from app.config import settings
 from app.agents.shared.rag_indexer import _embed_texts, EMBED_DIM
@@ -44,10 +45,17 @@ def build_evidence_chunks(capabilities: dict) -> list[EvidenceChunk]:
     # Company overview
     company = capabilities.get("company", {})
     if company:
+        csettings = company.get("settings") or {}
         text = f"Doanh nghiệp: {company.get('name', '')}. MST: {company.get('tax_code', '')}. "
-        text += f"Vốn điều lệ: {company.get('charter_capital', 0):,} VND. "
+        text += f"Vốn điều lệ: {company.get('charter_capital', 0) or 0:,} VND. "
         text += f"Lĩnh vực: {', '.join(company.get('industry', []) or [])}. "
-        text += f"Công ty mẹ: {company.get('parent_company', '')}."
+        if csettings.get("enterprise_size_vi") or csettings.get("enterprise_size"):
+            text += f"Cấp doanh nghiệp: {csettings.get('enterprise_size_vi') or csettings.get('enterprise_size')}. "
+        tax = csettings.get("tax_clearance") or {}
+        if tax.get("filed") or tax.get("paid"):
+            text += f"Nghĩa vụ thuế năm {tax.get('last_year', '')}: đã kê khai={tax.get('filed')}, đã nộp thuế={tax.get('paid')}, xác nhận={tax.get('doc_ref', '')}. "
+        if company.get("parent_company"):
+            text += f"Công ty mẹ: {company.get('parent_company', '')}."
         chunks.append(EvidenceChunk(
             text=text, evidence_type="company",
             source_id=str(company.get("id", "")),
@@ -65,8 +73,18 @@ def build_evidence_chunks(capabilities: dict) -> list[EvidenceChunk]:
         text += f"Ký: {c.get('signed_date', '')}. Nghiệm thu: {c.get('completion_date', '')}. "
         text += f"Trạng thái: {c.get('status', '')}."
         if c.get("relevant_keywords"):
-            kw = c["relevant_keywords"] if isinstance(c["relevant_keywords"], list) else []
-            text += f" Từ khóa: {', '.join(kw)}."
+            rk = c["relevant_keywords"]
+            if isinstance(rk, list):
+                text += f" Từ khóa: {', '.join(str(x) for x in rk)}."
+            elif isinstance(rk, dict):
+                parts = []
+                for k in ("sector", "project_grade", "structure_type", "role"):
+                    if rk.get(k):
+                        parts.append(f"{k}={rk[k]}")
+                if isinstance(rk.get("tags"), list):
+                    parts.extend(str(x) for x in rk["tags"])
+                if parts:
+                    text += f" Phân loại: {', '.join(parts)}."
 
         chunks.append(EvidenceChunk(
             text=text, evidence_type="contract",
@@ -84,7 +102,10 @@ def build_evidence_chunks(capabilities: dict) -> list[EvidenceChunk]:
         text += f"Vị trí: {p.get('position', '')}. "
         text += f"Chứng chỉ: {', '.join(certs) if certs else 'Không có'}. "
         text += f"Kinh nghiệm: {p.get('years_experience', 0)} năm. "
-        text += f"Học vấn: {p.get('education', '')}. "
+        text += f"Học vấn: {p.get('education') or p.get('qualification', '')}. "
+        if p.get("projects_participated"):
+            proj = p["projects_participated"] if isinstance(p["projects_participated"], list) else [p["projects_participated"]]
+            text += f"Dự án đã tham gia: {'; '.join(str(x) for x in proj)}. "
         text += f"Trạng thái: {p.get('availability', '')}."
 
         chunks.append(EvidenceChunk(
@@ -98,9 +119,15 @@ def build_evidence_chunks(capabilities: dict) -> list[EvidenceChunk]:
     for f in capabilities.get("financials", []):
         equity = f.get("equity", 0) or 0
         revenue = f.get("revenue", 0) or 0
+        total_assets = f.get("total_assets", 0) or 0
+        credit_line = f.get("credit_line", 0) or 0
         text = f"Tài chính năm {f.get('year', '')}. "
-        text += f"Vốn chủ sở hữu: {equity:,} VND. "
+        text += f"Vốn chủ sở hữu (tài sản ròng): {equity:,} VND. "
         text += f"Doanh thu: {revenue:,} VND. "
+        if total_assets:
+            text += f"Tổng tài sản: {total_assets:,} VND. "
+        if credit_line:
+            text += f"Hạn mức tín dụng khả dụng (nguồn lực tài chính): {credit_line:,} VND. "
         text += f"Kiểm toán: {'Có' if f.get('audited') else 'Chưa'}"
         if f.get("auditor"):
             text += f" bởi {f['auditor']}"
@@ -113,18 +140,23 @@ def build_evidence_chunks(capabilities: dict) -> list[EvidenceChunk]:
             metadata={"equity": equity, "year": f.get("year")},
         ))
 
-    # Certifications
+    # Certifications (compute dynamic expiry status against today so stale 'valid' rows are caught)
+    today_iso = date.today().isoformat()
     for c in capabilities.get("certifications", []):
+        exp = str(c.get("expiry_date") or "")[:10]
+        raw_status = str(c.get("status") or "valid")
+        effective_status = "expired" if (exp and len(exp) == 10 and exp < today_iso) else raw_status
         text = f"Chứng chỉ: {c.get('cert_name', '')}. "
         text += f"Cấp bởi: {c.get('issuer', '')}. "
-        text += f"Ngày cấp: {c.get('issue_date', '')}. Hết hạn: {c.get('expiry_date', '')}. "
+        text += f"Ngày cấp: {c.get('issue_date', '')}. Hết hạn: {exp}. "
         text += f"Phạm vi: {c.get('scope', '')}. "
-        text += f"Trạng thái: {c.get('status', '')}."
+        text += f"Trạng thái thực tế ({today_iso}): {'ĐÃ HẾT HẠN' if effective_status == 'expired' else effective_status}."
 
         chunks.append(EvidenceChunk(
             text=text, evidence_type="certification",
             source_id=str(c.get("id", "")),
             source_name=c.get("cert_name", ""),
+            metadata={"expiry_date": exp, "effective_status": effective_status},
         ))
 
     # Partners
@@ -144,6 +176,8 @@ def build_evidence_chunks(capabilities: dict) -> list[EvidenceChunk]:
     for e in capabilities.get("equipment", []):
         text = f"Thiết bị: {e.get('equipment_name', '')}. "
         text += f"Số lượng: {e.get('quantity', 0)}. "
+        if e.get("capacity") is not None:
+            text += f"Công suất/dung tích: {e.get('capacity')}. "
         text += f"Tình trạng: {e.get('status_label', '')}. "
         text += f"Mô tả: {e.get('description', '')}."
 
@@ -209,10 +243,12 @@ def retrieve_evidence(
     company_id: str,
     requirement_text: str,
     top_k: int = 5,
-    evidence_type_filter: str | None = None,
+    evidence_type_filter: str | list[str] | None = None,
+    score_threshold: float | None = None,
 ) -> list[dict]:
     """
     Query: yêu cầu HSMT → retrieve bằng chứng năng lực phù hợp nhất.
+    Supports single type, list of allowed types (`MatchAny`), and cosine `score_threshold`.
     """
     collection_name = f"{COLLECTION_PREFIX}{company_id[:8]}"
     client = QdrantClient(url=settings.QDRANT_URL)
@@ -220,8 +256,10 @@ def retrieve_evidence(
     query_vec = _embed_texts([requirement_text], node="evidence_query")[0]
 
     conditions = []
-    if evidence_type_filter:
+    if isinstance(evidence_type_filter, str) and evidence_type_filter:
         conditions.append(FieldCondition(key="evidence_type", match=MatchValue(value=evidence_type_filter)))
+    elif isinstance(evidence_type_filter, list) and evidence_type_filter:
+        conditions.append(FieldCondition(key="evidence_type", match=MatchAny(any=evidence_type_filter)))
 
     search_filter = Filter(must=conditions) if conditions else None
 
@@ -230,6 +268,7 @@ def retrieve_evidence(
         query=query_vec,
         limit=top_k,
         query_filter=search_filter,
+        score_threshold=score_threshold,
     )
 
     evidence = []

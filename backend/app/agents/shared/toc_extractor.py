@@ -1,11 +1,14 @@
 """
-Node 1: TOC Extraction — Đọc 5-10 trang đầu để lấy mục lục HSMT.
+Node 1: TOC Extraction — Phát hiện cấu trúc HSMT.
+
+Gửi heading scan toàn bộ file (không chỉ 10 trang đầu) để detect đúng
+Chương I-VIII + page ranges. Luôn dùng Gemini (context lớn).
 
 Output: JSON file chứa mục lục + page ranges + priority levels.
-Dùng làm index cho các node sau, tránh gửi toàn bộ văn bản vào LLM.
 """
 import json
 import logging
+import re
 from pathlib import Path
 
 from app.agents.shared.llm_client import call_llm_json
@@ -14,75 +17,82 @@ logger = logging.getLogger(__name__)
 
 TOC_EXTRACTION_PROMPT = """Bạn là AI đọc hiểu hồ sơ mời thầu (HSMT) Việt Nam.
 
-Dưới đây là NỘI DUNG 10 TRANG ĐẦU của một bộ HSMT. Nhiệm vụ của bạn:
+Dưới đây là NỘI DUNG HSMT (có thể toàn bộ hoặc bản tóm tắt heading). Nhiệm vụ:
 
-1. Tìm MỤC LỤC trong văn bản (thường ở trang 2-3, có dạng liệt kê Phần/Chương/Mục kèm số trang).
-2. Nếu KHÔNG có mục lục rõ ràng, hãy phân tích cấu trúc heading để suy ra mục lục.
-3. Với mỗi mục, xác định:
-   - Trang bắt đầu và kết thúc (ước tính nếu không rõ)
-   - Mức ưu tiên đọc:
-     * "P0" = đọc đầu tiên (Bảng dữ liệu đấu thầu, Tiêu chuẩn đánh giá)
-     * "P1" = đọc khi cần đánh giá sâu (Yêu cầu kỹ thuật, TOR)
-     * "P2" = đọc khi chuẩn bị hồ sơ (Điều kiện hợp đồng, Biểu mẫu)
+1. Xác định CẤU TRÚC CHƯƠNG/PHẦN của HSMT.
+2. HSMT Việt Nam thường có cấu trúc:
+   - Chương I: Chỉ dẫn nhà thầu (E-CDNT)
+   - Chương II: Bảng dữ liệu đấu thầu (E-BDL)
+   - Chương III: Tiêu chuẩn đánh giá HSDT (TCDG) ← QUAN TRỌNG NHẤT
+   - Chương IV: Biểu mẫu mời thầu và dự thầu
+   - Chương V: Yêu cầu kỹ thuật / Điều khoản tham chiếu (TOR)
+   - Chương VI-VIII: Điều kiện hợp đồng
+3. Với mỗi chương, xác định trang bắt đầu và kết thúc CHÍNH XÁC dựa trên `# Trang N`.
+4. Mức ưu tiên:
+   - "P0" = Chương III (TCDG) + Chương II (BDL) — đọc đầu tiên
+   - "P1" = Chương V (Yêu cầu KT) + Chương I (CDNT)
+   - "P2" = Chương IV (Biểu mẫu), Chương VI-VIII (Hợp đồng)
 
 Trả về JSON (không markdown):
 {
   "co_muc_luc": true/false,
   "trang_muc_luc": số trang chứa mục lục (null nếu không có),
-  "tong_so_trang": số trang ước tính toàn bộ HSMT,
+  "tong_so_trang": tổng số trang,
   "cau_truc": [
     {
       "stt": 1,
-      "ten": "Tên phần/chương",
-      "ten_viet_tat": "E-BDL",
-      "trang_bat_dau": 4,
-      "trang_ket_thuc": 10,
+      "ten": "Chương III: Tiêu chuẩn đánh giá HSDT",
+      "ten_viet_tat": "TCDG",
+      "trang_bat_dau": 26,
+      "trang_ket_thuc": 43,
       "muc_do": "P0",
-      "vai_tro": "Thông tin tổng quan gói thầu",
-      "chua": ["giá trị", "hình thức", "deadline"]
+      "vai_tro": "Tiêu chuẩn đánh giá: hợp lệ, kỹ thuật, tài chính",
+      "chua": ["tính hợp lệ", "đánh giá kỹ thuật", "đánh giá tài chính"]
     }
   ]
 }
 
-Lưu ý:
-- Nếu HSMT có cấu trúc 3 phần (Thủ tục đấu thầu / Yêu cầu kỹ thuật / Hợp đồng), ghi rõ.
-- E-BDL (Bảng dữ liệu đấu thầu) và TCDG (Tiêu chuẩn đánh giá) LUÔN là P0.
-- Biểu mẫu, phụ lục là P2.
-- Nếu không chắc trang kết thúc, ước tính dựa trên mục tiếp theo.
+QUAN TRỌNG: Phải tìm đúng Chương III/TCDG — đây là phần tiêu chuẩn đánh giá thực sự, không phải phần chỉ dẫn chung (E-CDNT).
 
-NỘI DUNG 10 TRANG ĐẦU:
+NỘI DUNG HSMT:
 """
 
 
 def extract_toc(markdown_path: str, output_dir: str | None = None) -> dict:
     """
-    Đọc 10 trang đầu từ file .md, gửi LLM trích xuất mục lục.
-    Lưu kết quả ra toc.json cùng thư mục.
+    Phát hiện cấu trúc HSMT bằng Gemini.
 
-    Returns: dict chứa cấu trúc mục lục
+    Strategy:
+    - File nhỏ (≤80K chars): gửi full
+    - File lớn: gửi heading scan (trang đầu + tất cả dòng heading)
+
+    Luôn dùng Gemini (provider=gemini) vì cần context lớn + chính xác.
     """
     md_path = Path(markdown_path)
     content = md_path.read_text(encoding="utf-8")
+    total_chars = len(content)
 
-    # Lấy 10 trang đầu từ markdown
     pages = content.split("# Trang ")
-    # pages[0] = metadata, pages[1] = "1\n...", pages[2] = "2\n..."
-    first_pages = []
-    for i, page in enumerate(pages[1:11], 1):  # Trang 1-10
-        first_pages.append(f"# Trang {page}")
+    total_pages_in_md = len(pages) - 1
 
-    first_10_pages = "\n".join(first_pages)
-    total_pages_in_md = len(pages) - 1  # Exclude metadata section
+    # Build input for LLM
+    if total_chars <= 80_000:
+        # Small file: send full
+        toc_input = content
+        logger.info(f"TOC extraction: sending FULL {total_pages_in_md} pages ({total_chars:,} chars)")
+    else:
+        # Large file: send heading scan — first 10 pages + all headings from rest
+        toc_input = _build_heading_scan(pages)
+        logger.info(f"TOC extraction: heading scan {total_pages_in_md} pages ({len(toc_input):,} chars)")
 
-    logger.info(f"TOC extraction: sending {len(first_pages)} pages ({len(first_10_pages)} chars) to LLM")
-
-    # Call LLM
-    prompt = TOC_EXTRACTION_PROMPT + first_10_pages
+    # Always use Gemini for TOC (need accuracy + large context)
+    prompt = TOC_EXTRACTION_PROMPT + toc_input
     toc_data = call_llm_json(
         prompt=prompt,
-        model="V Flash",  # Rẻ, nhanh, context đủ
+        model="V Flash",
         temperature=0,
-        max_tokens=3000,
+        max_tokens=16000,
+        provider="gemini",  # Force Gemini, not SmartBot
     )
 
     # Enrich with actual page count
@@ -96,6 +106,32 @@ def extract_toc(markdown_path: str, output_dir: str | None = None) -> dict:
     logger.info(f"TOC saved: {toc_path} ({len(toc_data.get('cau_truc', []))} sections)")
 
     return toc_data
+
+
+def _build_heading_scan(pages: list[str]) -> str:
+    """Build a compact representation: first 10 pages full + headings from rest."""
+    parts = []
+
+    # First 10 pages: full content
+    for page in pages[1:11]:
+        parts.append(f"# Trang {page}")
+
+    # Remaining pages: only headings + page markers (trimmed to keep prompt compact & fast)
+    for page in pages[11:]:
+        lines = page.split("\n")
+        page_header = f"# Trang {lines[0].strip()}" if lines else ""
+        headings = []
+        for line in lines[1:]:
+            s = line.strip()
+            if not s or s.startswith("|"):  # skip markdown table rows
+                continue
+            if s.startswith("#") or re.match(r'^(Chương|Mục|Phần|Điều|Bảng|CHƯƠNG|MỤC|PHẦN)\s', s):
+                headings.append(s[:160])
+        if headings or page_header:
+            parts.append(page_header)
+            parts.extend(headings[:5])  # Max 5 headings per page
+
+    return "\n".join(parts)
 
 
 def get_pages_for_priority(

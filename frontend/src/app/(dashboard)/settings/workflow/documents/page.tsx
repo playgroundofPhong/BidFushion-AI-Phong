@@ -1,6 +1,7 @@
 "use client";
 
 import { FileText } from "lucide-react";
+import { Paginated } from "@/components/paginated";
 
 const documents = [
   { id: "TL01", name: "Đơn dự thầu", format: "PDF", required: true, template: true, desc: "Đơn dự thầu theo mẫu HSMT" },
@@ -30,52 +31,56 @@ export default function DocumentsPage() {
       </div>
 
       <div className="bg-[var(--bf-card)] rounded-[22px] p-5">
-        <div className="overflow-x-auto -mx-2">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Mã</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Tên tài liệu</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Định dạng</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Bắt buộc</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Có mẫu</th>
-                <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Mô tả</th>
-              </tr>
-            </thead>
-            <tbody>
-              {documents.map((d) => (
-                <tr key={d.id} className="group">
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-mono text-[12px] font-medium rounded-l-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {d.id}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-bold text-[13px] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {d.name}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    {d.format}
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    <span className={`inline-flex items-center text-[12.5px] font-bold rounded-full px-[11px] py-[3px] whitespace-nowrap ${
-                      d.required ? "bg-[var(--bf-redbg)] text-[var(--bf-redt)]" : "bg-[var(--bf-ambg)] text-[var(--bf-amt)]"
-                    }`}>
-                      {d.required ? "Bắt buộc" : "Tùy chọn"}
-                    </span>
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
-                    <span className={`inline-flex items-center text-[12.5px] font-bold rounded-full px-[11px] py-[3px] whitespace-nowrap ${
-                      d.template ? "bg-[var(--bf-g2)] text-[var(--bf-gd)]" : "bg-[var(--bf-n1)] text-[var(--bf-n1t)]"
-                    }`}>
-                      {d.template ? "Có" : "Không"}
-                    </span>
-                  </td>
-                  <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] rounded-r-[12px] group-hover:bg-[var(--bf-soft)] transition-colors max-w-[280px]">
-                    {d.desc}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Paginated items={documents}>
+          {(rows) => (
+            <div className="overflow-x-auto -mx-2">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Mã</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Tên tài liệu</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Định dạng</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Bắt buộc</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Có mẫu</th>
+                    <th className="text-left text-[12.5px] font-semibold text-[var(--bf-ink3)] px-3 pb-[10px]">Mô tả</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((d) => (
+                    <tr key={d.id} className="group">
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] font-mono text-[12px] font-medium rounded-l-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {d.id}
+                      </td>
+                      <td className="cell-text px-3 py-[13px] border-t border-[var(--bf-line)] font-bold text-[13px] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {d.name}
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {d.format}
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        <span className={`inline-flex items-center text-[12.5px] font-bold rounded-full px-[11px] py-[3px] whitespace-nowrap ${
+                          d.required ? "bg-[var(--bf-redbg)] text-[var(--bf-redt)]" : "bg-[var(--bf-ambg)] text-[var(--bf-amt)]"
+                        }`}>
+                          {d.required ? "Bắt buộc" : "Tùy chọn"}
+                        </span>
+                      </td>
+                      <td className="px-3 py-[13px] border-t border-[var(--bf-line)] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        <span className={`inline-flex items-center text-[12.5px] font-bold rounded-full px-[11px] py-[3px] whitespace-nowrap ${
+                          d.template ? "bg-[var(--bf-g2)] text-[var(--bf-gd)]" : "bg-[var(--bf-n1)] text-[var(--bf-n1t)]"
+                        }`}>
+                          {d.template ? "Có" : "Không"}
+                        </span>
+                      </td>
+                      <td className="cell-text px-3 py-[13px] border-t border-[var(--bf-line)] text-[13px] font-medium text-[var(--bf-ink2)] rounded-r-[12px] group-hover:bg-[var(--bf-soft)] transition-colors">
+                        {d.desc}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Paginated>
       </div>
     </div>
   );

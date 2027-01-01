@@ -1,0 +1,185 @@
+{
+  "profile_key": "mixed_truongan",
+  "target_domains": ["HHop_EPC", "HHop_CNTT_LapDat", "HHop_MEP"],
+  "company": {
+    "name": "Công ty TNHH Kỹ thuật & Tổng thầu Trường An",
+    "short_name": "Trường An EPC",
+    "tax_code": "0108445566",
+    "address": "25 Duy Tân, Cầu Giấy, Hà Nội",
+    "phone": "024 3795 6618",
+    "email": "bids@truongan-epc.vn",
+    "representative": "Hoàng Văn Dũng",
+    "representative_title": "Giám đốc",
+    "established_date": "2017-08-22",
+    "charter_capital": 38000000000,
+    "industry": ["Gói thầu hỗn hợp (EP/PC/EPC)", "Cung cấp & lắp đặt thiết bị điện – CNTT", "Cơ điện công trình (MEP)", "Hệ thống PCCC & điện nhẹ"],
+    "settings": {
+      "enterprise_size": "medium",
+      "enterprise_size_vi": "Doanh nghiệp vừa",
+      "tax_clearance": {
+        "last_year": 2025,
+        "filed": true,
+        "paid": true,
+        "doc_ref": "XN-THUE-2025-HN-0108445566",
+        "note": "Đã kê khai và nộp đủ nghĩa vụ thuế năm tài chính 2025"
+      },
+      "legal_declarations": {
+        "independent_accounting": true,
+        "not_bankrupt": true,
+        "not_banned": true,
+        "no_criminal_record": true
+      }
+    }
+  },
+  "financials": [
+    { "year": 2025, "revenue": 68500000000, "profit": 6100000000, "equity": 33000000000, "total_assets": 59000000000, "credit_line": 12000000000, "audited": true, "auditor": "Baker Tilly A&C" },
+    { "year": 2024, "revenue": 52300000000, "profit": 4600000000, "equity": 25400000000, "total_assets": 47000000000, "credit_line": 8000000000, "audited": true, "auditor": "Baker Tilly A&C" },
+    { "year": 2023, "revenue": 35800000000, "profit": 3100000000, "equity": 18700000000, "total_assets": 36000000000, "credit_line": 6000000000, "audited": true, "auditor": "Baker Tilly A&C" }
+  ],
+  "contracts": [
+    {
+      "contract_number": "HD-HHOP-2024-012",
+      "contract_name": "Cung cấp thiết bị và thi công lắp đặt hệ thống cơ điện MEP nhà xưởng D2",
+      "client_name": "Công ty TNHH Linh kiện Chính xác Bắc Ninh",
+      "contract_value": 14200000000,
+      "signed_date": "2024-02-10",
+      "start_date": "2024-02-20",
+      "end_date": "2024-09-30",
+      "completion_date": "2024-09-25",
+      "status": "completed",
+      "scope": "Mua sắm tủ điện, thang máng cáp, điều hòa công nghiệp VRV và thi công lắp đặt hoàn thiện.",
+      "acceptance_note": "Nghiệm thu bàn giao đưa vào vận hành ngày 25/09/2024",
+      "relevant_keywords": ["HHop", "PC", "MEP", "cung cấp", "lắp đặt", "nhà xưởng"]
+    },
+    {
+      "contract_number": "HD-HHOP-2025-006",
+      "contract_name": "Cung cấp và lắp đặt thiết bị phòng máy, mạng LAN/Wi-Fi trường phổ thông",
+      "client_name": "Sở Giáo dục & Đào tạo tỉnh Hưng Yên",
+      "contract_value": 6850000000,
+      "signed_date": "2025-03-01",
+      "start_date": "2025-03-10",
+      "end_date": "2025-08-15",
+      "completion_date": "2025-08-10",
+      "status": "completed",
+      "scope": "Cung cấp máy tính, màn hình tương tác, switch mạng, thi công cáp cấu trúc và chuyển giao vận hành.",
+      "acceptance_note": "Hoàn thành đúng tiến độ năm học mới",
+      "relevant_keywords": ["HHop", "CNTT", "PC", "máy tính", "LAN", "lắp đặt"]
+    },
+    {
+      "contract_number": "HD-HHOP-2023-029",
+      "contract_name": "Gói thầu EPC hệ thống điện mặt trời áp mái 500kWp",
+      "client_name": "Công ty CP Bao bì Vĩnh Phúc",
+      "contract_value": 8400000000,
+      "signed_date": "2023-04-12",
+      "start_date": "2023-04-20",
+      "end_date": "2023-10-20",
+      "completion_date": "2023-10-18",
+      "status": "completed",
+      "scope": "Thiết kế, cung cấp tấm pin/inverter và thi công đấu nối nghiệm thu.",
+      "acceptance_note": "Đã hòa lưới EVN và nghiệm thu 18/10/2023",
+      "relevant_keywords": ["HHop", "EPC", "năng lượng", "điện mặt trời", "lắp đặt"]
+    },
+    {
+      "contract_number": "HD-HHOP-2024-051",
+      "contract_name": "Cung cấp thiết bị và thi công PCCC khu văn phòng 9 tầng (liên danh)",
+      "client_name": "Công ty CP Đầu tư Hạ tầng Long Biên",
+      "contract_value": 5100000000,
+      "signed_date": "2024-07-01",
+      "start_date": "2024-07-10",
+      "end_date": "2025-01-31",
+      "completion_date": "2025-01-28",
+      "status": "completed",
+      "scope": "Báo cháy tự động, sprinkler, bơm chữa cháy (thành viên liên danh đảm nhận 55% giá trị).",
+      "acceptance_note": "Đã được cơ quan PCCC nghiệm thu chấp thuận",
+      "relevant_keywords": ["HHop", "PCCC", "liên danh", "cung cấp", "thi công"]
+    },
+    {
+      "contract_number": "HD-HHOP-2026-004",
+      "contract_name": "Cung cấp, lắp đặt hệ thống điện nhẹ & gọi y tá bệnh viện (đang thực hiện)",
+      "client_name": "Bệnh viện Đa khoa Khu vực Sơn Tây",
+      "contract_value": 7300000000,
+      "signed_date": "2026-08-01",
+      "start_date": "2026-08-15",
+      "end_date": "2027-02-28",
+      "completion_date": null,
+      "status": "in_progress",
+      "scope": "Cung cấp thiết bị ELV, camera IP và thi công lắp đặt đồng bộ.",
+      "acceptance_note": "Đạt 70% tiến độ",
+      "relevant_keywords": ["HHop", "đang thực hiện", "ELV", "bệnh viện", "lắp đặt"]
+    }
+  ],
+  "personnel": [
+    {
+      "full_name": "Ngô Tiến Đạt",
+      "position": "Chỉ huy trưởng lắp đặt cơ điện (MEP)",
+      "education": "Kỹ sư Điện – Cơ điện tử — ĐH Bách Khoa Hà Nội",
+      "qualification": "Kỹ sư Điện – Cơ điện tử",
+      "years_experience": 10,
+      "certifications": ["CCHĐ giám sát & thi công cơ điện hạng II", "ATLĐ nhóm 2"],
+      "cert_expiry": { "CCHĐ giám sát & thi công cơ điện hạng II": "2029-06-30" },
+      "projects_participated": ["HD-HHOP-2024-012", "HD-HHOP-2023-029"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Đinh Phương Nam",
+      "position": "Kỹ sư tích hợp & lắp đặt CNTT",
+      "education": "Kỹ sư Điện tử Viễn thông — Học viện CNBCVT",
+      "qualification": "Kỹ sư Điện tử Viễn thông",
+      "years_experience": 7,
+      "certifications": ["CCNA", "Chứng chỉ cáp cấu trúc Panduit"],
+      "cert_expiry": { "CCNA": "2028-02-15" },
+      "projects_participated": ["HD-HHOP-2025-006", "HD-HHOP-2026-004"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Tạ Thị Hồng Nhung",
+      "position": "Chuyên viên mua sắm & hồ sơ dự thầu",
+      "education": "Cử nhân Kinh tế đối ngoại — ĐH Ngoại thương",
+      "qualification": "Cử nhân Kinh tế đối ngoại",
+      "years_experience": 6,
+      "certifications": ["Chứng chỉ nghiệp vụ chuyên môn đấu thầu"],
+      "cert_expiry": { "Chứng chỉ nghiệp vụ chuyên môn đấu thầu": "2028-11-01" },
+      "projects_participated": ["HD-HHOP-2024-012", "HD-HHOP-2025-006"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Lưu Văn Thành",
+      "position": "Kỹ sư thử nghiệm & nghiệm thu PCCC",
+      "education": "Kỹ sư PCCC — ĐH Phòng cháy chữa cháy",
+      "qualification": "Kỹ sư PCCC",
+      "years_experience": 8,
+      "certifications": ["CCHĐ thi công PCCC"],
+      "cert_expiry": { "CCHĐ thi công PCCC": "2028-09-10" },
+      "projects_participated": ["HD-HHOP-2024-051"],
+      "availability": "busy"
+    },
+    {
+      "full_name": "Chu Minh Quân",
+      "position": "Cán bộ An toàn lao động & môi trường",
+      "education": "Cử nhân Bảo hộ lao động",
+      "qualification": "Cử nhân Bảo hộ lao động",
+      "years_experience": 5,
+      "certifications": ["ATLĐ nhóm 2"],
+      "cert_expiry": { "ATLĐ nhóm 2": "2028-04-01" },
+      "projects_participated": ["HD-HHOP-2024-012", "HD-HHOP-2024-051"],
+      "availability": "available"
+    }
+  ],
+  "certifications": [
+    { "cert_name": "Chứng chỉ năng lực hoạt động xây dựng & lắp đặt cơ điện hạng III", "issuer": "Sở Xây dựng Hà Nội", "issue_date": "2024-02-20", "expiry_date": "2034-02-20", "scope": "Lắp đặt thiết bị công trình, điện nhẹ, cơ điện dân dụng – công nghiệp", "status": "valid" },
+    { "cert_name": "ISO 9001:2015", "issuer": "TÜV Rheinland", "issue_date": "2024-05-05", "expiry_date": "2027-05-05", "scope": "Cung cấp, lắp đặt hệ thống cơ điện và CNTT", "status": "valid" },
+    { "cert_name": "ISO 45001:2018", "issuer": "TÜV Rheinland", "issue_date": "2024-05-05", "expiry_date": "2027-05-05", "scope": "An toàn sức khỏe nghề nghiệp thi công lắp đặt", "status": "valid" },
+    { "cert_name": "Chứng nhận đại lý ủy quyền Schneider Electric", "issuer": "Schneider Electric Việt Nam", "issue_date": "2025-01-01", "expiry_date": "2027-12-31", "scope": "Cung cấp tủ điện, UPS và thiết bị đóng cắt", "status": "valid" }
+  ],
+  "equipment": [
+    { "equipment_name": "Xe nâng người cắt kéo 12m", "quantity": 2, "capacity": 12.0, "condition": "Tốt", "status_label": "Thuê dài hạn", "description": "Chiều cao làm việc 12m phục vụ lắp đặt MEP/PCCC trên cao." },
+    { "equipment_name": "Máy đo điện trở cách điện Fluke 1507", "quantity": 3, "capacity": 1.0, "condition": "Tốt", "status_label": "Sở hữu", "description": "Đo kiểm an toàn hệ thống điện trung/hạ thế." },
+    { "equipment_name": "Bộ máy test cáp mạng & quang Fluke DSX", "quantity": 2, "capacity": 10.0, "condition": "Tốt", "status_label": "Sở hữu", "description": "Chứng nhận đường cáp Cat6A/quang sau thi công." },
+    { "equipment_name": "Máy khoan cắt & hàn điện công nghiệp", "quantity": 6, "capacity": 3.5, "condition": "Tốt", "status_label": "Sở hữu", "description": "Phục vụ gia công giá đỡ và thi công lắp đặt hiện trường." }
+  ],
+  "partners": [
+    { "partner_name": "Schneider Electric Việt Nam", "partnership_type": "OEM / Hãng sản xuất", "capability": "Cung cấp CO/CQ, MAF thiết bị điện & UPS", "cooperation_since": "2019" },
+    { "partner_name": "Công ty CP Phân phối CNTT Á Châu", "partnership_type": "Nhà phân phối thiết bị", "capability": "Cung cấp máy tính, màn hình, thiết bị mạng chính hãng", "cooperation_since": "2021" },
+    { "partner_name": "Đội thi công kéo cáp & cơ khí Hưng Thịnh", "partnership_type": "Nhà thầu phụ", "capability": "Nhân công kéo cáp điện/mạng và lắp đặt giá đỡ", "cooperation_since": "2020" }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "tender_id": "90eadcd2-14bf-471b-a781-6605e7ae6b3d",
+  "bid_number": "IB2600473228-00",
+  "tender_title": "04.XL. Thi công xây dựng công trình Kè bờ sông Khu tưởng niệm Lý Tự Trọng",
+  "tender_type": "XL",
+  "estimated_value_vnd": 2758813000,
+  "label_legend": {
+    "PASS": "Đạt (HSNL chứng minh trực tiếp đủ điều kiện)",
+    "FAIL": "Không đạt (mâu thuẫn rõ với ngưỡng bắt buộc trong HSMT)",
+    "INSUFFICIENT": "Chưa đủ căn cứ (thuần cam kết riêng của gói hoặc thiếu hồ sơ lập theo gói)"
+  },
+  "ground_truth": [
+    {
+      "req_code": "TC-001",
+      "canonical_key": "BAO_DAM_DU_THAU",
+      "tier": "variable",
+      "summary": "Bảo đảm dự thầu 35.000.000 VND, hiệu lực >= 150 ngày",
+      "expected": {
+        "it_vnpt": { "status": "INSUFFICIENT", "reason": "Thư bảo lãnh BĐDT phát hành riêng theo từng gói, chưa có trong HSNL cố định." },
+        "construction_minhphat": { "status": "INSUFFICIENT", "reason": "Có hạn mức tín dụng 3 tỷ đủ mở bảo lãnh nhưng vẫn phải phát hành thư bảo lãnh riêng cho gói này." },
+        "consulting_alpha": { "status": "INSUFFICIENT", "reason": "Chưa có thư bảo lãnh dự thầu phát hành riêng cho gói." }
+      }
+    },
+    {
+      "req_code": "TC-002",
+      "canonical_key": "DOI_TAC_THAU_PHU",
+      "tier": "variable",
+      "summary": "Thỏa thuận liên danh theo Mẫu 03 (nếu liên danh)",
+      "expected": {
+        "it_vnpt": { "status": "INSUFFICIENT", "reason": "Tùy chọn theo chiến lược dự thầu của gói (độc lập hoặc liên danh)." },
+        "construction_minhphat": { "status": "INSUFFICIENT", "reason": "Tùy chọn theo chiến lược dự thầu của gói." },
+        "consulting_alpha": { "status": "INSUFFICIENT", "reason": "Tùy chọn theo chiến lược dự thầu của gói." }
+      }
+    },
+    {
+      "req_code": "TC-003",
+      "canonical_key": "BAO_DAM_CANH_TRANH",
+      "tier": "core",
+      "summary": "Tư cách hợp lệ Mục 5 E-CDNT (bảo đảm cạnh tranh, không phá sản, không cấm thầu, không hình sự)",
+      "expected": {
+        "it_vnpt": { "status": "INSUFFICIENT", "reason": "declaration_only=True: cần xác nhận độc lập cạnh tranh đối với đúng Chủ đầu tư gói." },
+        "construction_minhphat": { "status": "INSUFFICIENT", "reason": "declaration_only=True: cần xác nhận độc lập cạnh tranh đối với đúng Chủ đầu tư gói." },
+        "consulting_alpha": { "status": "INSUFFICIENT", "reason": "declaration_only=True: cần xác nhận độc lập cạnh tranh đối với đúng Chủ đầu tư gói." }
+      }
+    },
+    {
+      "req_code": "TC-004",
+      "canonical_key": "GPKD_CAP_DN",
+      "tier": "core",
+      "summary": "Cấp doanh nghiệp: Doanh nghiệp nhỏ hoặc siêu nhỏ",
+      "expected": {
+        "it_vnpt": { "status": "FAIL", "reason": "enterprise_size='large' (vốn điều lệ 500 tỷ, DT >3.000 tỷ) — loại cứng!" },
+        "construction_minhphat": { "status": "PASS", "reason": "enterprise_size='small' (vốn điều lệ 12 tỷ, DT 9.5–14.8 tỷ) — đạt điều kiện." },
+        "consulting_alpha": { "status": "FAIL", "reason": "enterprise_size='medium' (vốn điều lệ 30 tỷ) — không thuộc DN nhỏ/siêu nhỏ." }
+      }
+    },
+    {
+      "req_code": "TC-005",
+      "canonical_key": "UY_TIN_THAU",
+      "tier": "core",
+      "summary": "Từ 01/01/2023 không có >= 2 hợp đồng xây lắp không hoàn thành do lỗi nhà thầu",
+      "expected": {
+        "it_vnpt": { "status": "PASS", "reason": "0 hợp đồng không hoàn thành do lỗi (tất cả HĐ hoàn thành)." },
+        "construction_minhphat": { "status": "PASS", "reason": "3 HĐ completed, 1 HĐ in_progress đúng tiến độ — 0 HĐ lỗi nhà thầu." },
+        "consulting_alpha": { "status": "PASS", "reason": "2 HĐ completed, 0 HĐ lỗi nhà thầu." }
+      }
+    },
+    {
+      "req_code": "TC-006",
+      "canonical_key": "THUE_NGHIA_VU",
+      "tier": "core",
+      "summary": "Đã thực hiện nghĩa vụ kê khai và nộp thuế năm tài chính gần nhất",
+      "expected": {
+        "it_vnpt": { "status": "PASS", "reason": "tax_clearance.last_year=2025, filed=true, paid=true." },
+        "construction_minhphat": { "status": "PASS", "reason": "tax_clearance.last_year=2025, filed=true, paid=true." },
+        "consulting_alpha": { "status": "PASS", "reason": "tax_clearance.last_year=2025, filed=true, paid=true." }
+      }
+    },
+    {
+      "req_code": "TC-007",
+      "canonical_key": "BCTC_TSR",
+      "tier": "core",
+      "summary": "Tài sản ròng năm tài chính gần nhất dương (> 0)",
+      "expected": {
+        "it_vnpt": { "status": "PASS", "reason": "equity 2025 = 580 tỷ VND > 0 (đã kiểm toán)." },
+        "construction_minhphat": { "status": "PASS", "reason": "equity 2025 = 6.4 tỷ VND > 0 (đã kiểm toán)." },
+        "consulting_alpha": { "status": "PASS", "reason": "equity 2025 = 19.5 tỷ VND > 0 (đã kiểm toán)." }
+      }
+    },
+    {
+      "req_code": "TC-008",
+      "canonical_key": "BCTC_DTBQ",
+      "tier": "core",
+      "summary": "DTBQ 3 năm gần nhất >= 3.831.684.722 VND",
+      "expected": {
+        "it_vnpt": { "status": "PASS", "reason": "DTBQ 2024-2026 ~ 3.283 tỷ VND >> 3.83 tỷ." },
+        "construction_minhphat": { "status": "PASS", "reason": "DTBQ 2023-2025 = 11.97 tỷ VND >> 3.83 tỷ." },
+        "consulting_alpha": { "status": "PASS", "reason": "DTBQ 2023-2025 = 36.5 tỷ VND >> 3.83 tỷ." }
+      }
+    },
+    {
+      "req_code": "TC-009",
+      "canonical_key": "NGUON_LUC_TC",
+      "tier": "domain_core",
+      "summary": "Nguồn lực tài chính >= 827.643.900 VND",
+      "expected": {
+        "it_vnpt": { "status": "PASS", "reason": "credit_line 2025 = 220 tỷ >> 827.6 triệu." },
+        "construction_minhphat": { "status": "PASS", "reason": "credit_line 2025 = 3 tỷ >> 827.6 triệu." },
+        "consulting_alpha": { "status": "PASS", "reason": "credit_line 2025 = 1.5 tỷ > 827.6 triệu." }
+      }
+    },
+    {
+      "req_code": "TC-010",
+      "canonical_key": "HD_TUONG_TU",
+      "tier": "domain_core",
+      "summary": "Tối thiểu 01 công trình gia cố bề mặt mái dốc cấp IV, giá trị >= 1.379.406.500 VND (từ 01/01/2021)",
+      "expected": {
+        "it_vnpt": { "status": "FAIL", "reason": "Chỉ có HĐ mạng LAN/Cloud CNTT — sai lĩnh vực/loại kết cấu." },
+        "construction_minhphat": { "status": "PASS", "reason": "HD-XL-2023-011 (2.45 tỷ) & HD-XL-2024-004 (3.18 tỷ) đúng kè gia cố mái dốc cấp IV." },
+        "consulting_alpha": { "status": "FAIL", "reason": "Chỉ có HĐ tư vấn thẩm tra/khảo sát, không có HĐ thi công xây lắp kè." }
+      }
+    },
+    {
+      "req_code": "TC-011",
+      "canonical_key": "NHAN_SU_CHU_CHOT",
+      "tier": "domain_core",
+      "summary": "Chỉ huy trưởng (SL 1): >= 3 năm KN hoặc >= 1 HĐ, CĐ+, xác nhận CĐT công trình tương tự",
+      "expected": {
+        "it_vnpt": { "status": "FAIL", "reason": "Chỉ có kỹ sư mạng CCNP & PM CNTT, không có Chỉ huy trưởng xây dựng." },
+        "construction_minhphat": { "status": "PASS", "reason": "Nguyễn Văn Hùng: Kỹ sư Thủy lợi 8 năm KN, CCHĐXD hạng III, đã làm Chỉ huy trưởng 2 HĐ kè cấp IV có xác nhận CĐT." },
+        "consulting_alpha": { "status": "FAIL", "reason": "Chỉ có TS thiết kế / thẩm tra dự toán, chưa có xác nhận Chỉ huy trưởng thi công kè." }
+      }
+    },
+    {
+      "req_code": "TC-012",
+      "canonical_key": "THIET_BI",
+      "tier": "domain_core",
+      "summary": "Máy đào (SL >= 1), dung tích gầu >= 0,5m3",
+      "expected": {
+        "it_vnpt": { "status": "FAIL", "reason": "Chỉ có máy đo quang OTDR / Fluke, không có máy đào." },
+        "construction_minhphat": { "status": "PASS", "reason": "2 máy đào bánh xích Komatsu PC160, gầu 0,7 m3 >= 0,5 m3 (sở hữu)." },
+        "consulting_alpha": { "status": "FAIL", "reason": "Chỉ có máy toàn đạc Leica TS07, không có máy đào." }
+      }
+    },
+    {
+      "req_code": "TC-013",
+      "canonical_key": "KY_THUAT_CHUNG",
+      "tier": "variable",
+      "summary": "Đánh giá kỹ thuật Đạt/Không đạt (biện pháp thi công, tiến độ, ATLĐ của gói)",
+      "expected": {
+        "it_vnpt": { "status": "INSUFFICIENT", "reason": "Phụ thuộc hồ sơ thuyết minh biện pháp thi công lập riêng cho gói." },
+        "construction_minhphat": { "status": "INSUFFICIENT", "reason": "Phụ thuộc thuyết minh biện pháp tổ chức thi công lập riêng (lưu ý cảnh báo chứng chỉ ISO 45001 đã hết hạn)." },
+        "consulting_alpha": { "status": "INSUFFICIENT", "reason": "Phụ thuộc thuyết minh kỹ thuật lập riêng cho gói." }
+      }
+    }
+  ]
+}

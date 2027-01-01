@@ -1,0 +1,187 @@
+{
+  "profile_key": "construction_minhphat",
+  "target_domains": ["XL_ThuyLoi", "XL_DanDung", "XL_GiaoThong"],
+  "company": {
+    "name": "Công ty Cổ phần Xây dựng Thủy lợi & Hạ tầng Minh Phát",
+    "short_name": "Minh Phát JSC",
+    "tax_code": "0316998821",
+    "address": "42 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh",
+    "phone": "028 3771 4520",
+    "email": "contact@minhphat-xd.vn",
+    "representative": "Phạm Hoàng Nam",
+    "representative_title": "Giám đốc",
+    "established_date": "2018-04-12",
+    "charter_capital": 12000000000,
+    "industry": ["Xây dựng thủy lợi & kè bờ", "Hạ tầng kỹ thuật", "Giao thông nông thôn", "Xây dựng dân dụng cấp III–IV"],
+    "settings": {
+      "enterprise_size": "small",
+      "enterprise_size_vi": "Doanh nghiệp nhỏ",
+      "tax_clearance": {
+        "last_year": 2025,
+        "filed": true,
+        "paid": true,
+        "doc_ref": "XN-THUE-2025-HCM-0316998821",
+        "note": "Đã hoàn thành kê khai và nộp đầy đủ nghĩa vụ thuế năm 2025"
+      },
+      "legal_declarations": {
+        "independent_accounting": true,
+        "not_bankrupt": true,
+        "not_banned": true,
+        "no_criminal_record": true
+      }
+    }
+  },
+  "financials": [
+    { "year": 2025, "revenue": 14800000000, "profit": 920000000, "equity": 6400000000, "total_assets": 11200000000, "credit_line": 3000000000, "audited": true, "auditor": "Công ty TNHH Kiểm toán Nam Việt" },
+    { "year": 2024, "revenue": 11600000000, "profit": 710000000, "equity": 5500000000, "total_assets": 9800000000, "credit_line": 2500000000, "audited": true, "auditor": "Công ty TNHH Kiểm toán Nam Việt" },
+    { "year": 2023, "revenue": 9500000000, "profit": 540000000, "equity": 4800000000, "total_assets": 8600000000, "credit_line": 2000000000, "audited": true, "auditor": "Công ty TNHH Kiểm toán Nam Việt" }
+  ],
+  "contracts": [
+    {
+      "contract_number": "HD-XL-2023-011",
+      "contract_name": "Thi công xây dựng kè gia cố mái dốc bờ kênh Rạch Đĩa (đoạn 2)",
+      "client_name": "Ban QLDA ĐTXD Khu vực huyện Bình Chánh",
+      "contract_value": 2450000000,
+      "signed_date": "2023-02-15",
+      "start_date": "2023-02-20",
+      "end_date": "2023-08-30",
+      "completion_date": "2023-08-25",
+      "status": "completed",
+      "scope": "Gia cố bề mặt mái dốc đổ bê tông kết hợp ốp đá hộc, chân kè cừ tràm, công trình thủy lợi cấp IV (nhà thầu độc lập).",
+      "acceptance_note": "Biên bản nghiệm thu hoàn thành số 45/BBNT-2023 ngày 25/08/2023",
+      "relevant_keywords": ["XL", "kè", "mái dốc", "bê tông", "thủy lợi", "cấp IV", "nhà thầu độc lập"]
+    },
+    {
+      "contract_number": "HD-XL-2024-004",
+      "contract_name": "Xây dựng kè bảo vệ bờ sông nhỏ khu dân cư Phước Kiển",
+      "client_name": "Ban QLDA ĐTXD huyện Nhà Bè",
+      "contract_value": 3180000000,
+      "signed_date": "2024-01-20",
+      "start_date": "2024-01-25",
+      "end_date": "2024-07-15",
+      "completion_date": "2024-07-10",
+      "status": "completed",
+      "scope": "Thi công kè bê tông cốt thép và ốp đá mái dốc, công trình thủy lợi cấp IV (nhà thầu độc lập).",
+      "acceptance_note": "Đã nghiệm thu bàn giao đầy đủ, không phát sinh vi phạm hợp đồng",
+      "relevant_keywords": ["XL", "kè bờ sông", "mái dốc", "BTCT", "cấp IV", "nghiệm thu"]
+    },
+    {
+      "contract_number": "HD-XL-2025-002",
+      "contract_name": "Sửa chữa rãnh thoát nước và gia cố taluy đường liên xã Phú Mỹ",
+      "client_name": "UBND xã Phú Mỹ",
+      "contract_value": 1620000000,
+      "signed_date": "2025-03-01",
+      "start_date": "2025-03-05",
+      "end_date": "2025-07-30",
+      "completion_date": "2025-07-28",
+      "status": "completed",
+      "scope": "Gia cố mái taluy và xây rãnh bê tông thoát nước cấp IV (thành viên liên danh đảm nhận 65% khối lượng).",
+      "acceptance_note": "Hoàn thành đúng tiến độ, đạt chất lượng",
+      "relevant_keywords": ["XL", "taluy", "thoát nước", "giao thông", "cấp IV", "liên danh"]
+    },
+    {
+      "contract_number": "HD-XL-2022-019",
+      "contract_name": "Cải tạo nhà lớp học Trường Mầm non Hoa Sen (ngoài mốc 2023)",
+      "client_name": "Phòng GD&ĐT Quận 7",
+      "contract_value": 1950000000,
+      "signed_date": "2022-04-10",
+      "start_date": "2022-04-15",
+      "end_date": "2022-10-15",
+      "completion_date": "2022-10-12",
+      "status": "completed",
+      "scope": "Sửa chữa mái, sơn chống thấm và sân chơi trường học cấp III (khác kết cấu kè/thủy lợi).",
+      "acceptance_note": "Nghiệm thu 12/10/2022",
+      "relevant_keywords": ["XL", "dân dụng", "trường học", "cấp III", "cải tạo"]
+    },
+    {
+      "contract_number": "HD-XL-2026-001",
+      "contract_name": "Nâng cấp bờ bao chống ngập ấp 3 (đang thực hiện)",
+      "client_name": "Ban QLDA huyện Cần Giờ",
+      "contract_value": 2100000000,
+      "signed_date": "2026-09-01",
+      "start_date": "2026-09-10",
+      "end_date": "2027-03-30",
+      "completion_date": null,
+      "status": "in_progress",
+      "scope": "Đắp đê bao, kè đá hộc mái dốc cấp IV (tiến độ đạt 65%, không chậm trễ do lỗi nhà thầu).",
+      "acceptance_note": "Đang thi công đúng tiến độ",
+      "relevant_keywords": ["XL", "đang thực hiện", "bờ bao", "kè đá", "cấp IV"]
+    }
+  ],
+  "personnel": [
+    {
+      "full_name": "Nguyễn Văn Hùng",
+      "position": "Chỉ huy trưởng công trường",
+      "education": "Kỹ sư Xây dựng Thủy lợi — Đại học Thủy Lợi",
+      "qualification": "Kỹ sư Xây dựng Thủy lợi — Đại học Thủy Lợi",
+      "years_experience": 8,
+      "certifications": ["Chứng chỉ hành nghề giám sát thi công XD hạng III (CCHĐXD)", "ATLĐ nhóm 2"],
+      "cert_expiry": { "Chứng chỉ hành nghề giám sát thi công XD hạng III (CCHĐXD)": "2029-05-20", "ATLĐ nhóm 2": "2027-12-31" },
+      "projects_participated": ["HD-XL-2023-011 — Chỉ huy trưởng (Xác nhận CĐT)", "HD-XL-2024-004 — Chỉ huy trưởng (Xác nhận CĐT)"],
+      "description": "Đủ điều kiện Chỉ huy trưởng công trình thủy lợi/gia cố mái dốc cấp III–IV.",
+      "availability": "available"
+    },
+    {
+      "full_name": "Trần Minh Tuấn",
+      "position": "Kỹ sư kỹ thuật hiện trường & QA/QC",
+      "education": "Kỹ sư Kỹ thuật Xây dựng — ĐH Bách Khoa TP.HCM",
+      "qualification": "Kỹ sư Kỹ thuật Xây dựng — ĐH Bách Khoa TP.HCM",
+      "years_experience": 5,
+      "certifications": ["Chứng chỉ Quản lý dự án hạng III", "ATLĐ nhóm 3"],
+      "cert_expiry": { "Chứng chỉ Quản lý dự án hạng III": "2028-09-01" },
+      "projects_participated": ["HD-XL-2024-004", "HD-XL-2025-002"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Lê Hữu Phước",
+      "position": "Kỹ sư trắc địa & hoàn công",
+      "education": "Kỹ sư Trắc địa Bản đồ — ĐH Mỏ - Địa chất",
+      "qualification": "Kỹ sư Trắc địa Bản đồ",
+      "years_experience": 6,
+      "certifications": ["Chứng chỉ khảo sát địa hình hạng III"],
+      "cert_expiry": { "Chứng chỉ khảo sát địa hình hạng III": "2028-11-15" },
+      "projects_participated": ["HD-XL-2023-011", "HD-XL-2026-001"],
+      "availability": "busy"
+    },
+    {
+      "full_name": "Võ Thị Lan",
+      "position": "Cán bộ An toàn lao động & VSMT",
+      "education": "Cử nhân Bảo hộ lao động — ĐH Công đoàn",
+      "qualification": "Cử nhân Bảo hộ lao động",
+      "years_experience": 4,
+      "certifications": ["Chứng chỉ ATLĐ nhóm 2"],
+      "cert_expiry": { "Chứng chỉ ATLĐ nhóm 2": "2028-02-28" },
+      "projects_participated": ["HD-XL-2024-004"],
+      "availability": "available"
+    },
+    {
+      "full_name": "Đặng Quốc Khánh",
+      "position": "Kỹ sư QS / Dự toán & Thanh quyết toán",
+      "education": "Kỹ sư Kinh tế Xây dựng — ĐH GTVT TP.HCM",
+      "qualification": "Kỹ sư Kinh tế Xây dựng",
+      "years_experience": 7,
+      "certifications": ["Chứng chỉ định giá xây dựng hạng III"],
+      "cert_expiry": { "Chứng chỉ định giá xây dựng hạng III": "2029-01-10" },
+      "projects_participated": ["HD-XL-2022-019", "HD-XL-2025-002"],
+      "availability": "available"
+    }
+  ],
+  "certifications": [
+    { "cert_name": "Chứng chỉ năng lực hoạt động xây dựng hạng III (Thi công thủy lợi, hạ tầng)", "issuer": "Sở Xây dựng TP.HCM", "issue_date": "2024-03-10", "expiry_date": "2034-03-10", "scope": "Thi công công trình thủy lợi, kè bờ sông cấp III trở xuống", "status": "valid" },
+    { "cert_name": "ISO 9001:2015", "issuer": "QUACERT", "issue_date": "2024-06-01", "expiry_date": "2027-06-01", "scope": "Thi công xây dựng công trình dân dụng, thủy lợi", "status": "valid" },
+    { "cert_name": "Giấy phép ATLĐ & PCCC cơ sở (sắp hết hạn)", "issuer": "Cảnh sát PCCC TP.HCM", "issue_date": "2024-02-01", "expiry_date": "2027-02-01", "scope": "An toàn thi công tại công trường", "status": "expiring_soon" },
+    { "cert_name": "ISO 45001:2018 (đã hết hạn — test edge case)", "issuer": "QUACERT", "issue_date": "2022-01-15", "expiry_date": "2025-01-15", "scope": "Quản lý an toàn sức khỏe nghề nghiệp", "status": "expired" }
+  ],
+  "equipment": [
+    { "equipment_name": "Máy đào bánh xích Komatsu PC160", "quantity": 2, "capacity": 0.7, "condition": "Tốt", "status_label": "Sở hữu", "description": "Dung tích gầu 0,7 m3 (≥ 0,5 m3), đăng kiểm còn hạn, sẵn sàng huy động." },
+    { "equipment_name": "Máy ủi Komatsu D31", "quantity": 1, "capacity": 52.0, "condition": "Tốt", "status_label": "Thuê dài hạn", "description": "Công suất 52 kW, hợp đồng thuê nguyên tắc đến 12/2027." },
+    { "equipment_name": "Xe lu rung Hamm 10 tấn", "quantity": 1, "capacity": 10.0, "condition": "Tốt", "status_label": "Thuê dài hạn", "description": "Tải trọng đầm rung 10 tấn phục vụ đắp nền đê/taluy." },
+    { "equipment_name": "Máy trộn bê tông 350L", "quantity": 3, "capacity": 0.35, "condition": "Tốt", "status_label": "Sở hữu", "description": "Dung tích thùng trộn 0,35 m3, hoạt động bình thường." },
+    { "equipment_name": "Xe ben vận chuyển đất đá 7 tấn", "quantity": 2, "capacity": 7.0, "condition": "Đang bảo trì 1 xe", "status_label": "Sở hữu", "description": "Tải trọng 7 tấn; 1 xe đang sẵn sàng, 1 xe bảo dưỡng định kỳ." }
+  ],
+  "partners": [
+    { "partner_name": "Công ty TNHH Bê tông tươi Nam Sài Gòn", "partnership_type": "Nhà cung cấp vật liệu", "capability": "Bê tông thương phẩm M200–M300 giao công trường", "cooperation_since": "2020" },
+    { "partner_name": "Phòng thí nghiệm LAS-XD 456", "partnership_type": "Đơn vị kiểm định", "capability": "Thí nghiệm cường độ bê tông, nén đất đá, cừ tràm", "cooperation_since": "2021" },
+    { "partner_name": "Đội thầu phụ Ép cọc Minh Tâm", "partnership_type": "Nhà thầu phụ", "capability": "Thi công đóng cừ tràm và ép cọc bê tông bờ kè", "cooperation_since": "2022" }
+  ]
+}

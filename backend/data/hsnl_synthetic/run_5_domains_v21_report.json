@@ -1,0 +1,82 @@
+[
+  {
+    "domain": "XL",
+    "company": "Minh Phát JSC",
+    "tender_id": "9ef83013-0734-49be-9d89-c64007315941",
+    "elapsed_s": 68.6,
+    "reused": "9ef83013-0734-49be-9d89-c64007315941",
+    "match": {
+      "total": 13,
+      "passed": 8,
+      "failed": 0,
+      "insufficient": 5,
+      "gaps": 5
+    },
+    "win_probability": 0.15,
+    "win_basis": "expert_estimate_no_history"
+  },
+  {
+    "domain": "HH",
+    "company": "VNPT-IT",
+    "tender_id": "bbb0e613-12b6-4de1-8b67-6602c98895fe",
+    "elapsed_s": 117.2,
+    "reused": "bbb0e613-12b6-4de1-8b67-6602c98895fe",
+    "match": {
+      "total": 15,
+      "passed": 4,
+      "failed": 0,
+      "insufficient": 11,
+      "gaps": 10
+    },
+    "win_probability": 0.15,
+    "win_basis": "expert_estimate_no_history"
+  },
+  {
+    "domain": "PTV",
+    "company": "VietService Cloud",
+    "tender_id": "f33b6235-51fb-4556-83bf-7b1e09fcbb13",
+    "elapsed_s": 44.3,
+    "reused": "f33b6235-51fb-4556-83bf-7b1e09fcbb13",
+    "match": {
+      "total": 12,
+      "passed": 5,
+      "failed": 0,
+      "insufficient": 7,
+      "gaps": 6
+    },
+    "win_probability": 0.15,
+    "win_basis": "expert_estimate_no_history"
+  },
+  {
+    "domain": "TV",
+    "company": "Alpha Consulting",
+    "tender_id": "c262f385-3663-44e1-aa03-2072339c7305",
+    "elapsed_s": 50.6,
+    "reused": "c262f385-3663-44e1-aa03-2072339c7305",
+    "match": {
+      "total": 11,
+      "passed": 3,
+      "failed": 0,
+      "insufficient": 8,
+      "gaps": 8
+    },
+    "win_probability": 0.15,
+    "win_basis": "expert_estimate_no_history"
+  },
+  {
+    "domain": "HHop",
+    "company": "Trường An EPC",
+    "tender_id": "80f72b5f-7d05-4f03-92ae-69a7abe0d505",
+    "elapsed_s": 68.7,
+    "reused": "80f72b5f-7d05-4f03-92ae-69a7abe0d505",
+    "match": {
+      "total": 16,
+      "passed": 6,
+      "failed": 0,
+      "insufficient": 10,
+      "gaps": 8
+    },
+    "win_probability": 0.15,
+    "win_basis": "expert_estimate_no_history"
+  }
+]
